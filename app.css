@@ -187,3 +187,8 @@ body.inround .foot{display:none}
 .opt.popt .xppop{position:absolute;top:4px;right:6px}
 .motive{font-size:15px;color:var(--muted);margin:6px 0 10px;font-style:italic}
 @media (max-height:720px){.pic svg,.pic img{max-height:110px}.pic.sm svg,.pic.sm img{max-height:80px}.photo img{max-height:96px}.duo .sign img{width:88px;max-height:88px}.opt.popt .pim{height:52px}.opt.popt .pim img,.opt.popt .pim svg{height:48px;max-height:48px}.ex{font-size:15px;margin:2px 0 4px}}
+/* v29: short looping animations (Learn and Practice only) */
+.pic.anim svg.alt{width:auto;height:120px;max-width:100%}
+.duo>.pic.anim{flex:1 1 55%}
+.duo>.sign+.pic.anim{flex:1 1 55%}
+@media (max-height:720px){.pic.anim svg.alt{height:96px}}
