@@ -122,7 +122,6 @@ details.card summary{min-height:44px;display:flex;align-items:center;cursor:poin
 .game .opt.wrong{border-color:#d98200;background:var(--warnBg)}
 .game .fb.no{background:var(--warnBg);color:var(--warn)}
 .game .fb,.game .trick,.game .opt .why,.game .gnotes{animation:rise .35s .3s both}
-.game .opt.right{animation:glow .6s}
 .opt.shake{animation:shake .45s}
 .game .bar{height:16px}
 .game .sticky-foot .btn{min-height:60px;font-size:18px}
@@ -141,3 +140,72 @@ details.card summary{min-height:44px;display:flex;align-items:center;cursor:poin
   *,*::before,*::after{animation:none!important;transition:none!important}
   .conf{display:none}
 }
+
+/* ---------- v25: question screen, bright and playful (Levels 1 to 3). Mock keeps the plain look. ---------- */
+:root{--rbg:#ffffff;--green:#58cc02;--greenD:#4c9a00;--greenL:#d7ffb8;--greenT:#2f6f00;--blue:#1cb0f6;--orange:#ff9600;--purple:#a560e8;--pink:#ff6fae;--amberL:#ffe7bd;--amberB:#ffb000;--amberT:#8a4f00;--oline:#e5e5e5}
+@media (prefers-color-scheme:dark){:root{--rbg:#131f24;--greenL:#1f3a12;--greenT:#9ee45a;--amberL:#3b2a12;--amberT:#ffc46b;--oline:#37464f}}
+.ver{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--accent);color:#000;margin-left:4px;vertical-align:middle}
+.verline{text-align:center}
+body.inround{background:var(--rbg)}
+body.inround .top{display:none}
+body.inround main{padding-top:0}
+.rbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 0 8px;background:var(--rbg)}
+.rbar .x{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:20px;font-weight:800}
+.rprog{flex:1 1 auto;height:18px;border-radius:999px;background:var(--oline);overflow:hidden;position:relative;min-width:40px}
+.rprog>i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.rchip{flex:0 0 auto;font-weight:800;font-size:16px;padding:6px 10px;border-radius:999px;background:var(--card);border:2px solid var(--oline);white-space:nowrap}
+.rchip.cmb.hot{border-color:#ff9600;color:#d35400;animation:chipPop .4s}
+.rchip.xpc{color:var(--greenT)}
+.cmeter{height:6px;border-radius:999px;background:var(--oline);overflow:hidden;margin:0 4px 6px}
+.cmeter>i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1a,#ff5e3a);border-radius:999px;transition:width .35s}
+.rsub{margin:2px 0 8px;font-size:13px;color:var(--muted);text-align:center}
+@keyframes chipPop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* sign card */
+.game .sign{background:#fff;border:3px solid #ffc800;border-bottom-width:7px;border-radius:24px;padding:18px;margin:6px 0 8px;box-shadow:0 0 0 5px rgba(255,200,0,.22),0 10px 22px rgba(255,200,0,.25)}
+.game .sign img{width:220px;max-height:220px;animation:bob 3.2s ease-in-out infinite}
+.qwrap.enter .sign,.qwrap.enter .q,.card.learn.enter{animation:popin .35s ease-out}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes popin{0%{opacity:0;transform:translateY(10px) scale(.96)}100%{opacity:1;transform:none}}
+.game .q{font-size:22px;line-height:1.3;font-weight:800;margin:10px 2px 12px;text-align:center}
+.game .qwrap>.muted.small{text-align:center;margin:0 0 6px}
+/* answer buttons */
+.game .opts{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.game .opt{position:relative;margin:0;min-height:70px;padding:14px 14px;font-size:19px;font-weight:700;line-height:1.25;border-radius:20px;border:2px solid var(--oline);border-bottom-width:6px;background:var(--card);box-shadow:none;transition:transform .08s,border-color .15s,background .15s;align-items:center}
+.game .opt:active:not(:disabled){transform:translateY(4px);border-bottom-width:2px;margin-bottom:4px}
+.game .opt .k{flex:0 0 38px;height:38px;border-radius:12px;font-size:17px;font-weight:800;color:#fff;border:0}
+.game .opt.o0 .k{background:var(--blue)}.game .opt.o1 .k{background:var(--orange)}.game .opt.o2 .k{background:var(--purple)}.game .opt.o3 .k{background:var(--pink)}
+.game .opt .why{font-size:15px;font-weight:500;line-height:1.35;color:inherit;opacity:.9;margin-top:6px;animation:rise .3s .15s both}
+.game .opt.right{border-color:var(--green);border-bottom-color:#46a302;background:var(--greenL);color:var(--greenT)}
+.game .opt.right.fresh{animation:burst .6s ease-out}
+.game .opt.wrong{border-color:var(--amberB);border-bottom-color:#d98200;background:var(--amberL);color:var(--amberT)}
+.game .opt.dim{opacity:.5}
+.game .opt.right .k,.game .opt.wrong .k{background:transparent;color:inherit;border:2px solid currentColor}
+.opt .xppop{position:absolute;right:12px;top:4px;font-weight:900;font-size:20px;color:#2f8f00;animation:xpfloat 1s ease-out forwards;pointer-events:none}
+@keyframes xpfloat{0%{opacity:0;transform:translateY(8px) scale(.7)}25%{opacity:1;transform:translateY(-10px) scale(1.2)}100%{opacity:0;transform:translateY(-44px) scale(1)}}
+@keyframes burst{0%{box-shadow:0 0 0 0 rgba(88,204,2,.7);transform:scale(.97)}50%{transform:scale(1.025)}100%{box-shadow:0 0 0 18px rgba(88,204,2,0);transform:none}}
+.spark{position:absolute;width:10px;height:10px;border-radius:50%;margin:-5px 0 0 -5px;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* feedback sheet */
+.sheetpad{height:290px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:2px solid var(--green);max-height:60vh;overflow:auto}
+.sheet.fresh{animation:sheetUp .28s ease-out}
+.sheet.good{background:var(--greenL);color:var(--greenT)}
+.sheet.miss{background:var(--amberL);color:var(--amberT);border-top-color:var(--amberB)}
+.sheetin{max-width:680px;margin:0 auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.sheet .fb{background:none;padding:0;margin:0 0 4px;font-size:24px;font-weight:900;animation:none;color:inherit}
+.sheet .gnotes{margin:2px 0 6px;color:inherit;opacity:.85}
+.sheet .sans{margin:2px 0;font-size:17px;color:inherit}
+.sheet .swhy{margin:6px 0 4px;font-size:17px;color:var(--text)}
+.sheet .trick{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.55);color:var(--text);border-left-color:var(--green);font-size:15px;animation:none}
+@media (prefers-color-scheme:dark){.sheet .trick{background:rgba(0,0,0,.25)}}
+.sheet.miss .trick{border-left-color:var(--amberB)}
+.sheet a{color:inherit}
+.sheetlinks{justify-content:space-between;gap:6px;margin:0 0 6px}
+.linkbtn{min-height:44px;padding:6px 2px;background:none;border:0;font:inherit;font-weight:800;font-size:15px;color:inherit;text-decoration:underline;cursor:pointer}
+.sheet .btn.go{margin-top:4px;min-height:60px;font-size:19px;border:0;border-bottom:5px solid #3b7a00;background:var(--greenD);color:#fff;border-radius:18px}
+.sheet.miss .btn.go{background:var(--amberB);border-bottom-color:#d98200;color:#3a2500}
+.sheet .btn.go:active{transform:translateY(3px);border-bottom-width:2px}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.game .sticky-foot .btn.big{background:var(--greenD);color:#fff;border:0;border-bottom:5px solid #3b7a00;border-radius:18px;box-shadow:none}
+.game .card.learn{border:3px solid #1cb0f6;border-bottom-width:6px;border-radius:22px}
+.game .sheet .fb,.game .sheet .fb.no,.game .sheet .fb.ok{background:none}
