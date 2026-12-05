@@ -13,7 +13,7 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {};
   var app = document.getElementById("app");
   var level = 0; /* 0 = auto (the app picks the level per topic) */
-  var VER = window.G1_VERSION || "v28";
+  var VER = window.G1_VERSION || "v29";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -240,6 +240,14 @@
     var x = xq(q), ph = x.ph && (window.G1_PHOTO || {})[x.ph]; if (!ph) return "";
     return '<figure class="photo"><img src="' + esc(ph.src) + '" alt="Street photo of this sign"><figcaption>In the wild</figcaption></figure>';
   }
+  /* v29: short looping animation for the questions where motion is the point. Learn and Practice only. */
+  function animPic(q, hold) {
+    var A = window.G1_ANIM; if (!A || !A.has(q.id)) return "";
+    var hd = !!hold && A.spoil(q.id);
+    if (hd && A.reduced()) return "";
+    var d = '<div class="pic anim" data-anim="' + esc(q.id) + '">' + A.svg(q.id, { hold: hd }) + "</div>";
+    return q.img ? '<div class="duo">' + signHtml(q, true) + d + "</div>" + '<p class="muted small cap">' + esc(q.desc || "") + "</p>" : d;
+  }
   function creditHtml(q) {
     var x = xq(q), o = "", ph = x.ph && (window.G1_PHOTO || {})[x.ph];
     if (ph) o += '<p class="small">Photo: ' + esc(ph.by) + ", " + esc(ph.lic) + ', <a href="' + esc(ph.url) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>';
@@ -455,15 +463,15 @@
     if (it.status === "learning" && (c.phase !== "feedback" || it.attempts > 1)) h += '<p class="tag">Again · ' + it.streak + "/2</p>";
     if (c.phase === "teach") {
       var generic = q.img && q.q === "What does this sign mean?", line = shortLine(generic ? q.a : q.why[0]);
-      var tx = xq(q), vis = q.img ? signHtml(q, true) : tx.po ? '<div class="sign">' + picSrc(tx.po[q.a], tx, true) + "</div>" : picHtml(q, true), ph = photoHtml(q);
-      h += '<div class="card learn"><p class="muted small">' + esc(q.topic) + "</p>" + (ph ? '<div class="duo">' + vis + ph + "</div>" : vis) +
+      var tx = xq(q), an = sit.level < 3 ? animPic(q, false) : "", vis = an ? an : q.img ? signHtml(q, true) : tx.po ? '<div class="sign">' + picSrc(tx.po[q.a], tx, true) + "</div>" : picHtml(q, true), ph = photoHtml(q);
+      h += '<div class="card learn" data-qid="' + esc(q.id) + '"><p class="muted small">' + esc(q.topic) + "</p>" + (ph ? '<div class="duo">' + vis + ph + "</div>" : vis) +
         '<p class="tline">' + esc(line) + "</p>" + (tx.ex ? '<p class="ex"><span aria-hidden="true">🚗</span> ' + esc(tx.ex) + "</p>" : "") + '<div class="trick">Trick: ' + esc(q.trick) + "</div>" +
         '<details class="more"><summary>More</summary>' + (generic ? "" : "<p><b>" + esc(q.q) + "</b></p>") + "<p>Answer: " + esc(q.a) + "</p><p>" + esc(q.why[0]) + "</p>" + creditHtml(q) + '<p class="small">' + srcLink(q) + "</p></details></div>" +
         '<div class="sticky-foot"><button class="btn primary block big" data-act="taught">Got it</button></div>';
       return h;
     }
     var X = xq(q), lv = sit.level, pgrid = lv < 3 && X.po;
-    h += '<div class="qwrap' + (fb ? " answered" : "") + '" data-qid="' + esc(q.id) + '">' + (q.img ? signHtml(q) : lv < 3 ? picHtml(q, fb) : X.pi ? picHtml(q) : "") + '<p class="q">' + emph(qText(q, lv)) + "</p></div>";
+    h += '<div class="qwrap' + (fb ? " answered" : "") + '" data-qid="' + esc(q.id) + '">' + ((lv < 3 && animPic(q, !fb)) || (q.img ? signHtml(q) : lv < 3 ? picHtml(q, fb) : X.pi ? picHtml(q) : "")) + '<p class="q">' + emph(qText(q, lv)) + "</p></div>";
     var ok = fb && c.opts[c.pick].ok; if (fb) c.fbSeen = true;
     h += '<div class="opts' + (pgrid ? " pgrid" : "") + '">';
     c.opts.forEach(function (o, i) {
@@ -617,6 +625,7 @@
     else if (view === "mock" && mock) app.innerHTML = mockView();
     else if (view === "progress") app.innerHTML = progressView();
     else { view = "home"; app.innerHTML = homeView(); centerCurrent(); }
+    if (window.G1_ANIM && view === "sit") G1_ANIM.mount(app);
   }
   function centerCurrent() {
     var el = document.querySelector(".node.cur"); if (!el) return;
@@ -673,7 +682,7 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=28").then(function (r) { return r.json(); }), fetch("sets.json?v=28").then(function (r) { return r.json(); })])
+  Promise.all([fetch("bank.json?v=29").then(function (r) { return r.json(); }), fetch("sets.json?v=29").then(function (r) { return r.json(); })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
