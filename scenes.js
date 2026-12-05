@@ -170,5 +170,6 @@
     var s = { circle: '<circle cx="50" cy="50" r="40"', diamond: '<polygon points="50,6 94,50 50,94 6,50"', rect: '<rect x="8" y="22" width="84" height="56" rx="5"', tri: '<polygon points="50,10 92,88 8,88"', oct: '<polygon points="33,8 67,8 92,33 92,67 67,92 33,92 8,67 8,33"' }[kind];
     return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img">' + s + ' fill="' + fill + '" stroke="' + (stroke || "#333") + '" stroke-width="5"/>' + (mark ? '<rect x="30" y="42" width="40" height="6" rx="3" fill="' + mark + '"/><rect x="34" y="54" width="32" height="6" rx="3" fill="' + mark + '"/>' : "") + "</svg>";
   }
-  window.G1_SCENE = { render: render, shape: shape };
+  function obj(k, x, y, r, a) { return k === "stop" ? stop(x, y) : V[k] ? g(x, y, r || 0, V[k](a)) : ""; }
+  window.G1_SCENE = { render: render, shape: shape, obj: obj };
 })();
