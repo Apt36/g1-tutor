@@ -164,3 +164,26 @@ details.card.more{padding:4px 14px}
 .clear .btn{margin-top:8px}
 .clear .fb{margin:6px 0;font-size:16px}
 body.inround .foot{display:none}
+/* v28: pictures, picture answers, street photos, scenario lines */
+.pic{display:flex;justify-content:center;margin:6px 0}
+.pic svg,.pic img{display:block;width:100%;max-width:300px;height:auto;max-height:150px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff}
+.pic.fig img{width:auto;max-width:100%}
+.pic.sm svg,.pic.sm img{max-height:96px;max-width:200px}
+.sign.sm{padding:4px;margin:6px 0}.sign.sm img,.sign.sm svg{width:64px;max-height:64px}
+.sign svg{width:120px;height:auto;max-height:120px}
+.duo{display:flex;gap:8px;align-items:stretch}
+.duo>.sign,.duo>.pic{flex:1 1 55%;margin:6px 0}
+.photo{flex:1 1 45%;margin:6px 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.photo img{width:100%;max-height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.photo figcaption{font-size:12px;color:var(--muted);margin-top:2px}
+.ex{font-size:16px;line-height:1.35;margin:4px 0 6px;color:var(--text)}
+.moreBox .ex{font-size:14px}
+.opts.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt.popt{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'pim pim' 'k lab';align-items:start;column-gap:6px;row-gap:6px;padding:8px;min-height:0;text-align:left;font-size:14px;line-height:1.25}.opt.popt .pim{grid-area:pim}.opt.popt .k{grid-area:k}.opt.popt .plab{grid-area:lab}
+.opt.popt .pim{display:flex;align-items:center;justify-content:center;height:64px;width:100%;background:#fff;border-radius:8px}
+.opt.popt .pim img,.opt.popt .pim svg{max-height:60px;max-width:90%;width:auto;height:60px;object-fit:contain}
+.opt.popt .plab{display:block}
+.opt.popt .k{width:20px;height:20px;flex:none;font-size:11px}
+.opt.popt .xppop{position:absolute;top:4px;right:6px}
+.motive{font-size:15px;color:var(--muted);margin:6px 0 10px;font-style:italic}
+@media (max-height:720px){.pic svg,.pic img{max-height:110px}.pic.sm svg,.pic.sm img{max-height:80px}.photo img{max-height:96px}.duo .sign img{width:88px;max-height:88px}.opt.popt .pim{height:52px}.opt.popt .pim img,.opt.popt .pim svg{height:48px;max-height:48px}.ex{font-size:15px;margin:2px 0 4px}}

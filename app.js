@@ -13,7 +13,7 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {};
   var app = document.getElementById("app");
   var level = 0; /* 0 = auto (the app picks the level per topic) */
-  var VER = window.G1_VERSION || "v27";
+  var VER = window.G1_VERSION || "v28";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -217,6 +217,35 @@
   function signHtml(q, nocap) {
     if (!q.img) return "";
     return '<div class="sign"><img src="' + esc((window.G1_IMG || {})[q.img] || "") + '" alt="' + esc(q.desc || "Road sign") + '"></div>' + (nocap ? "" : '<p class="muted small cap">' + esc(q.desc || "") + "</p>");
+  }
+  /* v28 pictures: overlay data in extra.js, keyed by question id (bank.json unchanged) */
+  function xq(q) { return (window.G1_X || {})[q.id] || {}; }
+  function qText(q, lvl) { var x = xq(q); return lvl && lvl < 3 && x.sq ? x.sq : q.q; }
+  function picSrc(spec, x, rev) {
+    if (!spec) return "";
+    if (spec.indexOf("f:") === 0) return '<img src="' + esc((window.G1_FIG || {})[spec.slice(2)] || "") + '" alt="Diagram from the MTO Driver\'s Handbook">';
+    if (spec.indexOf("img:") === 0) return '<img src="' + esc((window.G1_IMG || {})[spec.slice(4)] || "") + '" alt="Road sign">';
+    if (spec.indexOf("sh:") === 0) { var a = spec.slice(3).split(","); return window.G1_SCENE ? G1_SCENE.shape(a[0], a[1], a[2], a[3]) : ""; }
+    return window.G1_SCENE ? G1_SCENE.render(spec, x.n, rev) : "";
+  }
+  function hasPic(q) { var x = xq(q); return !!(x.p || x.pi); }
+  function picHtml(q, rev, cls) {
+    var x = xq(q);
+    if (x.pi) return '<div class="sign"><img src="' + esc((window.G1_IMG || {})[x.pi] || "") + '" alt="Road sign example"></div>';
+    if (!x.p) return "";
+    var spec = rev && x.fp ? x.fp : x.p;
+    return '<div class="pic' + (cls ? " " + cls : "") + (spec.indexOf("f:") === 0 ? " fig" : "") + '" data-pic="' + esc(q.id) + '">' + picSrc(spec, x, rev) + "</div>";
+  }
+  function photoHtml(q) {
+    var x = xq(q), ph = x.ph && (window.G1_PHOTO || {})[x.ph]; if (!ph) return "";
+    return '<figure class="photo"><img src="' + esc(ph.src) + '" alt="Street photo of this sign"><figcaption>In the wild</figcaption></figure>';
+  }
+  function creditHtml(q) {
+    var x = xq(q), o = "", ph = x.ph && (window.G1_PHOTO || {})[x.ph];
+    if (ph) o += '<p class="small">Photo: ' + esc(ph.by) + ", " + esc(ph.lic) + ', <a href="' + esc(ph.url) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>';
+    if (x.p && (x.p.indexOf("f:") === 0 || (x.fp || "").indexOf("f:") === 0)) o += '<p class="small">Diagram: Official MTO Driver\'s Handbook, Ontario</p>';
+    if (x.ex || x.sq) o += '<p class="small">Ottawa scenes are written for this app, not taken from the handbook.</p>';
+    return o;
   }
   function srcLink(q, label) { return '<a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + (label || "Handbook section") + "</a>"; }
 
@@ -426,34 +455,40 @@
     if (it.status === "learning" && (c.phase !== "feedback" || it.attempts > 1)) h += '<p class="tag">Again · ' + it.streak + "/2</p>";
     if (c.phase === "teach") {
       var generic = q.img && q.q === "What does this sign mean?", line = shortLine(generic ? q.a : q.why[0]);
-      h += '<div class="card learn"><p class="muted small">' + esc(q.topic) + "</p>" + signHtml(q, true) +
-        '<p class="tline">' + esc(line) + '</p><div class="trick">Trick: ' + esc(q.trick) + "</div>" +
-        '<details class="more"><summary>More</summary>' + (generic ? "" : "<p><b>" + esc(q.q) + "</b></p>") + "<p>Answer: " + esc(q.a) + "</p><p>" + esc(q.why[0]) + '</p><p class="small">' + srcLink(q) + "</p></details></div>" +
+      var tx = xq(q), vis = q.img ? signHtml(q, true) : tx.po ? '<div class="sign">' + picSrc(tx.po[q.a], tx, true) + "</div>" : picHtml(q, true), ph = photoHtml(q);
+      h += '<div class="card learn"><p class="muted small">' + esc(q.topic) + "</p>" + (ph ? '<div class="duo">' + vis + ph + "</div>" : vis) +
+        '<p class="tline">' + esc(line) + "</p>" + (tx.ex ? '<p class="ex"><span aria-hidden="true">🚗</span> ' + esc(tx.ex) + "</p>" : "") + '<div class="trick">Trick: ' + esc(q.trick) + "</div>" +
+        '<details class="more"><summary>More</summary>' + (generic ? "" : "<p><b>" + esc(q.q) + "</b></p>") + "<p>Answer: " + esc(q.a) + "</p><p>" + esc(q.why[0]) + "</p>" + creditHtml(q) + '<p class="small">' + srcLink(q) + "</p></details></div>" +
         '<div class="sticky-foot"><button class="btn primary block big" data-act="taught">Got it</button></div>';
       return h;
     }
-    h += '<div class="qwrap' + (fb ? " answered" : "") + '">' + signHtml(q) + '<p class="q">' + emph(q.q) + "</p></div>";
+    var X = xq(q), lv = sit.level, pgrid = lv < 3 && X.po;
+    h += '<div class="qwrap' + (fb ? " answered" : "") + '" data-qid="' + esc(q.id) + '">' + (q.img ? signHtml(q) : lv < 3 ? picHtml(q, fb) : X.pi ? picHtml(q) : "") + '<p class="q">' + emph(qText(q, lv)) + "</p></div>";
     var ok = fb && c.opts[c.pick].ok; if (fb) c.fbSeen = true;
-    h += '<div class="opts">';
+    h += '<div class="opts' + (pgrid ? " pgrid" : "") + '">';
     c.opts.forEach(function (o, i) {
       var cls = "opt o" + i, pick = i === c.pick;
       if (fb) { if (o.ok) cls += " right"; else if (pick) cls += " wrong"; else cls += " dim"; }
       var why = "";
       if (fb && c.more && sit.level < 3) why = '<span class="why">' + (o.ok ? "Right: " : pick ? "Your pick: " : "") + esc(o.w) + "</span>";
       var pop = pick && ok && c.gain ? '<span class="xppop" aria-hidden="true">+' + c.gain + "</span>" : "";
+      if (pgrid) { h += '<button class="' + cls + ' popt" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + '</span><span class="plab">' + esc(o.t) + '</span><span class="pim" aria-hidden="true">' + picSrc(X.po[o.t], X, true) + "</span>" + pop + "</button>"; return; }
       h += '<button class="' + cls + '" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o.t) + why + "</span>" + pop + "</button>";
     });
     h += "</div>";
     if (fb) {
       var right = c.opts.filter(function (o) { return o.ok; })[0];
       h += '<div class="fbk ' + (ok ? "good" : "miss") + '" id="fbk" role="status"><div class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "Right" : "Not quite") + "</div>";
-      if (sit.level === 3) h += '<p class="swhy">' + esc(shortLine(q.why[0])) + "</p>";
+      if (sit.level === 3) h += (!q.img && X.p ? picHtml(q, true, "sm") : X.po ? '<div class="sign sm">' + picSrc(X.po[q.a], X, true) + "</div>" : "") + '<p class="swhy">' + esc(shortLine(q.why[0])) + "</p>";
       else h += '<div class="trick">Trick: ' + esc(q.trick) + "</div>";
       h += '<button type="button" class="linkbtn" data-act="others" aria-expanded="' + !!c.more + '">' + (c.more ? "Less" : "More") + "</button>";
       if (c.more) {
         h += '<div class="moreBox">' + (sit.level === 3 ? '<p>' + esc(q.why[0]) + "</p>" : "") + (ok ? '<p class="small">Right: ' + esc(q.why[0]) + "</p>" : "");
         if (sit.level === 3) q.d.forEach(function (t, i) { h += '<p class="small">' + esc(t) + ": " + esc(q.why[i + 1]) + "</p>"; });
         if (c.notes && c.notes.length) h += '<p class="small">' + esc(c.notes.join(" · ")) + "</p>";
+        if (X.ex) h += '<p class="small ex">🚗 ' + esc(X.ex) + "</p>";
+        if (sit.level < 3 && X.sq) h += '<p class="small">Test wording: ' + esc(q.q) + "</p>";
+        h += creditHtml(q);
         h += '<p class="small">' + srcLink(q) + "</p></div>";
       }
       h += '</div><div class="nextbar"><button class="btn primary block big go" data-act="next">Next</button></div>';
@@ -466,18 +501,22 @@
     var big = ""; for (var k = 1; k <= 3; k++) big += '<span class="bs ' + (k <= rate ? "on" : "off") + '" style="animation-delay:' + (k * 0.18) + 's">★</span>';
     var h = '<div class="card cele clear"><div class="bigstars" role="img" aria-label="' + rate + ' of 3 stars">' + big + '</div><p class="xpbig">+' + sit.xp + ' XP</p><p class="rline">' + right + "/" + n + " · 🔥 " + streakNow() + "</p>";
     if (sit.starNew) h += '<p class="fb ok newstar">★ New star</p>';
+    var mv = motiveLine(); if (mv) h += '<p class="motive">' + esc(mv) + "</p>";
     sit.newBadges.forEach(function (b) { h += '<p class="fb ok">' + b.icon + " " + esc(b.name) + "</p>"; });
     h += '<button type="button" class="btn primary block big" data-act="keep">Next level</button><button type="button" class="btn block" data-act="home">Done</button></div>';
     h += '<details class="card more"><summary>More</summary>';
     if (missed.length) {
       missed.forEach(function (id) {
         var q = BY[id];
-        h += '<div class="mrow">' + signHtml(q, true) + "<p><b>" + esc(q.q) + "</b></p><p>Answer: " + esc(q.a) + "</p><p class=\"small\">" + esc(q.why[0]) + '</p><div class="trick">Trick: ' + esc(q.trick) + '</div><p class="small">' + srcLink(q) + "</p></div>";
+        h += '<div class="mrow">' + (q.img ? signHtml(q, true) : picHtml(q, true, "sm")) + "<p><b>" + esc(q.q) + "</b></p><p>Answer: " + esc(q.a) + "</p><p class=\"small\">" + esc(q.why[0]) + '</p><div class="trick">Trick: ' + esc(q.trick) + '</div><p class="small">' + srcLink(q) + "</p></div>";
       });
     } else h += "<p>No misses.</p>";
     h += '<textarea class="copy" readonly>' + esc(sit.summary) + '</textarea><button type="button" class="btn" data-act="copysit">Copy summary</button></details>';
     return h;
   }
+  /* small, occasional motivation on a new star only */
+  var MOTIVE = ["One step closer to the passenger seat being taken.", "Every rule you know makes the ride safer for her.", "Keep going. Soon you're the one picking her up.", "Licence first. Then the drives together.", "Another star. The keys are getting closer.", "Date nights behind the wheel are getting closer."];
+  function motiveLine() { if (!sit || !sit.starNew) return ""; var n = totalStars(); return n % 2 === 1 || n === SETS.length * 3 ? MOTIVE[Math.floor(n / 2) % MOTIVE.length] : ""; }
   function stars3(n) { var o = ""; for (var k = 1; k <= 3; k++) o += k <= n ? "★" : "☆"; return o; }
   function mockView() {
     if (mock.done) return mockResults();
@@ -545,6 +584,8 @@
       '<div class="row settings"><button type="button" class="btn" data-act="tsfx" aria-pressed="' + !!S.g.sfx + '">Sound: ' + (S.g.sfx ? "on" : "off") + '</button><button type="button" class="btn" data-act="tvib" aria-pressed="' + !!S.g.vib + '">Vibration: ' + (S.g.vib ? "on" : "off") + "</button></div>" +
       '<p class="muted small">Auto picks Learn, then Practice, then Check for each topic. Stars: 1 Learn, 2 Practice, 3 Check. Sound and vibration are off in the mock. iPhones do not vibrate in web apps.</p></details>';
     h += '<details class="card"><summary>About the real test</summary><p class="small">From drivetest.ca: multiple choice, at least 80% to pass, not timed. This mock uses 20 + 20 questions and needs 16 in each section, which is stricter than 80% total.</p><p class="small">8 questions are the official MTO sample questions word for word. The rest were written by Voiture in the handbook\'s wording, so they are practice, not real test questions. Sign pictures are from the official handbook.</p></details>';
+    h += '<details class="card"><summary>Picture credits</summary><p class="small">Sign pictures and road diagrams: Official MTO Driver\'s Handbook, © King\'s Printer for Ontario, used for personal study. Simple road scenes and icons are drawn for this app. The Ottawa scenario lines are written for this app to match the handbook rule; they are not official. In Learn and Practice, many rules questions use a scenario line; Check and the mock keep the test wording.</p>' +
+      Object.keys(window.G1_PHOTO || {}).map(function (k) { var ph = G1_PHOTO[k]; return '<p class="small">Street photo: ' + esc(ph.by) + ", " + esc(ph.lic) + ', <a href="' + esc(ph.url) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>'; }).join("") + "</details>";
     h += "<h2>Badges: " + badgeCount() + " of " + BADGES.length + "</h2>" + badgesHtml(true);
     h += '<div class="card"><h3>Copy summary for Voiture</h3><textarea class="copy" readonly>' + esc(summaryText()) + '</textarea><button class="btn primary block" data-act="copysum">Copy summary for Voiture</button></div>';
     h += "<h2>Topics by level</h2><table><thead><tr><th>Topic</th><th class=\"n\">L1</th><th class=\"n\">L2</th><th class=\"n\">L3</th></tr></thead><tbody>";
@@ -632,7 +673,7 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=27").then(function (r) { return r.json(); }), fetch("sets.json?v=27").then(function (r) { return r.json(); })])
+  Promise.all([fetch("bank.json?v=28").then(function (r) { return r.json(); }), fetch("sets.json?v=28").then(function (r) { return r.json(); })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
