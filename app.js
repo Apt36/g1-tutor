@@ -177,15 +177,14 @@
       }
     }
   }
-  /* keep the right answer (and the picked one) visible above the feedback sheet */
   function showAnswer() {
     var fbk = document.getElementById("fbk"); if (!fbk) return;
-    var rb = document.querySelector(".rbar"), minTop = (rb ? rb.getBoundingClientRect().bottom : 0) + 6;
+    var rb = document.querySelector(".rbar"), nb = document.querySelector(".nextbar");
+    var minTop = (rb ? rb.getBoundingClientRect().bottom : 0) + 6, maxBottom = window.innerHeight - (nb ? nb.getBoundingClientRect().height : 0) - 6;
     var picks = [document.querySelector(".opt.right"), document.querySelector(".opt.wrong")].filter(Boolean);
     var high = picks.reduce(function (a, e) { return Math.min(a, e.getBoundingClientRect().top); }, 1e9);
-    var vh = window.innerHeight, by = fbk.getBoundingClientRect().bottom - (vh - 10);
-    /* Next must be in view. On a very short screen the top of the options may scroll away a little. */
-    if (by > high - minTop + 120) by = high - minTop + 120;
+    /* show the whole feedback if it fits, but never scroll the picked and right options off the top */
+    var by = Math.min(fbk.getBoundingClientRect().bottom - maxBottom, high - minTop);
     if (by > 0) window.scrollBy({ top: by, behavior: "auto" });
   }
   function flushFx() {
@@ -436,7 +435,7 @@
         '<div class="sticky-foot"><button class="btn primary block big" data-act="taught">Got it. Quiz me</button></div>';
       return h;
     }
-    h += '<div class="qwrap">' + signHtml(q) + '<p class="q">' + emph(q.q) + "</p></div>";
+    h += '<div class="qwrap' + (fb ? " answered" : "") + '">' + signHtml(q) + '<p class="q">' + emph(q.q) + "</p></div>";
     var showWhy = fb && sit.level < 3, ok = fb && c.opts[c.pick].ok, fresh = fb && !c.fbSeen; if (fb) c.fbSeen = true;
     h += '<div class="opts">';
     c.opts.forEach(function (o, i) {
@@ -455,7 +454,7 @@
       if (ok && c.notes && c.notes.length) h += '<p class="small gnotes">' + esc(c.notes.join(" · ")) + "</p>";
       if (sit.level === 3) h += (!ok ? '<p class="sans">Answer: <b>' + esc(right.t) + "</b></p>" : "") + '<p class="swhy">' + esc(q.why[0]) + "</p>";
       else h += '<div class="trick">Trick: ' + esc(q.trick) + '</div><div class="row sheetlinks"><button type="button" class="linkbtn" data-act="others" aria-expanded="' + !!c.showOthers + '">' + (c.showOthers ? "Hide the others" : "See why the others are wrong") + '</button><span class="small">' + srcLink(q, "Handbook") + "</span></div>";
-      h += '<button class="btn primary block big go" data-act="next">Next</button></div>';
+      h += '</div><div class="nextbar"><button class="btn primary block big go" data-act="next">Next</button></div>';
     }
     return h;
   }
