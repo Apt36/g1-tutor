@@ -13,7 +13,7 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {};
   var app = document.getElementById("app");
   var level = 1;
-  var VER = window.G1_VERSION || "v25";
+  var VER = window.G1_VERSION || "v26";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -168,7 +168,7 @@
     var box = document.getElementById("fx"); if (!box || view === "mock") return;
     var m = document.createElement("div"); m.className = "fxmsg s" + size; m.textContent = text; box.appendChild(m);
     setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 2300);
-    if (!REDUCED && size >= 2) {
+    if (!REDUCED && size >= 3) {
       var cols = ["#ffcc00", "#1d7a3a", "#2b6cb0", "#e5543c", "#8e44ad"], n = size >= 3 ? 36 : 18;
       for (var i = 0; i < n; i++) {
         var p = document.createElement("i"); p.className = "conf"; p.style.left = Math.round(Math.random() * 100) + "%"; p.style.background = cols[i % cols.length];
@@ -179,21 +179,14 @@
   }
   /* keep the right answer (and the picked one) visible above the feedback sheet */
   function showAnswer() {
-    var sh = document.querySelector(".sheet"), rt = document.querySelector(".opt.right"); if (!sh || !rt) return;
-    var wr = document.querySelector(".opt.wrong"), top = window.innerHeight - sh.offsetHeight, low = rt.getBoundingClientRect().bottom, high = rt.getBoundingClientRect().top;
-    if (wr) { var b = wr.getBoundingClientRect(); low = Math.max(low, b.bottom); high = Math.min(high, b.top); }
-    var over = low - top + 14, room = high - 80;
-    var by = Math.min(over, room); if (by > 0) window.scrollBy({ top: by, behavior: REDUCED ? "auto" : "smooth" });
-  }
-  function sparks(el) {
-    var box = document.getElementById("fx"); if (REDUCED || !el || !box || view === "mock") return;
-    var r = el.getBoundingClientRect(), cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.5, cols = ["#58cc02", "#89e219", "#ffc800", "#1cb0f6"];
-    for (var i = 0; i < 16; i++) {
-      var a = (i / 16) * 6.283 + Math.random() * 0.3, d = 70 + Math.random() * 80, p = document.createElement("i"); p.className = "spark";
-      p.style.left = Math.round(cx) + "px"; p.style.top = Math.round(cy) + "px"; p.style.background = cols[i % cols.length];
-      p.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px"); p.style.setProperty("--dy", Math.round(Math.sin(a) * d) + "px"); box.appendChild(p);
-      (function (n) { setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(p);
-    }
+    var fbk = document.getElementById("fbk"); if (!fbk) return;
+    var rb = document.querySelector(".rbar"), minTop = (rb ? rb.getBoundingClientRect().bottom : 0) + 6;
+    var picks = [document.querySelector(".opt.right"), document.querySelector(".opt.wrong")].filter(Boolean);
+    var high = picks.reduce(function (a, e) { return Math.min(a, e.getBoundingClientRect().top); }, 1e9);
+    var vh = window.innerHeight, by = fbk.getBoundingClientRect().bottom - (vh - 10);
+    /* Next must be in view. On a very short screen the top of the options may scroll away a little. */
+    if (by > high - minTop + 120) by = high - minTop + 120;
+    if (by > 0) window.scrollBy({ top: by, behavior: "auto" });
   }
   function flushFx() {
     var list = FX; FX = []; if (view === "mock") return;
@@ -216,7 +209,7 @@
     if (!q.img) return "";
     return '<div class="sign"><img src="' + esc((window.G1_IMG || {})[q.img] || "") + '" alt="' + esc(q.desc || "Road sign") + '"></div><p class="muted small">' + esc(q.desc || "") + "</p>";
   }
-  function srcLink(q) { return '<a href="' + esc(q.src) + '" target="_blank" rel="noopener">Handbook section</a>'; }
+  function srcLink(q, label) { return '<a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + (label || "Handbook section") + "</a>"; }
 
   /* ---------- sittings (Levels 1 to 3) ---------- */
   function startSitting(lvl, ids, name, setId, extra) {
@@ -269,7 +262,6 @@
     checkBadges(false).forEach(function (b) { sit.newBadges.push(b); });
     save(); render();
     if (snd) sfx(snd); if (vib) buzz(vib);
-    if (ok) sparks(document.querySelector(".opt.right"));
     showAnswer();
     flushFx();
   }
@@ -343,14 +335,11 @@
   /* ---------- game views ---------- */
   function heroHtml() {
     var r = rankInfo(), st = streakNow(), done = studiedToday(), goal = S.g.goal, met = done >= goal;
-    var msg = st === 0 ? "Study today to start a streak." : (done === 0 ? "Study today to keep your " + st + " day streak." : "Streak is safe for today.");
-    var h = '<section class="hero" aria-label="Your rank"><div class="heroTop"><div><span class="eyebrow">Rank ' + (r.i + 1) + " of " + RANKS.length + '</span><div class="rank">' + esc(r.name) + '</div></div><div class="xpbig"><b>' + r.xp + "</b> XP</div></div>" +
-      '<div class="xpbar" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + r.pct + '"><i style="width:' + r.pct + '%"></i></div>' +
-      '<p class="small herosub">' + (r.next ? (r.to - r.xp) + " XP to " + esc(r.next) : "Top rank. Keep it sharp with mocks.") + "</p>" +
-      '<div class="chips"><div class="chip"><span class="cl">Streak</span><b>🔥 ' + st + (st === 1 ? " day" : " days") + '</b><span class="cs">Best: ' + S.g.bestStreak + "</span></div>" +
-      '<div class="chip"><span class="cl">Daily goal</span><b>' + (met ? "Done ✓" : Math.min(done, goal) + " of " + goal) + '</b><div class="xpbar sm"><i style="width:' + Math.min(100, Math.round(done / goal * 100)) + '%"></i></div></div></div>' +
-      '<p class="small herosub">' + esc(msg) + "</p></section>";
-    return h;
+    return '<section class="status" aria-label="Your rank"><div class="srow"><b>Rank ' + (r.i + 1) + ": " + esc(r.name) + "</b><span>" + r.xp + " XP</span></div>" +
+      '<div class="bar" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + r.pct + '"><i style="width:' + r.pct + '%"></i></div>' +
+      '<p class="small muted">' + (r.next ? (r.to - r.xp) + " XP to " + esc(r.next) : "Top rank. Keep it sharp with mocks.") + "</p>" +
+      '<div class="srow small"><span>Streak: ' + st + (st === 1 ? " day" : " days") + " (best " + S.g.bestStreak + ")</span><span>Daily goal: " + (met ? "done ✓" : Math.min(done, goal) + " of " + goal) + "</span></div>" +
+      '<p class="small muted">' + (st === 0 ? "Study today to start a streak." : done === 0 ? "Study today to keep your " + st + " day streak." : "Streak is safe for today.") + "</p></section>";
   }
   function badgesHtml(full) {
     var h = '<div class="badges">';
@@ -373,56 +362,52 @@
   }
   function mapHtml() {
     var h = "", lastSec = "", nextId = nextSetId(level), idx = 0, open = false;
-    function worldStats(sec) { var l = SETS.filter(function (s) { return s.sec === sec; }); var lit = l.filter(function (s) { return starsFor(s.id) > 0; }).length, stars = 0; l.forEach(function (s) { stars += starsFor(s.id); }); return lit + " of " + l.length + " lit, " + stars + " of " + l.length * 3 + " stars"; }
+    function worldStats(sec) { var l = SETS.filter(function (s) { return s.sec === sec; }); var lit = l.filter(function (s) { return starsFor(s.id) > 0; }).length, stars = 0; l.forEach(function (s) { stars += starsFor(s.id); }); return lit + " of " + l.length + " started, " + stars + " of " + l.length * 3 + " stars"; }
     SETS.forEach(function (st) {
       if (st.sec !== lastSec) {
         if (open) h += "</div>";
         lastSec = st.sec; idx = 0; open = true;
-        h += '<h2 class="world">' + (st.sec === "signs" ? "World 1: Signs, lights and markings" : "World 2: Rules of the road") + '</h2><p class="muted small">' + worldStats(st.sec) + '</p><div class="path">';
+        h += '<h2 class="world">' + (st.sec === "signs" ? "Signs, lights and markings" : "Rules of the road") + '</h2><p class="muted small">' + worldStats(st.sec) + '</p><div class="path">';
       }
       idx++;
       var stars = starsFor(st.id), isNext = st.id === nextId;
-      var cls = "node " + (st.sec === "signs" ? "sign" : "rule") + (stars ? " lit s" + stars : "") + (isNext ? " next" : "");
-      var sg = ""; for (var k = 1; k <= 3; k++) sg += '<span class="' + (k <= stars ? "on" : "off") + '">★</span>';
-      h += '<button class="' + cls + '" data-set="' + st.id + '" aria-label="' + esc(st.name) + ", " + stars + ' of 3 stars"><span class="pin" aria-hidden="true"><b>' + (stars === 3 ? "★" : idx) + '</b></span><span class="ntxt"><b>' + esc(st.name) + '</b><span class="muted small">' + st.qids.length + " questions" + (isNext ? " · next up" : "") + '</span></span><span class="stars" aria-hidden="true">' + sg + "</span></button>";
+      var cls = "node" + (stars ? " lit s" + stars : "") + (isNext ? " next" : "");
+      var sg = ""; for (var k = 1; k <= 3; k++) sg += '<span class="' + (k <= stars ? "on" : "off") + '">' + (k <= stars ? "★" : "☆") + "</span>";
+      h += '<button class="' + cls + '" data-set="' + st.id + '" aria-label="' + esc(st.name) + ", " + stars + ' of 3 stars' + (isNext ? ", next up" : "") + '"><span class="num" aria-hidden="true">' + idx + '</span><span class="ntxt"><b>' + esc(st.name) + '</b></span><span class="nmeta" aria-hidden="true"><span class="stars">' + sg + "</span>" + (isNext ? '<span class="nexttag">Next</span>' : '<span class="muted cnt">' + st.qids.length + " questions</span>") + "</span></button>";
     });
     if (open) h += "</div>";
     return h;
   }
-
   function homeView() {
     var due = dueIds();
-    var h = "<h1>G1 Tutor</h1><p>" + esc(goalLine()) + "</p>" + heroHtml();
+    var h = '<p class="muted small">' + esc(goalLine()) + "</p>" + heroHtml();
     if (due.length) h += '<div class="card"><h3>Review first: ' + due.length + ' due</h3><p class="muted small">Questions you missed on earlier days. Up to ' + (S.g.quick ? 5 : 15) + ' at a time, at the level picked below.</p>' +
       '<button class="btn primary block big" data-act="review">Start review</button></div>';
-    h += '<div class="card play"><h3>Pick a level</h3><div class="seg" role="group" aria-label="Level">';
+    h += '<div class="card play"><h3>Level</h3><div class="seg" role="group" aria-label="Level">';
     [1, 2, 3].forEach(function (l) { h += '<button type="button" data-level="' + l + '" class="' + (l === level ? "on" : "") + '">' + LEVELS[l].short + " " + LEVELS[l].name + "</button>"; });
     h += '</div><p class="muted small">' + esc(LEVELS[level].what) + "</p>";
-    h += '<h3>Round size</h3><div class="seg" role="group" aria-label="Round size"><button type="button" data-round="full" class="' + (S.g.quick ? "" : "on") + '">Full set</button><button type="button" data-round="quick" class="' + (S.g.quick ? "on" : "") + '">Quick 5 (bus ride)</button></div>';
+    h += '<h3>Round size</h3><div class="seg" role="group" aria-label="Round size"><button type="button" data-round="full" class="' + (S.g.quick ? "" : "on") + '">Full set</button><button type="button" data-round="quick" class="' + (S.g.quick ? "on" : "") + '">Quick 5</button></div>';
     var nid = nextSetId(level);
-    h += nid ? '<button class="btn primary block big" data-act="playnext">▶ Play next: ' + esc(SETBY[nid].name) + "</button>" : '<p class="fb ok">Every topic has a star at this level. Try the next level, or take a mock.</p>';
+    h += nid ? '<button class="btn primary block big" data-act="playnext">Play next: ' + esc(SETBY[nid].name) + "</button>" : '<p class="fb ok">Every topic has a star at this level. Try the next level, or take a mock.</p>';
     h += "</div>";
-    h += "<h2>Your map</h2><p class=\"muted small\">Star 1 is Learn, star 2 is Practice, star 3 is Check. Tap a topic to play it at the level above.</p>";
-    h += mapHtml();
-    h += '<button class="set" data-act="weak"><span class="nm">Weak spots</span><span class="tag">' + weakIds().length + " questions</span></button>";
-    h += "<h2>Badges: " + badgeCount() + " of " + BADGES.length + "</h2>" + badgesHtml(false);
-    h += "<h2>Level 4 Mock</h2><div class=\"card\">" +
-      "<p>20 sign questions and 20 rules questions, drawn at random. One at a time, no feedback until the end. Pass needs 16 of 20 (80%) in each section. No game effects in here. It is the real format. Results give XP and badges.</p>" +
-      readinessHtml() + '<button class="btn primary block" data-act="mock">Start a mock</button></div>';
-    h += '<details class="card"><summary><b>How to use this</b></summary><ol class="steps">' +
-      "<li>Do each topic at Level 1 Learn. Each finished topic gives a star.</li><li>Then do it again at Level 2 Practice, then Level 3 Check.</li>" +
+    h += '<details class="card"><summary>How stars and the steps work</summary><p class="small">Star 1 is Learn, star 2 is Practice, star 3 is Check. Tap any topic below to play it at the level above.</p><ol class="steps">' +
+      "<li>Do each topic at Level 1 Learn, then Level 2 Practice, then Level 3 Check.</li>" +
       "<li>Short on time? Pick Quick 5. Five questions count toward the topic too.</li>" +
       "<li>When every topic is done at Level 3, take Mocks until the readiness bar is full: " + READY_RUN + " in a row with 18+/20 in both sections.</li>" +
       "<li>Start each visit with Review if it shows up. Those are misses from earlier days.</li></ol>" +
       '<p class="muted small">Progress is saved on this phone, in this app only. It does not sync. After each set, tap Copy and send the summary line to Voiture.</p></details>';
-    h += '<details class="card"><summary><b>Game settings</b></summary><div class="row settings"><button type="button" class="btn" data-act="tsfx" aria-pressed="' + !!S.g.sfx + '">Sound: ' + (S.g.sfx ? "on" : "off") + '</button><button type="button" class="btn" data-act="tvib" aria-pressed="' + !!S.g.vib + '">Vibration: ' + (S.g.vib ? "on" : "off") + "</button></div>" +
+    h += mapHtml();
+    h += '<button class="set" data-act="weak"><span class="nm">Weak spots</span><span class="tag">' + weakIds().length + " questions</span></button>";
+    h += '<details class="card"><summary>Badges: ' + badgeCount() + " of " + BADGES.length + "</summary>" + badgesHtml(false) + "</details>";
+    h += "<h2>Level 4 Mock</h2><div class=\"card\">" +
+      "<p>20 sign questions and 20 rules questions, drawn at random. One at a time, no feedback until the end. Pass needs 16 of 20 (80%) in each section. No game effects in the mock. Results give XP and badges.</p>" +
+      readinessHtml() + '<button class="btn primary block" data-act="mock">Start a mock</button></div>';
+    h += '<details class="card"><summary>Game settings</summary><div class="row settings"><button type="button" class="btn" data-act="tsfx" aria-pressed="' + !!S.g.sfx + '">Sound: ' + (S.g.sfx ? "on" : "off") + '</button><button type="button" class="btn" data-act="tvib" aria-pressed="' + !!S.g.vib + '">Vibration: ' + (S.g.vib ? "on" : "off") + "</button></div>" +
       '<h3>Daily goal (answers)</h3><div class="seg" role="group" aria-label="Daily goal">' + [5, 10, 20].map(function (g) { return '<button type="button" data-goal="' + g + '" class="' + (S.g.goal === g ? "on" : "") + '">' + g + "</button>"; }).join("") + '</div><p class="muted small">Sound and vibration only play in Levels 1 to 3, never in the mock. Vibration works on most Android phones. iPhones do not support it in web apps.</p></details>';
-    h += '<p class="muted small verline">G1 Tutor ' + esc(VER) + "</p>";
-    h += '<div class="card small muted"><p>About the real test (from drivetest.ca): multiple choice, two or three sections such as signs and rules of the road, at least 80% total to pass, not timed, usually 20 to 30 minutes. The number of questions and a mark per section are not published; this mock uses 20 + 20 and 16 in each, which is stricter than 80% total.</p>' +
-      "<p>8 questions are the official MTO sample questions word for word. All the others were written by Voiture in the handbook's wording, so they are practice, not real test questions. Sign pictures are the official handbook images.</p></div>";
+    h += '<details class="card"><summary>About the real test</summary><p class="small">From drivetest.ca: multiple choice, two or three sections such as signs and rules of the road, at least 80% total to pass, not timed, usually 20 to 30 minutes. The number of questions and a mark per section are not published; this mock uses 20 + 20 and 16 in each, which is stricter than 80% total.</p>' +
+      "<p class=\"small\">8 questions are the official MTO sample questions word for word. All the others were written by Voiture in the handbook's wording, so they are practice, not real test questions. Sign pictures are the official handbook images.</p></details>";
     return h;
   }
-
   function comboMeter() {
     var c = sit.combo, nx = c < 3 ? 3 : c < 5 ? 5 : c < 10 ? 10 : (Math.floor(c / 10) + 1) * 10, prev = c < 3 ? 0 : c < 5 ? 3 : c < 10 ? 5 : Math.floor(c / 10) * 10;
     var pct = Math.round((c - prev) / (nx - prev) * 100);
@@ -436,45 +421,41 @@
       return dh + endSitView();
     }
     var c = sit.cur, q = BY[c.id], it = sit.items[c.id], fb = c.phase === "feedback";
-    var enter = !c.seen; c.seen = true;
     var pct = total ? Math.round(m / total * 100) : 0;
-    var cpct = (function () { var cc = sit.combo, nx = cc < 3 ? 3 : cc < 5 ? 5 : cc < 10 ? 10 : (Math.floor(cc / 10) + 1) * 10, pv = cc < 3 ? 0 : cc < 5 ? 3 : cc < 10 ? 5 : Math.floor(cc / 10) * 10; return Math.round((cc - pv) / (nx - pv) * 100); })();
     var h = '<div class="rbar"><button type="button" class="x" data-act="quit" aria-label="Leave this round">✕</button>' +
       '<div class="rprog" role="progressbar" aria-label="Mastered in this round" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + m + '"><i style="width:' + pct + '%"></i></div>' +
       '<span class="rchip cmb' + (sit.combo >= 3 ? " hot" : "") + '" aria-label="' + sit.combo + ' in a row">🔥 ' + sit.combo + "</span>" +
-      '<span class="rchip xpc" aria-label="XP this round">⚡ ' + sit.xp + " XP</span>" +
+      '<span class="rchip xpc" aria-label="XP this round">' + sit.xp + " XP</span>" +
       '<button type="button" class="x" id="sndBtn2" data-act="tsfx" aria-label="Sound">' + (S.g.sfx ? "🔊" : "🔇") + "</button></div>" +
-      '<div class="cmeter" aria-hidden="true"><i style="width:' + cpct + '%"></i></div>' +
-      '<p class="rsub">' + LEVELS[sit.level].short + " " + LEVELS[sit.level].name + " · " + esc(sit.name) + " · " + m + " of " + total + " mastered · " + esc(VER) + "</p>";
-    if (it.status === "learning" && (c.phase !== "feedback" || it.attempts > 1)) h += '<p class="tag">Coming back: get it right twice in a row (' + it.streak + " of 2)</p>";
+      '<p class="rsub">' + (sit.quick ? "Quick 5 · " : !sit.setId ? esc(sit.name) + " · " : "") + LEVELS[sit.level].name + " · " + m + "/" + total + "</p>";
+    if (it.status === "learning" && (c.phase !== "feedback" || it.attempts > 1)) h += '<p class="tag">Coming back: right twice in a row (' + it.streak + " of 2)</p>";
     if (c.phase === "teach") {
-      h += '<div class="card learn' + (enter ? " enter" : "") + '"><p class="muted small">Learn · ' + esc(q.topic) + "</p>" + signHtml(q) +
+      h += '<div class="card learn"><p class="muted small">Learn · ' + esc(q.topic) + "</p>" + signHtml(q) +
         "<h3>" + esc(q.img ? "What it means" : "The rule") + "</h3><p><b>" + esc(q.img && q.q === "What does this sign mean?" ? q.a : q.q + " " + q.a) + "</b></p>" +
         "<p>" + esc(q.why[0]) + "</p>" + '<div class="trick">Trick: ' + esc(q.trick) + "</div><p class=\"small\">" + srcLink(q) + "</p></div>" +
         '<div class="sticky-foot"><button class="btn primary block big" data-act="taught">Got it. Quiz me</button></div>';
       return h;
     }
-    h += '<div class="qwrap' + (enter ? " enter" : "") + '">' + signHtml(q) + '<p class="q">' + emph(q.q) + "</p></div>";
+    h += '<div class="qwrap">' + signHtml(q) + '<p class="q">' + emph(q.q) + "</p></div>";
     var showWhy = fb && sit.level < 3, ok = fb && c.opts[c.pick].ok, fresh = fb && !c.fbSeen; if (fb) c.fbSeen = true;
     h += '<div class="opts">';
     c.opts.forEach(function (o, i) {
       var cls = "opt o" + i, pick = i === c.pick;
-      if (fb) { if (o.ok) cls += " right" + (fresh ? " fresh" : ""); else if (pick) cls += " wrong" + (fresh ? " shake" : ""); else if (!c.showOthers) cls += " dim"; }
+      if (fb) { if (o.ok) cls += " right"; else if (pick) cls += " wrong"; else if (!c.showOthers) cls += " dim"; }
       var why = "";
       if (showWhy && (o.ok || pick || c.showOthers)) why = '<span class="why">' + (o.ok ? "Right: " : pick ? "Your pick: " : "") + esc(o.w) + "</span>";
-      var pop = fresh && pick && ok && c.gain ? '<span class="xppop" aria-hidden="true">+' + c.gain + "</span>" : "";
+      var pop = pick && ok && c.gain ? '<span class="xppop" aria-hidden="true">+' + c.gain + " XP</span>" : "";
       h += '<button class="' + cls + '" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o.t) + why + "</span>" + pop + "</button>";
     });
     h += "</div>";
     if (fb) {
       var right = c.opts.filter(function (o) { return o.ok; })[0];
-      h += '<div class="sheetpad"></div><div class="sheet ' + (ok ? "good" : "miss") + (fresh ? " fresh" : "") + '" role="status"><div class="sheetin">' +
-        '<div class="fb ' + (ok ? "ok" : "no") + '">' + esc(ok ? PRAISE[sit.steps % PRAISE.length] + (c.gain ? " +" + c.gain + " XP" : "") : "Not quite, it comes back") + "</div>";
+      h += '<div class="fbk ' + (ok ? "good" : "miss") + '" id="fbk" role="status">' +
+        '<div class="fb ' + (ok ? "ok" : "no") + '">' + esc(ok ? "Right." + (c.gain ? " +" + c.gain + " XP" : "") : "Not quite. It comes back in a few questions.") + "</div>";
       if (ok && c.notes && c.notes.length) h += '<p class="small gnotes">' + esc(c.notes.join(" · ")) + "</p>";
-      if (!ok) h += '<p class="sans">Answer: <b>' + esc(right.t) + '</b></p><p class="small gnotes">It comes back in a few questions. That is how it sticks.</p>';
-      if (sit.level === 3) h += '<p class="swhy">' + esc(q.why[0]) + "</p>";
-      else h += '<div class="trick">Trick: ' + esc(q.trick) + '</div><div class="row sheetlinks"><button type="button" class="linkbtn" data-act="others" aria-expanded="' + !!c.showOthers + '">' + (c.showOthers ? "Hide the others" : "See why the others are wrong") + '</button><span class="small">' + srcLink(q) + "</span></div>";
-      h += '<button class="btn block big go" data-act="next">Next</button></div></div>';
+      if (sit.level === 3) h += (!ok ? '<p class="sans">Answer: <b>' + esc(right.t) + "</b></p>" : "") + '<p class="swhy">' + esc(q.why[0]) + "</p>";
+      else h += '<div class="trick">Trick: ' + esc(q.trick) + '</div><div class="row sheetlinks"><button type="button" class="linkbtn" data-act="others" aria-expanded="' + !!c.showOthers + '">' + (c.showOthers ? "Hide the others" : "See why the others are wrong") + '</button><span class="small">' + srcLink(q, "Handbook") + "</span></div>";
+      h += '<button class="btn primary block big go" data-act="next">Next</button></div>';
     }
     return h;
   }
@@ -641,7 +622,7 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=25").then(function (r) { return r.json(); }), fetch("sets.json?v=25").then(function (r) { return r.json(); })])
+  Promise.all([fetch("bank.json?v=26").then(function (r) { return r.json(); }), fetch("sets.json?v=26").then(function (r) { return r.json(); })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
