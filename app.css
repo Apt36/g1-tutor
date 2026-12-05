@@ -112,7 +112,7 @@ body.inround main{padding-top:0}
 .fbk .trick{background:transparent;margin:8px 0}
 .sheetlinks{justify-content:space-between;gap:6px;margin:0 0 8px}
 .linkbtn{min-height:44px;padding:6px 2px;background:none;border:0;font-weight:600;font-size:14px;color:var(--focus);text-decoration:underline;cursor:pointer}
-.fbk .btn.go{margin-top:2px}
+.nextbar{border-top:1px solid var(--line);position:sticky;bottom:0;z-index:4;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-top:6px}
 .rswap{height:calc(8px + env(safe-area-inset-bottom))}
 /* summary screens */
 .cele{border:2px solid var(--okLine)}
