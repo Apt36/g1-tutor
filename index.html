@@ -17,7 +17,7 @@
 <script>
 /* Version check: if this page is older than the site, reload once from the network with a new URL (skips every cache). */
 (function () {
-  window.G1_VERSION = "v26";
+  window.G1_VERSION = "v27";
   try {
     if (navigator.onLine === false || !window.fetch) return;
     var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
@@ -31,24 +31,22 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="app.css?v=26">
+<link rel="stylesheet" href="app.css?v=27">
 </head>
 <body class="game">
 <header class="top">
-  <button class="brand" id="homeBtn" type="button" aria-label="Home"><span class="dia" aria-hidden="true"></span>G1 Tutor</button>
-  <nav class="tabs">
-    <button type="button" data-nav="home">Study</button>
-    <button type="button" data-nav="progress">Progress</button>
-  </nav>
+  <button class="brand" id="homeBtn" type="button" aria-label="Path"><span class="dia" aria-hidden="true"></span></button>
+  <div class="hstat" id="hstat"></div>
+  <nav class="tabs"><button type="button" data-nav="progress" aria-label="Progress and settings">&#9776;</button></nav>
 </header>
 <main id="app" aria-live="polite"><p class="muted pad">Loading...</p></main>
-<footer class="foot">G1 Tutor <span id="ver">v26</span></footer>
+<footer class="foot">G1 Tutor <span id="ver">v27</span></footer>
 <div id="toast" role="status"></div>
 <div id="fx" role="status" aria-live="polite"></div>
-<script src="img-1.js?v=26"></script>
-<script src="img-2.js?v=26"></script>
-<script src="img-3.js?v=26"></script>
-<script src="img-4.js?v=26"></script>
-<script src="app.js?v=26"></script>
+<script src="img-1.js?v=27"></script>
+<script src="img-2.js?v=27"></script>
+<script src="img-3.js?v=27"></script>
+<script src="img-4.js?v=27"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>
