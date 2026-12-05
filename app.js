@@ -13,6 +13,8 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {};
   var app = document.getElementById("app");
   var level = 1;
+  var VER = window.G1_VERSION || "v25";
+  var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
   /* ---------- helpers ---------- */
@@ -175,6 +177,24 @@
       }
     }
   }
+  /* keep the right answer (and the picked one) visible above the feedback sheet */
+  function showAnswer() {
+    var sh = document.querySelector(".sheet"), rt = document.querySelector(".opt.right"); if (!sh || !rt) return;
+    var wr = document.querySelector(".opt.wrong"), top = window.innerHeight - sh.offsetHeight, low = rt.getBoundingClientRect().bottom, high = rt.getBoundingClientRect().top;
+    if (wr) { var b = wr.getBoundingClientRect(); low = Math.max(low, b.bottom); high = Math.min(high, b.top); }
+    var over = low - top + 14, room = high - 80;
+    var by = Math.min(over, room); if (by > 0) window.scrollBy({ top: by, behavior: REDUCED ? "auto" : "smooth" });
+  }
+  function sparks(el) {
+    var box = document.getElementById("fx"); if (REDUCED || !el || !box || view === "mock") return;
+    var r = el.getBoundingClientRect(), cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.5, cols = ["#58cc02", "#89e219", "#ffc800", "#1cb0f6"];
+    for (var i = 0; i < 16; i++) {
+      var a = (i / 16) * 6.283 + Math.random() * 0.3, d = 70 + Math.random() * 80, p = document.createElement("i"); p.className = "spark";
+      p.style.left = Math.round(cx) + "px"; p.style.top = Math.round(cy) + "px"; p.style.background = cols[i % cols.length];
+      p.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px"); p.style.setProperty("--dy", Math.round(Math.sin(a) * d) + "px"); box.appendChild(p);
+      (function (n) { setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(p);
+    }
+  }
   function flushFx() {
     var list = FX; FX = []; if (view === "mock") return;
     list.forEach(function (f, i) { setTimeout(function () { celebrate(f.t, f.s); if (f.snd) sfx(f.snd); if (f.vib) buzz(f.vib); }, i * 1100); });
@@ -249,6 +269,8 @@
     checkBadges(false).forEach(function (b) { sit.newBadges.push(b); });
     save(); render();
     if (snd) sfx(snd); if (vib) buzz(vib);
+    if (ok) sparks(document.querySelector(".opt.right"));
+    showAnswer();
     flushFx();
   }
   function finishSitting() {
@@ -395,6 +417,7 @@
       '<p class="muted small">Progress is saved on this phone, in this app only. It does not sync. After each set, tap Copy and send the summary line to Voiture.</p></details>';
     h += '<details class="card"><summary><b>Game settings</b></summary><div class="row settings"><button type="button" class="btn" data-act="tsfx" aria-pressed="' + !!S.g.sfx + '">Sound: ' + (S.g.sfx ? "on" : "off") + '</button><button type="button" class="btn" data-act="tvib" aria-pressed="' + !!S.g.vib + '">Vibration: ' + (S.g.vib ? "on" : "off") + "</button></div>" +
       '<h3>Daily goal (answers)</h3><div class="seg" role="group" aria-label="Daily goal">' + [5, 10, 20].map(function (g) { return '<button type="button" data-goal="' + g + '" class="' + (S.g.goal === g ? "on" : "") + '">' + g + "</button>"; }).join("") + '</div><p class="muted small">Sound and vibration only play in Levels 1 to 3, never in the mock. Vibration works on most Android phones. iPhones do not support it in web apps.</p></details>';
+    h += '<p class="muted small verline">G1 Tutor ' + esc(VER) + "</p>";
     h += '<div class="card small muted"><p>About the real test (from drivetest.ca): multiple choice, two or three sections such as signs and rules of the road, at least 80% total to pass, not timed, usually 20 to 30 minutes. The number of questions and a mark per section are not published; this mock uses 20 + 20 and 16 in each, which is stricter than 80% total.</p>' +
       "<p>8 questions are the official MTO sample questions word for word. All the others were written by Voiture in the handbook's wording, so they are practice, not real test questions. Sign pictures are the official handbook images.</p></div>";
     return h;
@@ -407,37 +430,51 @@
   }
   function sitView() {
     var total = sit.ids.length, m = masteredCount();
-    var head = '<p class="muted small">' + LEVELS[sit.level].short + " " + LEVELS[sit.level].name + " · " + esc(sit.name) + "</p>" +
-      "<p><b>" + m + " of " + total + " mastered</b></p>" + progressBar(m, total);
-    if (!sit.done) head += comboMeter();
-    if (sit.done) return head + endSitView();
-    var c = sit.cur, q = BY[c.id], it = sit.items[c.id];
-    var h = head;
+    if (sit.done) {
+      var dh = '<p class="muted small">' + LEVELS[sit.level].short + " " + LEVELS[sit.level].name + " · " + esc(sit.name) + "</p>" +
+        "<p><b>" + m + " of " + total + " mastered</b></p>" + progressBar(m, total);
+      return dh + endSitView();
+    }
+    var c = sit.cur, q = BY[c.id], it = sit.items[c.id], fb = c.phase === "feedback";
+    var enter = !c.seen; c.seen = true;
+    var pct = total ? Math.round(m / total * 100) : 0;
+    var cpct = (function () { var cc = sit.combo, nx = cc < 3 ? 3 : cc < 5 ? 5 : cc < 10 ? 10 : (Math.floor(cc / 10) + 1) * 10, pv = cc < 3 ? 0 : cc < 5 ? 3 : cc < 10 ? 5 : Math.floor(cc / 10) * 10; return Math.round((cc - pv) / (nx - pv) * 100); })();
+    var h = '<div class="rbar"><button type="button" class="x" data-act="quit" aria-label="Leave this round">✕</button>' +
+      '<div class="rprog" role="progressbar" aria-label="Mastered in this round" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + m + '"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="rchip cmb' + (sit.combo >= 3 ? " hot" : "") + '" aria-label="' + sit.combo + ' in a row">🔥 ' + sit.combo + "</span>" +
+      '<span class="rchip xpc" aria-label="XP this round">⚡ ' + sit.xp + " XP</span>" +
+      '<button type="button" class="x" id="sndBtn2" data-act="tsfx" aria-label="Sound">' + (S.g.sfx ? "🔊" : "🔇") + "</button></div>" +
+      '<div class="cmeter" aria-hidden="true"><i style="width:' + cpct + '%"></i></div>' +
+      '<p class="rsub">' + LEVELS[sit.level].short + " " + LEVELS[sit.level].name + " · " + esc(sit.name) + " · " + m + " of " + total + " mastered · " + esc(VER) + "</p>";
     if (it.status === "learning" && (c.phase !== "feedback" || it.attempts > 1)) h += '<p class="tag">Coming back: get it right twice in a row (' + it.streak + " of 2)</p>";
     if (c.phase === "teach") {
-      h += '<div class="card"><p class="muted small">Learn · ' + esc(q.topic) + "</p>" + signHtml(q) +
+      h += '<div class="card learn' + (enter ? " enter" : "") + '"><p class="muted small">Learn · ' + esc(q.topic) + "</p>" + signHtml(q) +
         "<h3>" + esc(q.img ? "What it means" : "The rule") + "</h3><p><b>" + esc(q.img && q.q === "What does this sign mean?" ? q.a : q.q + " " + q.a) + "</b></p>" +
         "<p>" + esc(q.why[0]) + "</p>" + '<div class="trick">Trick: ' + esc(q.trick) + "</div><p class=\"small\">" + srcLink(q) + "</p></div>" +
-        '<div class="sticky-foot"><button class="btn primary block" data-act="taught">Got it. Quiz me</button></div>';
+        '<div class="sticky-foot"><button class="btn primary block big" data-act="taught">Got it. Quiz me</button></div>';
       return h;
     }
-    h += signHtml(q) + '<p class="q">' + emph(q.q) + "</p>";
-    var showWhy = c.phase === "feedback" && sit.level < 3;
+    h += '<div class="qwrap' + (enter ? " enter" : "") + '">' + signHtml(q) + '<p class="q">' + emph(q.q) + "</p></div>";
+    var showWhy = fb && sit.level < 3, ok = fb && c.opts[c.pick].ok, fresh = fb && !c.fbSeen; if (fb) c.fbSeen = true;
+    h += '<div class="opts">';
     c.opts.forEach(function (o, i) {
-      var cls = "opt";
-      if (c.phase === "feedback") { if (o.ok) cls += " right"; else if (i === c.pick) cls += " wrong shake"; }
+      var cls = "opt o" + i, pick = i === c.pick;
+      if (fb) { if (o.ok) cls += " right" + (fresh ? " fresh" : ""); else if (pick) cls += " wrong" + (fresh ? " shake" : ""); else if (!c.showOthers) cls += " dim"; }
       var why = "";
-      if (showWhy) why = '<span class="why">' + (o.ok ? "Right: " : i === c.pick ? "Your pick: " : "") + esc(o.w) + "</span>";
-      h += '<button class="' + cls + '" data-opt="' + i + '"' + (c.phase === "feedback" ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o.t) + why + "</span></button>";
+      if (showWhy && (o.ok || pick || c.showOthers)) why = '<span class="why">' + (o.ok ? "Right: " : pick ? "Your pick: " : "") + esc(o.w) + "</span>";
+      var pop = fresh && pick && ok && c.gain ? '<span class="xppop" aria-hidden="true">+' + c.gain + "</span>" : "";
+      h += '<button class="' + cls + '" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o.t) + why + "</span>" + pop + "</button>";
     });
-    if (c.phase === "feedback") {
-      var ok = c.opts[c.pick].ok, right = c.opts.filter(function (o) { return o.ok; })[0];
-      h += '<div class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "Right." + (c.gain ? " +" + c.gain + " XP" : "") : "Not quite. The answer is: " + esc(right.t)) + "</div>";
-      if (ok && c.notes && c.notes.length) h += '<p class="small muted gnotes">' + esc(c.notes.join(" · ")) + "</p>";
-      if (sit.level === 3) h += "<p>" + esc(q.why[0]) + "</p>";
-      else h += '<div class="trick">Trick: ' + esc(q.trick) + '</div><p class="small">' + srcLink(q) + "</p>";
-      if (!ok) h += '<p class="muted small">No stress. Misses are how it sticks. This one comes back in a few questions.</p>';
-      h += '<div class="sticky-foot"><button class="btn primary block" data-act="next">Next</button></div>';
+    h += "</div>";
+    if (fb) {
+      var right = c.opts.filter(function (o) { return o.ok; })[0];
+      h += '<div class="sheetpad"></div><div class="sheet ' + (ok ? "good" : "miss") + (fresh ? " fresh" : "") + '" role="status"><div class="sheetin">' +
+        '<div class="fb ' + (ok ? "ok" : "no") + '">' + esc(ok ? PRAISE[sit.steps % PRAISE.length] + (c.gain ? " +" + c.gain + " XP" : "") : "Not quite, it comes back") + "</div>";
+      if (ok && c.notes && c.notes.length) h += '<p class="small gnotes">' + esc(c.notes.join(" · ")) + "</p>";
+      if (!ok) h += '<p class="sans">Answer: <b>' + esc(right.t) + '</b></p><p class="small gnotes">It comes back in a few questions. That is how it sticks.</p>';
+      if (sit.level === 3) h += '<p class="swhy">' + esc(q.why[0]) + "</p>";
+      else h += '<div class="trick">Trick: ' + esc(q.trick) + '</div><div class="row sheetlinks"><button type="button" class="linkbtn" data-act="others" aria-expanded="' + !!c.showOthers + '">' + (c.showOthers ? "Hide the others" : "See why the others are wrong") + '</button><span class="small">' + srcLink(q) + "</span></div>";
+      h += '<button class="btn block big go" data-act="next">Next</button></div></div>';
     }
     return h;
   }
@@ -544,6 +581,8 @@
     document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-nav") === (view === "progress" ? "progress" : "home")); });
     var plain = view === "mock" && !!mock;
     document.body.classList.toggle("plain", plain); document.body.classList.toggle("game", !plain);
+    document.body.classList.toggle("inround", !plain && view === "sit" && !!sit && !sit.done);
+    var vt = document.getElementById("ver"); if (vt) vt.textContent = VER;
     var sb = document.getElementById("sndBtn"); if (sb) { sb.hidden = plain; sb.textContent = S.g.sfx ? "🔊" : "🔇"; sb.setAttribute("aria-pressed", String(!!S.g.sfx)); sb.setAttribute("aria-label", S.g.sfx ? "Sound on. Tap to mute" : "Sound off. Tap to unmute"); }
     if (!BANK.length) return;
     if (view === "sit" && sit) app.innerHTML = sitView();
@@ -574,6 +613,8 @@
       case "tvib": S.g.vib = !S.g.vib; save(); render(); if (S.g.vib) buzz(20); break;
       case "taught": sit.items[sit.cur.id].taught = true; addXP(2, sit); save(); sfx("tap"); sit.cur.phase = "ask"; render(); window.scrollTo(0, 0); flushFx(); break;
       case "next": nextItem(); window.scrollTo(0, 0); break;
+      case "others": sit.cur.showOthers = !sit.cur.showOthers; render(); break;
+      case "quit": if (sit.done || confirm("Leave this round? Your answers are saved, but this round starts over.")) go("home"); break;
       case "again": if (sit.quick && sit.parent) playSet(sit.parent, sit.level); else startSitting(sit.level, sit.ids, sit.name, sit.setId); window.scrollTo(0, 0); break;
       case "copysit": copyText(sit.summary); break;
       case "home": go("home"); break;
@@ -600,7 +641,7 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json").then(function (r) { return r.json(); }), fetch("sets.json").then(function (r) { return r.json(); })])
+  Promise.all([fetch("bank.json?v=25").then(function (r) { return r.json(); }), fetch("sets.json?v=25").then(function (r) { return r.json(); })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
@@ -616,6 +657,6 @@
       if (!hadController || reloading) { hadController = true; return; }
       if (view === "home" || view === "progress") { reloading = true; location.reload(); } else toast("Update ready. It loads next time you open the app.");
     });
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {}); });
   }
 })();
