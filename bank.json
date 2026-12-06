@@ -24,7 +24,8 @@
    "Steering straight does not point you where you want to go.",
    "Steering the other way makes the skid worse.",
    "Braking hard during a skid locks the wheels and makes it worse."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Skids"
  },
  {
   "sec": "rules",
@@ -51,7 +52,8 @@
    "Emergencies are no exception. It is never allowed.",
    "A learner needs their own licence. Yours can't be lent.",
    "Lending it for ID is still lending it. Not allowed."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -78,7 +80,8 @@
    "Rushing out is how crashes happen. You wait for a safe gap.",
    "The horn gives you no right-of-way. You still yield.",
    "A signal never gives you the right-of-way. Traffic on the road has it."
-  ]
+  ],
+  "hs": "Driving through intersections > Yielding the right-of-way"
  },
  {
   "sec": "rules",
@@ -105,7 +108,8 @@
    "The inside mirror alone misses your blind spots.",
    "The horn is not part of a lane change. Signal and look.",
    "You keep your speed when changing lanes, not slow down."
-  ]
+  ],
+  "hs": "Changing positions > Changing lanes"
  },
  {
   "sec": "rules",
@@ -132,7 +136,8 @@
    "Speeding up to block a pass is dangerous and against the rules.",
    "Moving left blocks them and risks a crash.",
    "You don't signal others not to pass. You help them pass."
-  ]
+  ],
+  "hs": "Changing positions > Passing"
  },
  {
   "sec": "rules",
@@ -159,7 +164,8 @@
    "Obstacles matter later. Legality comes first.",
    "Turning radius matters only after you know it's allowed.",
    "Curb height is not the first check. Is it legal?"
-  ]
+  ],
+  "hs": "Changing directions > Left turns"
  },
  {
   "sec": "rules",
@@ -186,7 +192,8 @@
    "The danger the handbook names is seeing less, not slower reactions.",
    "Other drivers' lights are not the reason given.",
    "Roads are not more slippery just because it is night."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather"
  },
  {
   "sec": "rules",
@@ -213,7 +220,8 @@
    "No fixed distance works in every condition.",
    "No fixed distance works in every condition.",
    "No fixed distance works in every condition."
-  ]
+  ],
+  "hs": "Driving along > Maintaining space"
  },
  {
   "sec": "rules",
@@ -240,7 +248,8 @@
    "One metre is too close. The rule is four metres.",
    "Ten metres is too far. The rule is four metres.",
    "Twenty metres is too far. The rule is four metres."
-  ]
+  ],
+  "hs": "Getting ready to drive > Get into position"
  },
  {
   "sec": "rules",
@@ -267,7 +276,8 @@
    "At the neck it can't stop your head snapping back.",
    "As low as it goes is below your head, so it cannot protect it.",
    "Shoulder level is too low to protect your head."
-  ]
+  ],
+  "hs": "Getting ready to drive > Get into position"
  },
  {
   "sec": "rules",
@@ -294,7 +304,8 @@
    "The inside mirror can't show your blind spots.",
    "Side mirrors leave blind spots too.",
    "A signal shows your plan. It doesn't show what is there."
-  ]
+  ],
+  "hs": "Getting ready to drive > Find your blind spots"
  },
  {
   "sec": "rules",
@@ -321,7 +332,8 @@
    "You can see in front through the windshield.",
    "Your inside mirror covers directly behind.",
    "The handbook places blind spots at back left and back right."
-  ]
+  ],
+  "hs": "Getting ready to drive > Find your blind spots"
  },
  {
   "sec": "rules",
@@ -348,7 +360,8 @@
    "There are demerit points for this. Two.",
    "Three is too many. It's two.",
    "Six is for things like passing a stopped school bus. Seatbelts are two."
-  ]
+  ],
+  "hs": "Getting ready to drive"
  },
  {
   "sec": "rules",
@@ -375,7 +388,8 @@
    "Under 16, it's not the passenger's job. It's the driver's.",
    "The parent isn't driving. The driver is responsible.",
    "Someone is: the driver."
-  ]
+  ],
+  "hs": "Getting ready to drive > Know your vehicle"
  },
  {
   "sec": "rules",
@@ -402,7 +416,8 @@
    "Seven days is too short. It's at least 30.",
    "Ninety days is not the rule. It's at least 30.",
    "A year is not the rule. It's at least 30 days."
-  ]
+  ],
+  "hs": "Getting ready to drive > Fasten your seatbelt"
  },
  {
   "sec": "rules",
@@ -429,7 +444,8 @@
    "Across the stomach can hurt you in a crash.",
    "Under the arm is wrong for any belt.",
    "A loose belt can't hold you in a crash."
-  ]
+  ],
+  "hs": "Getting ready to drive > Fasten your seatbelt"
  },
  {
   "sec": "rules",
@@ -456,7 +472,8 @@
    "An airbag alone does not keep you in your seat.",
    "You wear it on every road.",
    "You wear it at all times."
-  ]
+  ],
+  "hs": "Getting ready to drive > Fasten your seatbelt"
  },
  {
   "sec": "rules",
@@ -483,7 +500,8 @@
    "Forward-facing comes later, for toddlers 9 to 18 kg.",
    "Booster seats are for older children.",
    "A lap is never safe for a baby."
-  ]
+  ],
+  "hs": "Getting ready to drive > Child safety"
  },
  {
   "sec": "rules",
@@ -510,7 +528,8 @@
    "A lap and shoulder belt is fine. The airbag is the danger.",
    "A headrest is no danger to the car seat.",
    "Tether anchors are meant for car seats."
-  ]
+  ],
+  "hs": "Getting ready to drive > Fasten your seatbelt"
  },
  {
   "sec": "rules",
@@ -537,7 +556,8 @@
    "Six is too young. The age is eight.",
    "The weight is 36 kg, not 25 kg.",
    "The height is 145 cm, not 120 cm."
-  ]
+  ],
+  "hs": "Getting ready to drive > Child safety"
  },
  {
   "sec": "rules",
@@ -564,7 +584,8 @@
    "An active front airbag can hurt a child.",
    "Pushing the seat back does not make the front seat safe for a child.",
    "The back seat is the safe place, not just any belted seat."
-  ]
+  ],
+  "hs": "Getting ready to drive > Get into position"
  },
  {
   "sec": "rules",
@@ -591,7 +612,8 @@
    "A second seatbelt is not what the rule asks for.",
    "The tether is required, not optional.",
    "The tether goes to the tether anchor, not the headrest."
-  ]
+  ],
+  "hs": "Getting ready to drive > Child safety"
  },
  {
   "sec": "rules",
@@ -618,7 +640,8 @@
    "You need them half an hour on each side of the dark too.",
    "It's half an hour, not one hour.",
    "Waiting until fully dark is too late."
-  ]
+  ],
+  "hs": "Getting ready to drive > Turn on headlights at night and in poor conditions"
  },
  {
   "sec": "rules",
@@ -645,7 +668,8 @@
    "Sixty metres is the rule for following a vehicle.",
    "One hundred metres is not the rule. It's 150.",
    "Three hundred metres is not the rule. It's 150."
-  ]
+  ],
+  "hs": "Getting ready to drive > Turn on headlights at night and in poor conditions"
  },
  {
   "sec": "rules",
@@ -672,7 +696,8 @@
    "Thirty metres is not the rule. It's 60.",
    "One hundred fifty metres is the oncoming rule.",
    "Two hundred metres is not the rule. It's 60."
-  ]
+  ],
+  "hs": "Getting ready to drive > Turn on headlights at night and in poor conditions"
  },
  {
   "sec": "rules",
@@ -699,7 +724,8 @@
    "Fifty metres is not the rule. It's 150.",
    "One hundred metres is not the rule. It's 150.",
    "Three hundred metres is not the rule. It's 150."
-  ]
+  ],
+  "hs": "Getting ready to drive > Turn on headlights at night and in poor conditions"
  },
  {
   "sec": "rules",
@@ -726,7 +752,8 @@
    "Parking lights are only for parking.",
    "Daytime running lights don't light your rear lights, so you're hard to see.",
    "Hazard lights are for trouble, not for seeing."
-  ]
+  ],
+  "hs": "Getting ready to drive > Know your vehicle"
  },
  {
   "sec": "rules",
@@ -753,7 +780,8 @@
    "Thirty seconds is too long. Traffic changes fast.",
    "Checking only when you change lanes misses what is around you.",
    "Once a minute is far too long."
-  ]
+  ],
+  "hs": "Driving along"
  },
  {
   "sec": "rules",
@@ -780,7 +808,8 @@
    "One hand at the top gives poor control.",
    "The handbook says nine and three.",
    "Six and twelve gives poor control."
-  ]
+  ],
+  "hs": "Driving along > Steer smoothly"
  },
  {
   "sec": "rules",
@@ -807,7 +836,8 @@
    "Left arm down means slowing or stopping.",
    "Waving both arms is not a signal.",
    "Pointing back is not a signal."
-  ]
+  ],
+  "hs": "Driving along > Use of turn signals and brake lights"
  },
  {
   "sec": "rules",
@@ -834,7 +864,8 @@
    "Forty km/h is not the default.",
    "Sixty km/h is not the default.",
    "Eighty km/h is the limit outside towns."
-  ]
+  ],
+  "hs": "Driving along > Obey speed limits"
  },
  {
   "sec": "rules",
@@ -861,7 +892,8 @@
    "Sixty km/h is not the default.",
    "Ninety km/h is not the default.",
    "One hundred km/h is not the default. It's 80."
-  ]
+  ],
+  "hs": "Driving along > Obey speed limits"
  },
  {
   "sec": "rules",
@@ -888,7 +920,8 @@
    "Dry highways are where cruise control works well.",
    "Light traffic is a good time for cruise control.",
    "Daylight is not the problem. Slippery roads are."
-  ]
+  ],
+  "hs": "Driving along > Obey speed limits"
  },
  {
   "sec": "rules",
@@ -915,7 +948,8 @@
    "Having one in the vehicle is illegal, on or off.",
    "They are illegal on all roads.",
    "They are illegal for every driver."
-  ]
+  ],
+  "hs": "Driving along > Obey speed limits"
  },
  {
   "sec": "rules",
@@ -942,7 +976,8 @@
    "The officer's signal comes before the light.",
    "Honking is not the answer. Follow the officer.",
    "Do what the officer says, not your own plan."
-  ]
+  ],
+  "hs": "Driving along > Obey police"
  },
  {
   "sec": "rules",
@@ -969,7 +1004,8 @@
    "You must show them right away, not within 24 hours.",
    "You must show them right away, not within seven days.",
    "You must show them whether you are charged or not."
-  ]
+  ],
+  "hs": "Driving along > Obey police"
  },
  {
   "sec": "rules",
@@ -996,7 +1032,8 @@
    "Stopping in your lane blocks traffic. Pull right.",
    "Getting out is not allowed unless told. Stay in.",
    "Keeping going ignores the officer. Stop as soon as it's safe."
-  ]
+  ],
+  "hs": "Driving along > Obey police"
  },
  {
   "sec": "rules",
@@ -1023,7 +1060,8 @@
    "One second is too close.",
    "The handbook counts seconds, not car lengths.",
    "The handbook counts seconds, not metres."
-  ]
+  ],
+  "hs": "Driving along"
  },
  {
   "sec": "rules",
@@ -1050,7 +1088,8 @@
    "Night is not the only time. See the list.",
    "Gravel is not the only time. See the list.",
    "Two seconds is the minimum, not always enough."
-  ]
+  ],
+  "hs": "Driving along > Maintaining space"
  },
  {
   "sec": "rules",
@@ -1077,7 +1116,8 @@
    "Passing on the left could hit a hidden pedestrian.",
    "Honking doesn't make it safe to pass.",
    "Pedestrians can be there with or without a light."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with pedestrians"
  },
  {
   "sec": "rules",
@@ -1104,7 +1144,8 @@
    "Your half is not enough. Wait for the whole road.",
    "You must stop, not go around people.",
    "Honking does not replace stopping and waiting."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with pedestrians"
  },
  {
   "sec": "rules",
@@ -1131,7 +1172,8 @@
    "Lines are not always painted. The crosswalk is still there.",
    "Unmarked crosswalks are everywhere, not just cities.",
    "Unmarked crosswalks are everywhere, not just near schools."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with pedestrians"
  },
  {
   "sec": "rules",
@@ -1158,7 +1200,8 @@
    "They can stop normally. The issue is noise.",
    "They have headlights. The issue is noise.",
    "They have horns. The issue is noise."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with pedestrians"
  },
  {
   "sec": "rules",
@@ -1185,7 +1228,8 @@
    "They are not cyclists. Treat them as pedestrians.",
    "They are not motor vehicles. Treat them as pedestrians.",
    "They are not farm vehicles. Treat them as pedestrians."
-  ]
+  ],
+  "hs": "Sharing the road with other road users"
  },
  {
   "sec": "rules",
@@ -1212,7 +1256,8 @@
    "Half a metre is too close. The law says one metre.",
    "The minimum is one metre. More is fine, but two is not the rule.",
    "The minimum is one metre. Three is not the rule."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1239,7 +1284,8 @@
    "Cyclists don't have to ride in the middle of the lane.",
    "Bikes are not faster than cars. That is not the reason.",
    "Following too closely is never the answer."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1266,7 +1312,8 @@
    "Racing is never a safety reason.",
    "Passing a turning car on the right is not the example given.",
    "Riding side by side for fun is not a safety reason."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1293,7 +1340,8 @@
    "Stopping in the box takes the cyclists' space.",
    "Past the box puts you in the intersection.",
    "The bike lane is not a place for cars to stop."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1320,7 +1368,8 @@
    "It is shared, not bikes only.",
    "It shows bikes belong there, so bikes are allowed.",
    "It does not mean the bike lane ends."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1347,7 +1396,8 @@
    "Turning from the left lane cuts across cyclists.",
    "Honking doesn't make it safe. Check and yield.",
    "Racing cyclists to the turn is dangerous."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1374,7 +1424,8 @@
    "A long blast beside them can scare them into a fall.",
    "Honking right behind them can startle them.",
    "You may pass cyclists when it is safe."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1401,7 +1452,8 @@
    "Opening fast can hit a passing cyclist.",
    "Honking is not the check. Look.",
    "Cyclists come from behind. Look back."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1428,7 +1480,8 @@
    "A signal alone doesn't prove it's turning.",
    "Flashing your lights doesn't make it safe.",
    "Honking doesn't make it safe."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with motorcycles and limited-speed motorcycles"
  },
  {
   "sec": "rules",
@@ -1455,7 +1508,8 @@
    "No face in the mirror means you're in a blind spot.",
    "It is about blind spots, not attention.",
    "Honking isn't the fix. Move out of the blind spot."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles"
  },
  {
   "sec": "rules",
@@ -1482,7 +1536,8 @@
    "Passing on the right can get you squeezed.",
    "Honking doesn't help. Give it room.",
    "Moving beside the trailer puts you where it turns."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles"
  },
  {
   "sec": "rules",
@@ -1509,7 +1564,8 @@
    "The reason given is rolling back, not heat.",
    "They don't always back up. They may roll back.",
    "There is no 20 metre rule here. Just leave room."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles"
  },
  {
   "sec": "rules",
@@ -1536,7 +1592,8 @@
    "Cutting in close leaves the truck no room to stop.",
    "Slowing in front of a truck can cause a crash.",
    "Staying beside it keeps you in its blind spot."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with cyclists"
  },
  {
   "sec": "rules",
@@ -1563,7 +1620,8 @@
    "Speeding up to pass breaks the yield rule.",
    "You must let the bus in, not keep going.",
    "Your job is to yield to the bus."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with municipal buses"
  },
  {
   "sec": "rules",
@@ -1590,7 +1648,8 @@
    "The sign means 40 km/h or less, not 60.",
    "The sign means 40 km/h or less.",
    "It marks slow vehicles, not wide loads."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with farm machinery"
  },
  {
   "sec": "rules",
@@ -1617,7 +1676,8 @@
    "Noise could startle the horse. Just move right.",
    "Bright lights could startle the horse. Just move right.",
    "Rushing past could startle the horse. Give it room."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with horse-drawn vehicles"
  },
  {
   "sec": "rules",
@@ -1644,7 +1704,8 @@
    "Red lights mean stopped. Amber means about to stop.",
    "Never race a school bus.",
    "Amber lights mean it's about to stop, not broken down."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with pedestrians"
  },
  {
   "sec": "rules",
@@ -1671,7 +1732,8 @@
    "Five metres is too close. It's 20.",
    "Ten metres is too close. It's 20.",
    "Fifty metres is not the rule. It's at least 20."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with school buses"
  },
  {
   "sec": "rules",
@@ -1698,7 +1760,8 @@
    "Oncoming traffic must stop too.",
    "Traffic behind must stop too.",
    "Every vehicle must stop, not just trucks."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with pedestrians"
  },
  {
   "sec": "rules",
@@ -1725,7 +1788,8 @@
    "Across a median, oncoming traffic doesn't have to stop.",
    "Oncoming traffic doesn't stop here. Traffic behind does.",
    "Traffic behind the bus must stop."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with school buses"
  },
  {
   "sec": "rules",
@@ -1752,7 +1816,8 @@
    "There is no time rule. Watch the lights and arm.",
    "The lights and arm decide, not where the children are.",
    "The rule is the lights and the arm."
-  ]
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with school buses"
  },
  {
   "sec": "rules",
@@ -1779,7 +1844,8 @@
    "The vehicle on the left yields. The right goes.",
    "Speed gives no right-of-way.",
    "Size gives no right-of-way."
-  ]
+  ],
+  "hs": "Driving through intersections > Yielding the right-of-way"
  },
  {
   "sec": "rules",
@@ -1806,7 +1872,8 @@
    "Left has nothing to do with it. First to stop goes.",
    "Going straight gives no priority. First to stop goes.",
    "Size gives no priority."
-  ]
+  ],
+  "hs": "Driving through intersections > Yielding the right-of-way"
  },
  {
   "sec": "rules",
@@ -1833,7 +1900,8 @@
    "The vehicle on the right goes first.",
    "Turning right gives no rule here. Left yields to right.",
    "Speed gives no right-of-way."
-  ]
+  ],
+  "hs": "Driving through intersections > Yielding the right-of-way"
  },
  {
   "sec": "rules",
@@ -1860,7 +1928,8 @@
    "Waiting in the middle blocks crossing traffic.",
    "Driving on the shoulder is not allowed here.",
    "Honking won't clear traffic."
-  ]
+  ],
+  "hs": "Driving through intersections > Controlled intersections"
  },
  {
   "sec": "rules",
@@ -1887,7 +1956,8 @@
    "A signal never gives the right-of-way.",
    "Waiting doesn't turn a signal into a right.",
    "A signal gives no right-of-way anywhere."
-  ]
+  ],
+  "hs": "Driving through intersections > Yielding the right-of-way"
  },
  {
   "sec": "rules",
@@ -1914,7 +1984,8 @@
    "You must wait for oncoming traffic too.",
    "Oncoming traffic is the main danger on a left turn.",
    "A green light doesn't let you cut off traffic or people."
-  ]
+  ],
+  "hs": "Driving through intersections"
  },
  {
   "sec": "rules",
@@ -1941,7 +2012,8 @@
    "Speeding up to beat the light is dangerous.",
    "There's no need to stop on green. Just be ready.",
    "Honking doesn't help. Be ready to stop."
-  ]
+  ],
+  "hs": "Driving through intersections > Controlled intersections"
  },
  {
   "sec": "rules",
@@ -1968,7 +2040,8 @@
    "Past the crosswalk puts you in people's path.",
    "Never stop in the middle of the intersection.",
    "There's a set order: line, crosswalk, sidewalk, edge."
-  ]
+  ],
+  "hs": "Stopping"
  },
  {
   "sec": "rules",
@@ -1995,7 +2068,8 @@
    "Stopping in the intersection is too far.",
    "The rule is the edge, not a car length.",
    "You must stop before the intersection."
-  ]
+  ],
+  "hs": "Stopping"
  },
  {
   "sec": "rules",
@@ -2022,7 +2096,8 @@
    "The handbook says right foot for both.",
    "Use the right foot for both.",
    "Never use both feet."
-  ]
+  ],
+  "hs": "Stopping"
  },
  {
   "sec": "rules",
@@ -2049,7 +2124,8 @@
    "Neutral gives you no engine braking.",
    "Top gear gives too little engine braking.",
    "Riding the brakes can overheat them. Use a low gear."
-  ]
+  ],
+  "hs": "Stopping"
  },
  {
   "sec": "rules",
@@ -2076,7 +2152,8 @@
    "One metre is too close. It's 5.",
    "Fifteen metres is not the rule. It's at least 5.",
    "Thirty metres is not the rule. It's at least 5."
-  ]
+  ],
+  "hs": "Stopping > Stopping at railway crossings"
  },
  {
   "sec": "rules",
@@ -2103,7 +2180,8 @@
    "Much more than 200 metres. Up to 2 km.",
    "Much more than 500 metres. Up to 2 km.",
    "Much more than 50 metres. Up to 2 km."
-  ]
+  ],
+  "hs": "Stopping > Stopping at railway crossings"
  },
  {
   "sec": "rules",
@@ -2130,7 +2208,8 @@
    "Never go under a gate, even one going up.",
    "Never go around a gate.",
    "A gate still moving means wait, train or not."
-  ]
+  ],
+  "hs": "Stopping > Stopping at railway crossings"
  },
  {
   "sec": "rules",
@@ -2157,7 +2236,8 @@
    "Restarting wastes time a train may not give you.",
    "Pushing the car keeps you on the tracks.",
    "Staying in the car on the tracks is deadly. Get out first."
-  ]
+  ],
+  "hs": "Stopping > Stopping at railway crossings"
  },
  {
   "sec": "rules",
@@ -2184,7 +2264,8 @@
    "Not all trucks. The rule names school buses.",
    "Motorcycles don't have to stop at every crossing.",
    "Taxis don't have to stop at every crossing."
-  ]
+  ],
+  "hs": "Stopping > Stopping at railway crossings"
  },
  {
   "sec": "rules",
@@ -2211,7 +2292,8 @@
    "Looking both ways is always right.",
    "A steady speed is what you want.",
    "Both hands on the wheel is right."
-  ]
+  ],
+  "hs": "Stopping"
  },
  {
   "sec": "rules",
@@ -2238,7 +2320,8 @@
    "Your lane isn't enough. Wait for the whole road.",
    "Wait for the guard to leave the road, not lower the sign.",
    "There's no time rule. Wait until the road is clear."
-  ]
+  ],
+  "hs": "Stopping > Stopping at railway crossings"
  },
  {
   "sec": "rules",
@@ -2265,7 +2348,8 @@
    "Two is too few. It's three.",
    "Four is not the number. It's three.",
    "Six is the school bus penalty. Crossing guard is three."
-  ]
+  ],
+  "hs": "Stopping"
  },
  {
   "sec": "rules",
@@ -2292,7 +2376,8 @@
    "Two is far too few. It's six.",
    "Three is too few. It's six.",
    "Four is too few. It's six."
-  ]
+  ],
+  "hs": "Stopping"
  },
  {
   "sec": "rules",
@@ -2319,7 +2404,8 @@
    "It's not only school hours.",
    "It applies on all roads, any speed.",
    "It's not only school days."
-  ]
+  ],
+  "hs": "Stopping > Stopping for school buses"
  },
  {
   "sec": "rules",
@@ -2346,7 +2432,8 @@
    "You must stop, not pass.",
    "Stop whether or not you see children.",
    "You must stop. Honking is no substitute."
-  ]
+  ],
+  "hs": "Stopping > Stopping for school buses"
  },
  {
   "sec": "rules",
@@ -2373,7 +2460,8 @@
    "Ten metres is too short. It's 30.",
    "Twenty metres is too short. It's 30.",
    "One hundred metres is not the rule. It's 30."
-  ]
+  ],
+  "hs": "Stopping > Stopping for pedestrian crossovers"
  },
  {
   "sec": "rules",
@@ -2400,7 +2488,8 @@
    "Halfway is not enough. Wait for the sidewalk.",
    "Your lane is not enough. Wait for the sidewalk.",
    "Lights stopping isn't the signal. People off the road is."
-  ]
+  ],
+  "hs": "Stopping > Stopping for pedestrian crossovers"
  },
  {
   "sec": "rules",
@@ -2427,7 +2516,8 @@
    "Braking while turning can make you lose control.",
    "After the turn is too late to slow down.",
    "It does matter. Brake first."
-  ]
+  ],
+  "hs": "Changing directions > Turning a corner"
  },
  {
   "sec": "rules",
@@ -2454,7 +2544,8 @@
    "One finger gives no control.",
    "Palming is not the method the handbook teaches.",
    "One hand at the top gives poor control."
-  ]
+  ],
+  "hs": "Changing directions > Turning a corner"
  },
  {
   "sec": "rules",
@@ -2481,7 +2572,8 @@
    "Slowing is not enough. Stop completely.",
    "Honking gives you no right to turn.",
    "No timer. Stop and wait until it's clear."
-  ]
+  ],
+  "hs": "Changing directions > Right turn on a red light"
  },
  {
   "sec": "rules",
@@ -2508,7 +2600,8 @@
    "From a two-way road, left on red is not allowed.",
    "No oncoming traffic is not enough. It must be one-way to one-way.",
    "Time of day doesn't matter. One-way to one-way."
-  ]
+  ],
+  "hs": "Changing directions > Left turn on a red light"
  },
  {
   "sec": "rules",
@@ -2535,7 +2628,8 @@
    "Wheels turned left can push you into oncoming traffic.",
    "Turned right is wrong too. Keep them straight.",
    "It matters. Straight is safer."
-  ]
+  ],
+  "hs": "Changing directions > Turning a corner"
  },
  {
   "sec": "rules",
@@ -2562,7 +2656,8 @@
    "Swinging wide to the curb lane cuts off traffic. Move over later.",
    "Never end up on the wrong side of the road.",
    "Not just any lane. The lane right of centre."
-  ]
+  ],
+  "hs": "Changing directions > Left turns"
  },
  {
   "sec": "rules",
@@ -2589,7 +2684,8 @@
    "Never use it to pass, even in slow traffic.",
    "Never use it to pass, rush hour or not.",
    "It's for turning left only."
-  ]
+  ],
+  "hs": "Changing directions > Turning a corner"
  },
  {
   "sec": "rules",
@@ -2616,7 +2712,8 @@
    "Never share a lane with a motorcycle.",
    "Never pass it on the right in its lane.",
    "Honking is rude and unsafe."
-  ]
+  ],
+  "hs": "Changing directions > Left turns"
  },
  {
   "sec": "rules",
@@ -2643,7 +2740,8 @@
    "Clockwise is against traffic.",
    "There's only one direction: counter-clockwise.",
    "Never drive over the central island."
-  ]
+  ],
+  "hs": "Changing directions"
  },
  {
   "sec": "rules",
@@ -2670,7 +2768,8 @@
    "Entering traffic yields.",
    "Traffic in the roundabout comes from your left. You yield to it.",
    "Speed gives no right-of-way."
-  ]
+  ],
+  "hs": "Changing directions"
  },
  {
   "sec": "rules",
@@ -2697,7 +2796,8 @@
    "The right lane is for right turns, or straight through.",
    "Not either. Left turns use the left lane.",
    "Never use the shoulder."
-  ]
+  ],
+  "hs": "Changing directions > Turning a corner"
  },
  {
   "sec": "rules",
@@ -2724,7 +2824,8 @@
    "Never stop or back up in a roundabout.",
    "Cutting across lanes is dangerous. Go around again.",
    "Rushing a lane change to exit is dangerous."
-  ]
+  ],
+  "hs": "Changing directions"
  },
  {
   "sec": "rules",
@@ -2751,7 +2852,8 @@
    "Stopping in the roundabout blocks the way.",
    "Never drive onto the central island.",
    "Stopping at the yield line is not the rule here. Exit first."
-  ]
+  ],
+  "hs": "Changing directions > Dealing with particular situations at a roundabout > Pull over for emergency vehicles"
  },
  {
   "sec": "rules",
@@ -2778,7 +2880,8 @@
    "Signalling right when you enter is too early.",
    "Signal once you pass the exit before yours, not halfway.",
    "You do signal, to show where you are leaving."
-  ]
+  ],
+  "hs": "Changing directions"
  },
  {
   "sec": "rules",
@@ -2805,7 +2908,8 @@
    "Mirrors alone don't show enough.",
    "Mirrors alone don't show enough.",
    "Look where you're going: behind you."
-  ]
+  ],
+  "hs": "Changing directions > Backing up"
  },
  {
   "sec": "rules",
@@ -2832,7 +2936,8 @@
    "The number is 80, not 50.",
    "The number is 80, not 60.",
    "The number is 80, not 100."
-  ]
+  ],
+  "hs": "Changing directions > Backing up"
  },
  {
   "sec": "rules",
@@ -2859,7 +2964,8 @@
    "Fifty metres is too short. It's 150.",
    "One hundred metres is too short. It's 150.",
    "Three hundred metres is not the rule. It's 150."
-  ]
+  ],
+  "hs": "Changing directions > U-turn"
  },
  {
   "sec": "rules",
@@ -2886,7 +2992,8 @@
    "A two-lane road alone doesn't ban U-turns.",
    "A speed limit alone doesn't ban U-turns.",
    "Daytime has nothing to do with it."
-  ]
+  ],
+  "hs": "Changing directions > U-turn"
  },
  {
   "sec": "rules",
@@ -2913,7 +3020,8 @@
    "A U-turn is riskier than going around the block.",
    "A three-point turn is riskier than going around the block.",
    "Backing into a busy road is risky."
-  ]
+  ],
+  "hs": "Changing directions > Turning around"
  },
  {
   "sec": "rules",
@@ -2940,7 +3048,8 @@
    "It is allowed while backing up.",
    "Time of day doesn't matter.",
    "It's allowed anywhere you're backing up."
-  ]
+  ],
+  "hs": "Changing directions > Backing up"
  },
  {
   "sec": "rules",
@@ -2967,7 +3076,8 @@
    "Slowing down can cause a rear-end crash.",
    "Braking hard while changing lanes is dangerous.",
    "Never stop in the middle of a lane change."
-  ]
+  ],
+  "hs": "Changing positions > Changing lanes"
  },
  {
   "sec": "rules",
@@ -2994,7 +3104,8 @@
    "A straight road is fine if it's safe.",
    "You change lanes on freeways all the time, when safe.",
    "Light traffic is a good time to change lanes safely."
-  ]
+  ],
+  "hs": "Changing positions > Changing lanes"
  },
  {
   "sec": "rules",
@@ -3021,7 +3132,8 @@
    "Not on the left either. The handbook says never.",
    "Some plows have a wing that reaches 3 metres to the right.",
    "Flashing blue lights warn you it's wide and slow. Don't pass."
-  ]
+  ],
+  "hs": "Changing positions > Passing"
  },
  {
   "sec": "rules",
@@ -3048,7 +3160,8 @@
    "Its side mirror beside you is too close.",
    "Its back bumper means you're still beside it.",
    "You need to see the whole front."
-  ]
+  ],
+  "hs": "Changing positions > Passing"
  },
  {
   "sec": "rules",
@@ -3075,7 +3188,8 @@
    "Racing is dangerous.",
    "Honking doesn't help. Drop back.",
    "Staying beside it blocks the oncoming lane."
-  ]
+  ],
+  "hs": "Changing positions > Passing"
  },
  {
   "sec": "rules",
@@ -3102,7 +3216,8 @@
    "Ten metres is too short. It's 30.",
    "Fifty metres is not the rule. It's 30.",
    "One hundred fifty metres is not the rule. It's 30."
-  ]
+  ],
+  "hs": "Changing positions > Passing"
  },
  {
   "sec": "rules",
@@ -3129,7 +3244,8 @@
    "Slow traffic is no reason.",
    "Paved alone isn't enough. It must be to pass a left-turner.",
    "It is allowed in that one case."
-  ]
+  ],
+  "hs": "Changing positions > Passing on the shoulder"
  },
  {
   "sec": "rules",
@@ -3156,7 +3272,8 @@
    "Paved doesn't make it legal.",
    "Traffic jams don't make it legal.",
    "There is no exception for the left shoulder."
-  ]
+  ],
+  "hs": "Changing positions > Passing on the shoulder"
  },
  {
   "sec": "rules",
@@ -3183,7 +3300,8 @@
    "Not just any slow car.",
    "Never pass a stopped school bus with red lights flashing.",
    "Change lanes to pass a cyclist."
-  ]
+  ],
+  "hs": "Changing positions > Passing on the right"
  },
  {
   "sec": "rules",
@@ -3210,7 +3328,8 @@
    "Squeezing past in the same lane is too close.",
    "Honking can startle them. Change lanes.",
    "Tailgating is unsafe. Pass properly."
-  ]
+  ],
+  "hs": "Changing positions > Passing"
  },
  {
   "sec": "rules",
@@ -3237,7 +3356,8 @@
    "High beams behind it would blind the driver.",
    "Too early. Wait until you're beside it.",
    "You may use them once you're alongside."
-  ]
+  ],
+  "hs": "Changing positions > Passing at night"
  },
  {
   "sec": "rules",
@@ -3264,7 +3384,8 @@
    "The left is the oncoming side.",
    "Only the right on a two-way road.",
    "You may pass on the right."
-  ]
+  ],
+  "hs": "Changing positions > Changing lanes"
  },
  {
   "sec": "rules",
@@ -3291,7 +3412,8 @@
    "One metre is too close. It's 2.",
    "Five metres is not the rule. It's at least 2.",
    "Twenty metres is the school bus number. Streetcars are 2."
-  ]
+  ],
+  "hs": "Changing positions > Passing"
  },
  {
   "sec": "rules",
@@ -3318,7 +3440,8 @@
    "Speeding up blocks the truck.",
    "Staying put blocks the truck.",
    "The handbook says move right, not left."
-  ]
+  ],
+  "hs": "Changing positions > Passing"
  },
  {
   "sec": "rules",
@@ -3345,7 +3468,8 @@
    "One metre is too close. It's 3.",
    "Six metres is the rule for theatre doors. Hydrants are 3.",
    "Nine metres is the intersection rule. Hydrants are 3."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3372,7 +3496,8 @@
    "Three metres is the hydrant rule.",
    "Six metres is the rule for theatre doors.",
    "Fifteen metres is for an intersection with lights."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3399,7 +3524,8 @@
    "Nine metres is for an intersection without lights.",
    "Thirty metres is not the rule. It's 15.",
    "Six metres is the rule for theatre doors."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3426,7 +3552,8 @@
    "Five metres is how far to stop for a train, not park.",
    "Nine metres is the intersection rule.",
    "Thirty metres is not the rule. It's 15."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3453,7 +3580,8 @@
    "Fifteen metres is far too short. It's 100.",
    "Thirty metres is too short. It's 100.",
    "One hundred fifty metres is not the rule. It's 100."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3480,7 +3608,8 @@
    "Fifty metres is too short. It's 125.",
    "One hundred metres is too short. It's 125.",
    "One hundred fifty metres is not the rule. It's 125."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3507,7 +3636,8 @@
    "Three metres is the hydrant rule.",
    "Nine metres is the intersection rule.",
    "Fifteen metres is the rule for lights and tracks."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3534,7 +3664,8 @@
    "Opening it quickly with your left hand skips the look back.",
    "You use your hand, not your foot.",
    "One hand, the far one, so you turn and look."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3561,7 +3692,8 @@
    "Toward the road would roll the car into traffic.",
    "Straight wheels let the car roll away.",
    "It matters. Turn toward the curb."
-  ]
+  ],
+  "hs": "Parking along roadways > Parking on a hill"
  },
  {
   "sec": "rules",
@@ -3588,7 +3720,8 @@
    "Toward the curb would let the car roll back into the road.",
    "Straight wheels let the car roll away.",
    "It matters. Turn left."
-  ]
+  ],
+  "hs": "Parking along roadways > Parking on a hill"
  },
  {
   "sec": "rules",
@@ -3615,7 +3748,8 @@
    "Left would roll it into traffic.",
    "Straight wheels let the car roll away.",
    "Halfway left points it toward traffic."
-  ]
+  ],
+  "hs": "Parking along roadways > Parking on a hill"
  },
  {
   "sec": "rules",
@@ -3642,7 +3776,8 @@
    "Exactly your length is too tight.",
    "The handbook says one and a half times.",
    "Three times is more than you need."
-  ]
+  ],
+  "hs": "Parking along roadways > Parallel parking"
  },
  {
   "sec": "rules",
@@ -3669,7 +3804,8 @@
    "A few minutes without a permit is still illegal.",
    "Time of day doesn't matter. You need the permit.",
    "An empty space doesn't make it legal."
-  ]
+  ],
+  "hs": "Parking along roadways > Parking for people with disabilities"
  },
  {
   "sec": "rules",
@@ -3696,7 +3832,8 @@
    "One metre is too far out.",
    "The rule is no more than 30 cm.",
    "Sixty cm is too far out."
-  ]
+  ],
+  "hs": "Parking along roadways > Roadside stop"
  },
  {
   "sec": "rules",
@@ -3723,7 +3860,8 @@
    "A signal left on says you're about to move.",
    "High beams don't warn anyone. Use hazard lights.",
    "Your hazard lights should be on."
-  ]
+  ],
+  "hs": "Parking along roadways > Roadside stop"
  },
  {
   "sec": "rules",
@@ -3750,7 +3888,8 @@
    "Never leave it running unattended.",
    "Never leave children alone in the car.",
    "Never leave the key in."
-  ]
+  ],
+  "hs": "Parking along roadways"
  },
  {
   "sec": "rules",
@@ -3777,7 +3916,8 @@
    "Two, not three, on provincial freeways.",
    "Two, not four.",
    "One person isn't enough."
-  ]
+  ],
+  "hs": "Freeway driving"
  },
  {
   "sec": "rules",
@@ -3804,7 +3944,8 @@
    "Stopping in the lane is dangerous. Match speed.",
    "Going slowly makes merging hard.",
    "Merge only once you match traffic speed."
-  ]
+  ],
+  "hs": "Freeway driving > Entering a freeway"
  },
  {
   "sec": "rules",
@@ -3831,7 +3972,8 @@
    "Two or three seconds is too short.",
    "Only the car ahead is too short.",
    "Five metres is far too short."
-  ]
+  ],
+  "hs": "Freeway driving > Driving along a freeway"
  },
  {
   "sec": "rules",
@@ -3858,7 +4000,8 @@
    "Slowing in the freeway lane can cause a rear-end crash.",
    "Slowing on the freeway is dangerous. Wait for the exit lane.",
    "Waiting until the end of the ramp is too late."
-  ]
+  ],
+  "hs": "Freeway driving > Driving along a freeway"
  },
  {
   "sec": "rules",
@@ -3885,7 +4028,8 @@
    "Hydroplaning is tires riding on water.",
    "Overdriving your lights is going too fast to stop in the lit area.",
    "This is about speed, not tunnel vision."
-  ]
+  ],
+  "hs": "Freeway driving > Leaving a freeway"
  },
  {
   "sec": "rules",
@@ -3912,7 +4056,8 @@
    "Backing up on a freeway is illegal and dangerous.",
    "Never cross the median.",
    "Never stop on a freeway to wait."
-  ]
+  ],
+  "hs": "Freeway driving > Leaving a freeway"
  },
  {
   "sec": "rules",
@@ -3939,7 +4084,8 @@
    "Slow drivers keep right.",
    "Trucks are not meant for the far left lane.",
    "It's for passing, not cruising."
-  ]
+  ],
+  "hs": "Freeway driving > Driving along a freeway"
  },
  {
   "sec": "rules",
@@ -3966,7 +4112,8 @@
    "Not just rush hour. All the time.",
    "Not just weekdays. All the time.",
    "Not just daytime. All the time."
-  ]
+  ],
+  "hs": "Freeway driving > High Occupancy Vehicle ( HOV ) Lane"
  },
  {
   "sec": "rules",
@@ -3993,7 +4140,8 @@
    "Buses may use HOV lanes.",
    "Motorcycles may use HOV lanes.",
    "Licensed taxis may use HOV lanes."
-  ]
+  ],
+  "hs": "Freeway driving > Driving along a freeway"
  },
  {
   "sec": "rules",
@@ -4020,7 +4168,8 @@
    "Slow traffic doesn't make it legal.",
    "A signal doesn't make it legal.",
    "Green plates don't let you cross the buffer."
-  ]
+  ],
+  "hs": "Freeway driving > High Occupancy Vehicle ( HOV ) Lane"
  },
  {
   "sec": "rules",
@@ -4047,7 +4196,8 @@
    "Green plates don't need two people.",
    "Green plates don't need three people.",
    "They may use them."
-  ]
+  ],
+  "hs": "Freeway driving > High Occupancy Vehicle ( HOV ) Lane"
  },
  {
   "sec": "rules",
@@ -4074,7 +4224,8 @@
    "Gesturing back makes it worse.",
    "Following them puts you in danger.",
    "Braking in front of them could cause a crash."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Aggressive driving and road rage"
  },
  {
   "sec": "rules",
@@ -4101,7 +4252,8 @@
    "Going home shows them where you live.",
    "Stopping to talk can be dangerous.",
    "Speeding is dangerous and illegal."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Aggressive driving and road rage"
  },
  {
   "sec": "rules",
@@ -4128,7 +4280,8 @@
    "Getting out can be dangerous.",
    "Chasing them puts you at risk.",
    "Opening the window gives them access."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Aggressive driving and road rage"
  },
  {
   "sec": "rules",
@@ -4155,7 +4308,8 @@
    "Morning rush is not the time given.",
    "Noon to 2 p.m. is not the time given.",
    "Evening is not the time given."
-  ]
+  ],
+  "hs": "Dealing with particular situations"
  },
  {
   "sec": "rules",
@@ -4182,7 +4336,8 @@
    "Coffee won't fix being tired.",
    "A window or radio won't keep you awake.",
    "Speeding while tired is worse."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Drowsy driving"
  },
  {
   "sec": "rules",
@@ -4209,7 +4364,8 @@
    "Changing lanes often is risky in a work zone.",
    "Speeding in a work zone is dangerous, and fines can double.",
    "Following closely leaves no room for sudden stops."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Workers on the road"
  },
  {
   "sec": "rules",
@@ -4236,7 +4392,8 @@
    "Your lane is blocked, so you yield.",
    "Honking gives you no right-of-way.",
    "The shoulder is not a lane."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Workers on the road"
  },
  {
   "sec": "rules",
@@ -4263,7 +4420,8 @@
    "Night alone isn't the condition. Workers are.",
    "Rain alone isn't the condition. Workers are.",
    "Only when workers are present."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Workers on the road"
  },
  {
   "sec": "rules",
@@ -4290,7 +4448,8 @@
    "Swerving at speed can cause a worse crash.",
    "Keeping your speed is unsafe. Slow down.",
    "Speeding up is dangerous."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Animals on the road"
  },
  {
   "sec": "rules",
@@ -4317,7 +4476,8 @@
    "Noon is not when they're most active.",
    "Afternoon is not when they're most active.",
    "They're active all year, mostly dusk to dawn."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Animals on the road"
  },
  {
   "sec": "rules",
@@ -4344,7 +4504,8 @@
    "Speeding up gives you less time to stop.",
    "Turning off your lights is dangerous.",
    "Keep your speed? No. Slow down."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Workers on the road"
  },
  {
   "sec": "rules",
@@ -4371,7 +4532,8 @@
    "Don't touch an injured animal. It can hurt you.",
    "You must report it.",
    "Don't take the animal."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Animals on the road"
  },
  {
   "sec": "rules",
@@ -4398,7 +4560,8 @@
    "A stopped car in traffic still counts as driving.",
    "There's no time allowance.",
    "Foot on the brake is still driving."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Distracted driving"
  },
  {
   "sec": "rules",
@@ -4425,7 +4588,8 @@
    "Reading texts is not allowed.",
    "A red light still counts as driving.",
    "Slow traffic still counts as driving."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Distracted driving"
  },
  {
   "sec": "rules",
@@ -4452,7 +4616,8 @@
    "Typing a GPS address by hand is not allowed.",
    "Watching video while driving is not allowed.",
    "Using a tablet while driving is not allowed."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Distracted driving"
  },
  {
   "sec": "rules",
@@ -4479,7 +4644,8 @@
    "Much worse than 2 times. About 10.",
    "Quick doesn't make it safe.",
    "It raises the risk, not lowers it."
-  ]
+  ],
+  "hs": "Dealing with particular situations > How dangerous is distracted driving?"
  },
  {
   "sec": "rules",
@@ -4506,7 +4672,8 @@
    "You can still be charged with careless driving.",
    "It can be a charge, not just a warning.",
    "It's a driving charge, not a parking ticket."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Distracted driving"
  },
  {
   "sec": "rules",
@@ -4533,7 +4700,8 @@
    "Flashing green is a volunteer firefighter's own car.",
    "Yellow lights alone don't mark an emergency vehicle.",
    "An orange triangle marks a slow-moving vehicle."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Emergency vehicles"
  },
  {
   "sec": "rules",
@@ -4560,7 +4728,8 @@
    "Speeding up is dangerous. Pull right and stop.",
    "Stopping in your lane blocks it. Pull right.",
    "Pull right, not left."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Reacting to an approaching emergency vehicle"
  },
  {
   "sec": "rules",
@@ -4587,7 +4756,8 @@
    "Crossing all lanes to the right is unsafe. Use the nearest edge.",
    "The middle lane blocks the way.",
    "You must stop, not keep driving."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Reacting to an approaching emergency vehicle"
  },
  {
   "sec": "rules",
@@ -4614,7 +4784,8 @@
    "Turning can put you in its path.",
    "Stopping in the intersection blocks it.",
    "Backing up in an intersection is dangerous."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Reacting to an approaching emergency vehicle"
  },
  {
   "sec": "rules",
@@ -4641,7 +4812,8 @@
    "Thirty metres is far too close. It's 150.",
    "Sixty metres is too close. It's 150.",
    "Three hundred metres is not the rule. It's 150."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Reacting to an approaching emergency vehicle"
  },
  {
   "sec": "rules",
@@ -4668,7 +4840,8 @@
    "It's allowed by law. Yield to it.",
    "Pull over safely and let them by.",
    "Never follow an emergency responder closely."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Aggressive driving and road rage"
  },
  {
   "sec": "rules",
@@ -4695,7 +4868,8 @@
    "Passing close at full speed is dangerous and illegal.",
    "Stopping beside it blocks traffic.",
    "Speeding up is the opposite of the rule."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Workers on the road"
  },
  {
   "sec": "rules",
@@ -4722,7 +4896,8 @@
    "The rule names amber lights, not green.",
    "The rule needs the amber lights flashing.",
    "The rule is about amber lights flashing."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Reacting to a stopped emergency vehicle or tow truck"
  },
  {
   "sec": "rules",
@@ -4749,7 +4924,8 @@
    "Two is too few. It's three.",
    "Four is not the number. It's three.",
    "Six is the school bus penalty."
-  ]
+  ],
+  "hs": "Dealing with particular situations"
  },
  {
   "sec": "rules",
@@ -4776,7 +4952,8 @@
    "It's not for trucks.",
    "It's not always a work zone.",
    "It's not a passing lane."
-  ]
+  ],
+  "hs": "Dealing with particular situations > Reacting to an approaching emergency vehicle"
  },
  {
   "sec": "rules",
@@ -4803,7 +4980,8 @@
    "High beams in the city is a different issue.",
    "One headlight is a different issue.",
    "Leaving lights on after parking is a different issue."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Overdriving your headlights"
  },
  {
   "sec": "rules",
@@ -4830,7 +5008,8 @@
    "Staring at the lights blinds you.",
    "The centre line is too close to the glare.",
    "You need eyes on the road, not the dashboard."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Glare"
  },
  {
   "sec": "rules",
@@ -4857,7 +5036,8 @@
    "Speeding up in a dark tunnel is dangerous.",
    "Sunglasses make a tunnel darker.",
    "High beams and hazards are not the advice."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Glare"
  },
  {
   "sec": "rules",
@@ -4884,7 +5064,8 @@
    "High beams bounce off the fog.",
    "You need headlights, not just parking lights.",
    "You need lights to see and be seen."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Glare"
  },
  {
   "sec": "rules",
@@ -4911,7 +5092,8 @@
    "The centre line puts you near oncoming traffic.",
    "Following tail lights can lead you into trouble.",
    "The left shoulder isn't the guide."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather"
  },
  {
   "sec": "rules",
@@ -4938,7 +5120,8 @@
    "Stopping on the road can get you hit.",
    "Speeding up in fog is dangerous.",
    "Following closely leaves no room to stop."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather"
  },
  {
   "sec": "rules",
@@ -4965,7 +5148,8 @@
    "Speeding up can take you back into thick fog.",
    "High beams still bounce off fog.",
    "Passing in patchy fog is dangerous."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather"
  },
  {
   "sec": "rules",
@@ -4992,7 +5176,8 @@
    "The handbook says the first drops are the worst.",
    "The handbook says the first drops are the worst.",
    "It's slippery day or night, worst as rain starts."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Rain"
  },
  {
   "sec": "rules",
@@ -5019,7 +5204,8 @@
    "A skid is losing grip in general. This is water.",
    "Velocitization is about losing your sense of speed.",
    "Fishtailing is the back end sliding sideways."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Rain"
  },
  {
   "sec": "rules",
@@ -5046,7 +5232,8 @@
    "Speed won't dry brakes. Test them.",
    "Air conditioning won't dry brakes.",
    "Wet brakes may not work well. Test them."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Flooded roads"
  },
  {
   "sec": "rules",
@@ -5073,7 +5260,8 @@
    "Bald spares are not the main cause.",
    "Driving slowly is not the cause.",
    "The parking brake is not the main cause."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Rain"
  },
  {
   "sec": "rules",
@@ -5100,7 +5288,8 @@
    "Don't pump ABS brakes.",
    "Keep pressing even when it pulses.",
    "Coasting in neutral won't stop you."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Skids > Threshold braking"
  },
  {
   "sec": "rules",
@@ -5127,7 +5316,8 @@
    "Don't count on shorter stops.",
    "Don't count on shorter stops.",
    "Don't count on shorter stops, even on ice."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Glare"
  },
  {
   "sec": "rules",
@@ -5154,7 +5344,8 @@
    "Pumping is not threshold braking.",
    "Releasing fully loses your braking.",
    "The parking brake can lock the wheels."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Skids > Threshold braking"
  },
  {
   "sec": "rules",
@@ -5181,7 +5372,8 @@
    "High beams bounce off snow.",
    "Parking lights aren't enough to be seen.",
    "You need headlights on."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Glare"
  },
  {
   "sec": "rules",
@@ -5208,7 +5400,8 @@
    "Steady speed is the problem on slippery roads.",
    "Snow is slippery on highways too.",
    "Snow tires don't make cruise control safe in snow."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather"
  },
  {
   "sec": "rules",
@@ -5235,7 +5428,8 @@
    "Sunny roads freeze later.",
    "City intersections aren't named as freezing first.",
    "Bridges and shady spots freeze first."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Ice"
  },
  {
   "sec": "rules",
@@ -5262,7 +5456,8 @@
    "Shiny black in winter may be ice. Don't assume.",
    "Shiny is not dry.",
    "It may be ice, which is very slippery."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Ice"
  },
  {
   "sec": "rules",
@@ -5289,7 +5484,8 @@
    "Walking in a storm is dangerous.",
    "Engine on with windows shut can poison you with exhaust.",
    "Lights help rescuers see you."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather"
  },
  {
   "sec": "rules",
@@ -5316,7 +5512,8 @@
    "Red is for emergency vehicles.",
    "Green is for volunteer firefighters.",
    "Plows use blue."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Snow plows"
  },
  {
   "sec": "rules",
@@ -5343,7 +5540,8 @@
    "Passing between plows is never allowed.",
    "Never pass a plow on the shoulder.",
    "Honking won't move them. Wait."
-  ]
+  ],
+  "hs": "Driving at night and in bad weather > Snow plows"
  },
  {
   "sec": "rules",
@@ -5370,7 +5568,8 @@
    "Shifting to park while moving can damage the car.",
    "Turning off the engine can lock the steering.",
    "The ditch is a last resort."
-  ]
+  ],
+  "hs": "Dealing with emergencies > If your brakes fail"
  },
  {
   "sec": "rules",
@@ -5397,7 +5596,8 @@
    "Too hard can lock the wheels.",
    "Reverse while moving forward is dangerous.",
    "Your foot can't stop a car."
-  ]
+  ],
+  "hs": "Dealing with emergencies > If your brakes fail"
  },
  {
   "sec": "rules",
@@ -5424,7 +5624,8 @@
    "Reaching down takes your eyes off the road.",
    "Turning off the engine at speed can lock the steering.",
    "Pumping brakes isn't the first step."
-  ]
+  ],
+  "hs": "Dealing with emergencies > If your gas pedal sticks"
  },
  {
   "sec": "rules",
@@ -5451,7 +5652,8 @@
    "Driving on with no lights is dangerous.",
    "High beams may not work either. Check the switch.",
    "Stopping in your lane can get you hit."
-  ]
+  ],
+  "hs": "Dealing with emergencies > If your headlights go out"
  },
  {
   "sec": "rules",
@@ -5478,7 +5680,8 @@
    "Standing by the car near traffic is dangerous.",
    "Walking on a freeway is dangerous.",
    "Standing behind the car is dangerous."
-  ]
+  ],
+  "hs": "Dealing with emergencies > If you have trouble on a freeway"
  },
  {
   "sec": "rules",
@@ -5505,7 +5708,8 @@
    "Braking hard and jerking back can make you lose control.",
    "Speeding up is dangerous.",
    "A sharp turn back can send you across the road."
-  ]
+  ],
+  "hs": "Dealing with emergencies > If your wheels go off the pavement"
  },
  {
   "sec": "rules",
@@ -5532,7 +5736,8 @@
    "Braking hard can make you lose control.",
    "Speeding up is dangerous.",
    "Never let go of the wheel."
-  ]
+  ],
+  "hs": "Dealing with emergencies > If a tire blows out"
  },
  {
   "sec": "rules",
@@ -5559,7 +5764,8 @@
    "The number is $5,000, not $1,000.",
    "The number is $5,000, not $2,000.",
    "The number is $5,000, not $10,000."
-  ]
+  ],
+  "hs": "Dealing with emergencies > In a collision where someone is injured"
  },
  {
   "sec": "rules",
@@ -5586,7 +5792,8 @@
    "Moving them can make injuries worse.",
    "Moving them can make injuries worse.",
    "Moving them can make injuries worse. Wait for help."
-  ]
+  ],
+  "hs": "Dealing with emergencies > In a collision where someone is injured"
  },
  {
   "sec": "rules",
@@ -5613,7 +5820,8 @@
    "Leaving them in the road risks another crash.",
    "You must stay and exchange information. Never just drive away.",
    "Blocking traffic makes it more dangerous."
-  ]
+  ],
+  "hs": "Dealing with emergencies > In a collision where no one is injured"
  },
  {
   "sec": "rules",
@@ -5640,7 +5848,8 @@
    "The police report is for injuries or damage over $5,000.",
    "You don't have to pay on the spot.",
    "You still must exchange information."
-  ]
+  ],
+  "hs": "Dealing with emergencies > In a collision where no one is injured"
  },
  {
   "sec": "rules",
@@ -5667,7 +5876,8 @@
    "Don't give an injured person anything to drink.",
    "Don't make them move.",
    "Help them by keeping them warm."
-  ]
+  ],
+  "hs": "Dealing with emergencies > In a collision where someone is injured"
  },
  {
   "sec": "rules",
@@ -5694,7 +5904,8 @@
    "Fault doesn't matter. You must stay.",
    "No injuries doesn't mean you can leave.",
    "You must give all possible help, not just sit."
-  ]
+  ],
+  "hs": "Dealing with emergencies > In a collision where someone is injured"
  },
  {
   "sec": "rules",
@@ -5721,7 +5932,8 @@
    "The handbook says 10 seconds, not a minute.",
    "The handbook says 10 seconds.",
    "The handbook says 10 seconds."
-  ]
+  ],
+  "hs": "Driving efficiently > While driving"
  },
  {
   "sec": "rules",
@@ -5748,7 +5960,8 @@
    "Five minutes of idling wastes fuel.",
    "Ten minutes of idling wastes fuel.",
    "The handbook says 30 seconds."
-  ]
+  ],
+  "hs": "Driving efficiently > While driving"
  },
  {
   "sec": "rules",
@@ -5775,7 +5988,8 @@
    "You should turn off the engine.",
    "You should close the gas cap.",
    "Paying at the pump is fine."
-  ]
+  ],
+  "hs": "Driving efficiently > While driving"
  },
  {
   "sec": "rules",
@@ -5802,7 +6016,8 @@
    "Every road, not just highways.",
    "Every trip, not just long ones.",
    "Day or night."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -5829,7 +6044,8 @@
    "The handbook says one year.",
    "After three years you start graduated licensing over.",
    "The handbook says one year."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence > Renewing your licence"
  },
  {
   "sec": "rules",
@@ -5856,7 +6072,8 @@
    "Six months is not the rule. It's three years.",
    "One year is not the rule. It's three years.",
    "Ten years is not the rule. It's three years."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence > Renewing your licence"
  },
  {
   "sec": "rules",
@@ -5883,7 +6100,8 @@
    "The handbook says six days, not 30.",
    "The handbook says six days.",
    "Six months is far too long. It's six days."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence > Changing your name or address"
  },
  {
   "sec": "rules",
@@ -5910,7 +6128,8 @@
    "Two years is not the rule. It's five.",
    "Three years is not the rule. It's five.",
    "Ten years is not the rule. It's five."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence > Renewing your licence"
  },
  {
   "sec": "rules",
@@ -5937,7 +6156,8 @@
    "One year is not the rule. It's two.",
    "Three years is not the rule. It's two.",
    "Five years is not the rule. It's two."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence > Renewing your licence"
  },
  {
   "sec": "rules",
@@ -5964,7 +6184,8 @@
    "Four is not when the first letter comes. It's two.",
    "Six brings an interview warning, not the first letter.",
    "Nine means suspension."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence > Renewing your licence"
  },
  {
   "sec": "rules",
@@ -5991,7 +6212,8 @@
    "Thirty days is the full-licence suspension at 15 points.",
    "Six months is not the rule. It's 60 days.",
    "One year is not the rule. It's 60 days."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence > The demerit point system > New drivers - demerit-point system for Level One and Level Two drivers > Nine or more points"
  },
  {
   "sec": "rules",
@@ -6018,7 +6240,8 @@
    "They drop to four, not zero.",
    "They drop to four.",
    "They drop to four."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6045,7 +6268,8 @@
    "Nine is the novice number.",
    "Twelve is not the suspension point. It's 15.",
    "Suspension comes at 15."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence > The demerit point system > Fully licensed drivers - demerit-point system for fully licensed drivers > 15 points"
  },
  {
   "sec": "rules",
@@ -6072,7 +6296,8 @@
    "Three is far too few. It's seven.",
    "Four is too few. It's seven.",
    "Six is too few. It's seven."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6099,7 +6324,8 @@
    "Three is for 16 to 29 over.",
    "Four is for 30 to 49 over.",
    "Seven is not the speeding number. It's six."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6126,7 +6352,8 @@
    "Two is too few. It's four.",
    "Three is for 16 to 29 over.",
    "Six is for 50 or more over."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6153,7 +6380,8 @@
    "Two is too few. It's three.",
    "Four is for 30 to 49 over.",
    "It does carry points: three."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6180,7 +6408,8 @@
    "Two is too few. It's four.",
    "Three is too few. It's four.",
    "Six is too many. It's four."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6207,7 +6436,8 @@
    "Two is too few. It's four.",
    "Three is too few. It's four.",
    "Six is too many. It's four."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6234,7 +6464,8 @@
    "Three is too few. It's six.",
    "Four is too few. It's six.",
    "Seven is for leaving the scene. Careless is six."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6261,7 +6492,8 @@
    "Three is too many. It's two.",
    "Four is too many. It's two.",
    "It does carry points: two."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6288,7 +6520,8 @@
    "Two is too few. It's three.",
    "Four is too many. It's three.",
    "Six is too many. It's three."
-  ]
+  ],
+  "hs": "Keeping Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -6315,7 +6548,8 @@
    "Not under .05. Zero.",
    "Not under .08. Zero.",
    "Not under .02. Zero."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Suspensions"
  },
  {
   "sec": "rules",
@@ -6342,7 +6576,8 @@
    "Not under .05. Zero.",
    "Not under .08. Zero.",
    "Not under .02. Zero."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Driver’s Licence Classification Chart > Class M2"
  },
  {
   "sec": "rules",
@@ -6369,7 +6604,8 @@
    "Three days is the first warn range suspension.",
    "Seven days is not this rule. It's 24 hours.",
    "Ninety days is for over .08. This is 24 hours."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers"
  },
  {
   "sec": "rules",
@@ -6396,7 +6632,8 @@
    "Three days is the first warn range suspension.",
    "Thirty days is not this rule. It's 90 days.",
    "One year is a first Criminal Code conviction."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Administrative driver’s licence suspension (ADLS)"
  },
  {
   "sec": "rules",
@@ -6423,7 +6660,8 @@
    "The warn range is .05 to .08.",
    "Over .08 is past the warn range.",
    "Over .10 is well past the warn range."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > \"Warn-range\" suspension"
  },
  {
   "sec": "rules",
@@ -6450,7 +6688,8 @@
    "Twenty-four hours is the young driver rule.",
    "Seven days is the second time.",
    "Thirty days is not this rule. It's three days."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers"
  },
  {
   "sec": "rules",
@@ -6477,7 +6716,8 @@
    "Thirty days is far too short. It's one year.",
    "Ninety days is the immediate roadside suspension.",
    "Lifetime is not the first conviction."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Escalating sanctions"
  },
  {
   "sec": "rules",
@@ -6504,7 +6744,8 @@
    "You can be charged even when not moving.",
    "The rule is about being behind the wheel.",
    "It applies everywhere."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Impaired driving"
  },
  {
   "sec": "rules",
@@ -6531,7 +6772,8 @@
    "A prescription doesn't make it safe with alcohol.",
    "Drugs make alcohol's effects worse, not cancel them.",
    "It matters for every driver."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Drugs"
  },
  {
   "sec": "rules",
@@ -6558,7 +6800,8 @@
    "Seven days is not the rule. It's 30.",
    "Sixty days is for nine demerit points.",
    "One year is not the rule. It's 30 days."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers"
  },
  {
   "sec": "rules",
@@ -6585,7 +6828,8 @@
    "Twenty-four hours is not the rule. It's seven days.",
    "Thirty days is not the rule. It's seven days.",
    "One year is not the rule. It's seven days."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers"
  },
  {
   "sec": "rules",
@@ -6612,7 +6856,8 @@
    "Thirty days is far too short. At least five years.",
    "One year is too short. At least five years.",
    "Ninety days is too short. At least five years."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Escalating sanctions"
  },
  {
   "sec": "rules",
@@ -6639,7 +6884,8 @@
    "Ten over is speeding, not this rule.",
    "Driving at the limit is not speeding.",
    "Cruise control is not aggressive driving."
-  ]
+  ],
+  "hs": "Other ways to lose your licence > Sanctions – dangerous behaviours"
  },
  {
   "sec": "rules",
@@ -6666,7 +6912,8 @@
    "Two years is not enough. It's four.",
    "Three years is not enough. It's four.",
    "Five years is not the rule. It's four."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Requirements for driving in Ontario"
  },
  {
   "sec": "rules",
@@ -6693,7 +6940,8 @@
    "Under .08 is too high. It's under .05.",
    "Zero is your rule as a G1. The coach is under .05.",
    "Under .10 is too high."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Level One (Class G1)"
  },
  {
   "sec": "rules",
@@ -6720,7 +6968,8 @@
    "Any adult won't do. Only the accompanying driver.",
    "A seatbelt doesn't make the front seat OK.",
    "The accompanying driver must sit there."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Driver’s Licence Classification Chart > Class G1"
  },
  {
   "sec": "rules",
@@ -6747,7 +6996,8 @@
    "Not 10 p.m. to 6 a.m. It's midnight to 5.",
    "Not 11 p.m. It's midnight to 5.",
    "Not sunset to sunrise. It's midnight to 5."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Level One (Class G1)"
  },
  {
   "sec": "rules",
@@ -6774,7 +7024,8 @@
    "Daytime doesn't allow it. You need an instructor.",
    "Experience doesn't allow it. You need an instructor.",
    "Light traffic doesn't allow it. You need an instructor."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Level One (Class G1)"
  },
  {
   "sec": "rules",
@@ -6801,7 +7052,8 @@
    "Six months is not the rule. It's 12.",
    "Eight months is with a course.",
    "Twenty-four months is not the rule. It's 12."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Level One (Class G1)"
  },
  {
   "sec": "rules",
@@ -6828,7 +7080,8 @@
    "Four months is not the rule. It's eight.",
    "Six months is not the rule. It's eight.",
    "Ten months is not the rule. It's eight."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Requirements for driving in Ontario"
  },
  {
   "sec": "rules",
@@ -6855,7 +7108,8 @@
    "Twelve months is too short. It's at least 20.",
    "Twenty-four months is not the minimum. It's 20.",
    "Thirty-six months is not the minimum. It's 20."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing"
  },
  {
   "sec": "rules",
@@ -6882,7 +7136,8 @@
    "Fifteen is too young. It's 16.",
    "Seventeen is not the rule. It's 16.",
    "Eighteen is not the rule. It's 16."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Requirements for driving in Ontario"
  },
  {
   "sec": "rules",
@@ -6909,7 +7164,8 @@
    "Zero points isn't the rule. Not suspended is.",
    "A suspended licence is not allowed.",
    "There's no point limit given. Not suspended is the rule."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Level One (Class G1)"
  },
  {
   "sec": "rules",
@@ -6936,7 +7192,8 @@
    "A G1 driver may never drive alone.",
    "G1 drivers have highway limits.",
    "A G1 driver's BAC must be zero."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Level One (Class G1)"
  },
  {
   "sec": "rules",
@@ -6963,7 +7220,8 @@
    "Six months is not the rule. It's 12.",
    "Eight months is the G1 time with a course.",
    "Twenty-four months is not the rule. It's 12."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Level One (Class G1)"
  },
  {
   "sec": "rules",
@@ -6990,7 +7248,8 @@
    "One is allowed, not none.",
    "Two is too many. It's one.",
    "Three is the limit after six months."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -7017,7 +7276,8 @@
    "One is the first six months.",
    "Two is not the limit. It's three.",
    "Four is too many. It's three."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence"
  },
  {
   "sec": "rules",
@@ -7044,7 +7304,8 @@
    "Not under .05. Zero.",
    "Not under .08. Zero.",
    "Not under .02. Zero."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Driver’s Licence Classification Chart > Class M2"
  },
  {
   "sec": "rules",
@@ -7071,7 +7332,8 @@
    "One day is not enough. It's 10.",
    "Thirty days is not the rule. It's 10.",
    "Six months is not the rule. It's 10 days."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Road tests"
  },
  {
   "sec": "rules",
@@ -7098,7 +7360,8 @@
    "None of them are allowed.",
    "The back-up camera is not allowed.",
    "Cruise control is not allowed."
-  ]
+  ],
+  "hs": "Getting Your Driver’s Licence > Graduated licensing requirements > Road tests"
  },
  {
   "sec": "rules",
@@ -7125,7 +7388,8 @@
    "Three mm is not the limit. It's 1.5.",
    "Five mm is not the limit. It's 1.5.",
    "Half a mm is too worn. It's 1.5."
-  ]
+  ],
+  "hs": "Maintaining your vehicle > Tires"
  },
  {
   "sec": "rules",
@@ -7152,7 +7416,8 @@
    "Three years is not the limit. It's 10.",
    "Five years is not the limit. It's 10.",
    "Twenty years is far too old."
-  ]
+  ],
+  "hs": "Maintaining your vehicle > Tires"
  },
  {
   "sec": "rules",
@@ -7179,7 +7444,8 @@
    "Engine heat is not the reason.",
    "That makes no sense. The issue is closed windows.",
    "Fuel use is not the danger. Fumes are."
-  ]
+  ],
+  "hs": "Maintaining your vehicle > Winter maintenance"
  },
  {
   "sec": "rules",
@@ -7206,7 +7472,8 @@
    "It's not optional. It's the law.",
    "Every registered vehicle needs it.",
    "Every registered vehicle needs it."
-  ]
+  ],
+  "hs": "Vehicle insurance and registration > Auto insurance – it’s the law!"
  },
  {
   "sec": "rules",
@@ -7233,7 +7500,8 @@
    "Plates don't go with the vehicle.",
    "You keep them, you don't destroy them.",
    "You keep them."
-  ]
+  ],
+  "hs": "Vehicle insurance and registration > Registration"
  },
  {
   "sec": "rules",
@@ -7260,7 +7528,8 @@
    "Six days is the change of address rule.",
    "Sixty days is not the rule. It's 30.",
    "One year is not the rule. It's 30 days."
-  ]
+  ],
+  "hs": "Vehicle insurance and registration > New residents"
  },
  {
   "sec": "rules",
@@ -7287,7 +7556,8 @@
    "Sitting doesn't make it allowed.",
    "Short trips are not allowed.",
    "Seatbelts don't make it allowed."
-  ]
+  ],
+  "hs": "Towing"
  },
  {
   "sec": "rules",
@@ -7314,7 +7584,8 @@
    "Loose chains on the ground are not allowed.",
    "They cross under the tongue, not around the bumper.",
    "Chains are used with a ball hitch."
-  ]
+  ],
+  "hs": "Towing > Attaching your trailer"
  },
  {
   "sec": "rules",
@@ -7341,7 +7612,8 @@
    "The rule is brakes, not axles.",
    "A second driver isn't the rule.",
    "The rule is brakes."
-  ]
+  ],
+  "hs": "Towing > Brakes"
  },
  {
   "sec": "rules",
@@ -7368,7 +7640,8 @@
    "Braking hard can make the sway worse.",
    "Sharp steering can make it worse.",
    "Stopping on the road is dangerous."
-  ]
+  ],
+  "hs": "Towing > Being passed"
  },
  {
   "sec": "rules",
@@ -7395,7 +7668,8 @@
    "Steering right sends the trailer left.",
    "Straight won't turn the trailer.",
    "It matters. The trailer goes the opposite way."
-  ]
+  ],
+  "hs": "Towing > Curves and turns"
  },
  {
   "sec": "rules",
@@ -7422,7 +7696,8 @@
    "Some weight must be on the hitch.",
    "Twenty-five to 30 per cent is too much.",
    "Half is far too much."
-  ]
+  ],
+  "hs": "Towing > Loading your trailer"
  },
  {
   "sec": "signs",
@@ -7453,7 +7728,8 @@
    "Slowing down isn't enough at a stop sign.",
    "That describes a yield sign.",
    "You must stop every time."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7484,7 +7760,8 @@
    "A pedestrian crossover sign shows an X.",
    "It's a school zone, not a trail.",
    "It's a school zone, and speed limits apply."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7515,7 +7792,8 @@
    "Yield doesn't require a timed stop. Stop only if needed.",
    "You must slow down and yield.",
    "Do not enter is a red circle with a white bar."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7546,7 +7824,8 @@
    "It means railway tracks, not a road crossing.",
    "It doesn't mean the road is closed.",
    "It marks tracks, not a pedestrian rule."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7577,7 +7856,8 @@
    "Green means allowed. Red slash means not allowed.",
    "It marks a route, not a shop.",
    "It marks a road route, not the sidewalk."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7608,7 +7888,8 @@
    "Green means you may. No parking is a red slash.",
    "Nothing on it says pay.",
    "Nothing on it says permit."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7639,7 +7920,8 @@
    "Green means allowed.",
    "It marks road use, not rentals.",
    "It doesn't close the road."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7670,7 +7952,8 @@
    "One-way signs are black and white arrows.",
    "That's a warning sign.",
    "That's a different sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7701,7 +7984,8 @@
    "You may not stop even to load people.",
    "No stopping is stricter than no standing.",
    "It's a ban sign, not a warning."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7732,7 +8016,8 @@
    "No stopping is a different sign.",
    "Merchandise is the no parking rule. No standing is passengers only.",
    "It's about vehicles, not pedestrians."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7763,7 +8048,8 @@
    "You may stop briefly to load.",
    "You may load goods too, not just passengers.",
    "A red slash means not allowed."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7794,7 +8080,8 @@
    "Lane ending signs are yellow warnings.",
    "Curve signs are yellow diamonds.",
    "A slash means you may not."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7825,7 +8112,8 @@
    "It's not a one-way sign.",
    "It's about driving straight, not stopping.",
    "The slash means the opposite: not straight."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7856,7 +8144,8 @@
    "No left turn shows a left arrow.",
    "Winding roads are yellow warnings.",
    "The slash means not allowed."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7887,7 +8176,8 @@
    "The red light on it means only on red.",
    "The slash means not allowed.",
    "It's a turn rule, not a light warning."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7918,7 +8208,8 @@
    "The slash means not allowed.",
    "Times on the sign mean only then.",
    "It's about turning, not a lane."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7949,7 +8240,8 @@
    "Permit holders may park.",
    "It's a parking rule, not a hospital.",
    "It's about parking."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -7980,7 +8272,8 @@
    "A route sign has a green circle.",
    "A slash means not allowed.",
    "A slash means not allowed."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8011,7 +8304,8 @@
    "Crossing signs are yellow or show a crossing.",
    "School zone signs are five-sided.",
    "A slash means not allowed."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8042,7 +8336,8 @@
    "It's not a fork sign.",
    "Winding roads are yellow warnings.",
    "The arrow shows one side only."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8073,7 +8368,8 @@
    "It's not a minimum speed.",
    "Curve advisories are yellow.",
    "It's not a distance sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8104,7 +8400,8 @@
    "It's about passing, not parking.",
    "Two-way traffic is a different sign.",
    "It's not a car pool sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8135,7 +8432,8 @@
    "It names slow traffic, not just trucks.",
    "It doesn't say a lane ends.",
    "Passing is done on the left."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8166,7 +8464,8 @@
    "School zone signs are five-sided.",
    "Construction signs are orange.",
    "It's about fines in a safety zone, not horns."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8197,7 +8496,8 @@
    "It's a maximum, and only when the lights flash.",
    "Flashing lights mean slow to the limit, not stop.",
    "It's a speed sign, not a bus stop."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8228,7 +8528,8 @@
    "It's a stopping rule, not a loading zone.",
    "It's a stopping rule, not a route sign.",
    "It doesn't make a bus lane."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8259,7 +8560,8 @@
    "Oncoming traffic must stop too here.",
    "It's about stopping, not bus lanes.",
    "It's not a turning warning."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8290,7 +8592,8 @@
    "The numbers are lanes, not exits.",
    "You must follow each lane's arrow.",
    "It doesn't close lanes."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8321,7 +8624,8 @@
    "Detour signs are orange.",
    "It doesn't force a turn.",
    "Keep right shows an island."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8352,7 +8656,8 @@
    "Railway signs are white X-shaped with red outline, no word.",
    "It's for people crossing, not just an intersection.",
    "Drivers yield to pedestrians here."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8383,7 +8688,8 @@
    "Two-way traffic warnings are yellow.",
    "Roundabout signs show arrows in a circle.",
    "It's for left turns, not U-turns."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8414,7 +8720,8 @@
    "Permit vehicles may stop.",
    "There's no time limit on it.",
    "It's a curb rule, not a ramp."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8445,7 +8752,8 @@
    "It's not closed. It's reserved.",
    "It doesn't name trucks.",
    "It's a reserved lane, not parking."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8476,7 +8784,8 @@
    "It's not a fork sign.",
    "It doesn't say a lane ends.",
    "It's not an exit."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8507,7 +8816,8 @@
    "You yield to the bus.",
    "It's a yield rule, not a bus lane.",
    "It's not a station sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8538,7 +8848,8 @@
    "It shows a straight way too, not right only.",
    "Keep right shows an island.",
    "It doesn't say a lane ends."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8569,7 +8880,8 @@
    "You don't stop here for the lights, because they aren't used.",
    "Cars are allowed.",
    "It's a loading zone, not a route."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8600,7 +8912,8 @@
    "It's a lane rule, not a two-lane road.",
    "It's a lane, not a parking lot.",
    "Trucks are not the purpose."
-  ]
+  ],
+  "hs": "Signs > High Occupancy Vehicle (HOV) signs"
  },
  {
   "sec": "signs",
@@ -8631,7 +8944,8 @@
    "It's about lanes, not pedestrians.",
    "It's not a railway sign.",
    "It's about the HOV buffer, not the centre line."
-  ]
+  ],
+  "hs": "Signs > High Occupancy Vehicle (HOV) signs"
  },
  {
   "sec": "signs",
@@ -8662,7 +8976,8 @@
    "Pavement narrows uses straight lines that step in.",
    "Divided highway signs show an island.",
    "Lane ends shows one lane merging."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8693,7 +9008,8 @@
    "A hidden sideroad shows a short thin stub.",
    "An intersection shows a line crossing all the way.",
    "Lane ends shows one lane merging."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8724,7 +9040,8 @@
    "Railway signs are white X shapes.",
    "It shows an intersection, not a hospital.",
    "A four-way stop is not shown this way."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8755,7 +9072,8 @@
    "It's not a U-turn sign.",
    "It's a road sign, not recycling.",
    "Winding roads show a wavy arrow."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8786,7 +9104,8 @@
    "A branching road shows a thick branch.",
    "Lane ends shows a merge.",
    "Dead ends are a different sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8817,7 +9136,8 @@
    "A narrow bridge has curved lines )(.",
    "Divided highway signs show an island.",
    "Merging lanes show two lines joining."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8848,7 +9168,8 @@
    "A sharp turn shows an L-shaped arrow.",
    "Turn rules are white regulatory signs.",
    "A fork shows a branch."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8879,7 +9200,8 @@
    "It's advice for the curve, not a minimum.",
    "It's for all vehicles.",
    "It's a speed, not a distance."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8910,7 +9232,8 @@
    "A slight curve shows a smooth arrow.",
    "Turn rules are white regulatory signs.",
    "Detours are orange."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8941,7 +9264,8 @@
    "One-way signs are black and white.",
    "They mark a curve, not a passing lane.",
    "They mark a curve, not an exit."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -8972,7 +9296,8 @@
    "Slippery shows a car with skid marks.",
    "A slight curve shows one smooth curve.",
    "Detours are orange."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9003,7 +9328,8 @@
    "Ferry signs are different.",
    "Flooding is not what it shows.",
    "Narrow bridge shows lines like )(."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9034,7 +9360,8 @@
    "Road work signs are orange.",
    "Slippery shows skid marks.",
    "It shows the road surface changing, not trucks."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9065,7 +9392,8 @@
    "A route sign is white with a green circle.",
    "No bicycles is a red slash.",
    "It's a warning sign, not a shop."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9096,7 +9424,8 @@
    "You stop at the actual stop sign, not here.",
    "It doesn't say all-way.",
    "It's not about cameras."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9127,7 +9456,8 @@
    "Divided highway signs show an island.",
    "Passing lanes show an extra lane.",
    "It means two-way, not one-way ending."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9158,7 +9488,8 @@
    "It doesn't mark a bike lane.",
    "It means share, not ride beside cars.",
    "You may pass cyclists safely."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9189,7 +9520,8 @@
    "Winding roads show a wavy arrow.",
    "It's not a car wash.",
    "Road narrows shows lines stepping in."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9220,7 +9552,8 @@
    "It warns of a hazard, not a closed road.",
    "Railway signs are white X shapes.",
    "No passing is a different sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9251,7 +9584,8 @@
    "Divided highway ends shows the shield at the bottom.",
    "Two-way traffic shows only two arrows.",
    "You keep right, not left."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9282,7 +9616,8 @@
    "Pavement narrows shows both sides stepping in.",
    "Exit lanes are shown differently.",
    "A narrow bridge shows lines like )(."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9313,7 +9648,8 @@
    "It warns lights are ahead, not broken.",
    "Railway signals show tracks.",
    "Pedestrian signals show a person."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9344,7 +9680,8 @@
    "It's a hill warning, not a truck route.",
    "Falling rock shows rocks.",
    "Runaway lanes have their own sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9375,7 +9712,8 @@
    "A branching road splits, not joins.",
    "Lane ends shows one side bending in.",
    "A fork splits apart."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9406,7 +9744,8 @@
    "Green circle means may use the road.",
    "It's a crossing warning, not a closure.",
    "No snowmobiles is a red slash."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9437,7 +9776,8 @@
    "Divided highway begins shows the shield in the middle.",
    "Keep right shows an arrow around an island.",
    "It's about two-way traffic, not a merge."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9468,7 +9808,8 @@
    "It shows height, not width.",
    "It's a height in metres, not a distance.",
    "It's height, not speed."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9499,7 +9840,8 @@
    "A steep hill shows a truck on a slope.",
    "It's on the road, not only parking lots.",
    "It doesn't say the road ends."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9530,7 +9872,8 @@
    "An intersection has a road crossing, not rails.",
    "Bridges show water.",
    "It shows tracks, not a hospital."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9561,7 +9904,8 @@
    "Detours are orange.",
    "One-way signs are black and white.",
    "It's a danger warning."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9592,7 +9936,8 @@
    "It doesn't mean hunting.",
    "It's a crossing warning.",
    "It's a crossing warning."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9623,7 +9968,8 @@
    "It's an entrance warning, not a truck route.",
    "It's about trucks entering, not exiting.",
    "No trucks is a red slash."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9654,7 +10000,8 @@
    "It's a maximum advice, not a minimum.",
    "School zone signs are different.",
    "It's for all vehicles."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9685,7 +10032,8 @@
    "No pedestrians is a red slash.",
    "It's not a signal.",
    "A crossover has its own sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9716,7 +10064,8 @@
    "A steep hill shows a truck on a slope.",
    "Gravel is not what it shows.",
    "Construction signs are orange."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9747,7 +10096,8 @@
    "Bridges show a bridge.",
    "It's a warning, not a view.",
    "Slippery shows skid marks."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9778,7 +10128,8 @@
    "A loading zone sign is white.",
    "School zone signs are five-sided.",
    "It's a school bus, not a station."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9809,7 +10160,8 @@
    "It's not a bus lane.",
    "No buses is a red slash.",
    "It warns of buses entering."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9840,7 +10192,8 @@
    "It's about fire trucks coming out, not hydrants.",
    "It's a warning, not a parking rule.",
    "It's a warning, not parking."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9871,7 +10224,8 @@
    "It's a crossing, not a playground.",
    "It warns of children crossing.",
    "It shows walkers, not a bus."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9902,7 +10256,8 @@
    "It means work ahead, not the end.",
    "Detour signs show a wavy arrow.",
    "It warns of work, not a closure."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9933,7 +10288,8 @@
    "A survey crew shows a tripod.",
    "A flagger holds a sign.",
    "Pedestrian signs are yellow."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9964,7 +10320,8 @@
    "Road work shows digging.",
    "It's not a radar sign.",
    "A flagger holds a sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -9995,7 +10352,8 @@
    "Road work shows digging.",
    "School guards have fluorescent signs.",
    "Survey crews show a tripod."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10026,7 +10384,8 @@
    "It marks the start, not the end.",
    "It doesn't close the road.",
    "Detours show a wavy arrow."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10057,7 +10416,8 @@
    "Orange means temporary, not permanent.",
    "Slippery shows skid marks.",
    "Lane ends shows one side bending in."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10088,7 +10448,8 @@
    "It points you around. It doesn't mean stop.",
    "It's for all traffic.",
    "It's not an exit sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10119,7 +10480,8 @@
    "It's not a railway sign.",
    "Paved surface ends is yellow.",
    "It's not a car wash."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10150,7 +10512,8 @@
    "A narrow bridge has lines like )(.",
    "The road narrows, not widens.",
    "It's a closure, not an exit."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10181,7 +10544,8 @@
    "A sharp turn shows an L-shaped arrow.",
    "It's a lane shift, not an exit.",
    "It's not the end of a detour."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10212,7 +10576,8 @@
    "It's about passing, not parking.",
    "Two-way traffic shows arrows.",
    "It's not a car pool sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10243,7 +10608,8 @@
    "STOP means stop. SLOW means go slowly.",
    "Never speed through a work zone.",
    "They're for all traffic."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10274,7 +10640,8 @@
    "It doesn't mark the end.",
    "It's a detour marker, not an exit.",
    "It's a detour, not an office."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10305,7 +10672,8 @@
    "Only when workers are present.",
    "The fines double, not the speed limit.",
    "This sign is about construction zones."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10336,7 +10704,8 @@
    "Distance signs show numbers, not arrows.",
    "It doesn't close exits.",
    "Detours are orange."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10367,7 +10736,8 @@
    "Direction signs use arrows.",
    "The numbers are distances, not exits.",
    "The numbers are distances, not speeds."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10398,7 +10768,8 @@
    "It doesn't mean the road ends.",
    "Left-turn lanes have their own sign.",
    "Detours are orange."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10429,7 +10800,8 @@
    "The yellow box marks exit lanes, not closed ones.",
    "It shows the exit is open.",
    "It's not about tolls."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10460,7 +10832,8 @@
    "The highway number is on the shield.",
    "It's not a speed limit.",
    "It's not a year."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10491,7 +10864,8 @@
    "It's not a toll sign.",
    "Detours are orange.",
    "It doesn't close roads."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10522,7 +10896,8 @@
    "It doesn't mean closed.",
    "It's a roundabout, not a stop.",
    "It's a guide for the exits."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10553,7 +10928,8 @@
    "It's traffic information, not an ad.",
    "It's not a camera.",
    "It's traffic information."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10584,7 +10960,8 @@
    "They are for everyone.",
    "It's a guide, not a no-horn zone.",
    "It doesn't mark city limits."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10615,7 +10992,8 @@
    "Crossing warnings are yellow or white X.",
    "It points to a station, not a ban.",
    "Bus stations use a bus symbol."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10646,7 +11024,8 @@
    "Low aircraft warnings are different.",
    "It's a guide sign, not a warning.",
    "It shows an airplane, not a helicopter."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10677,7 +11056,8 @@
    "Accessible parking signs have a P and permit words.",
    "It marks access, not a hospital.",
    "Crossing warnings are yellow."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10708,7 +11088,8 @@
    "It's not about explosives.",
    "Detours are orange.",
    "It's not a driving school sign."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10739,7 +11120,8 @@
    "Yield signs are upside-down and white with red.",
    "It marks slow vehicles in general.",
    "Emergency vehicles use lights and sirens."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10770,7 +11152,8 @@
    "It's a detour, not a hospital exit.",
    "It's a detour, not an express route.",
    "It's not about tolls."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -10801,7 +11184,8 @@
    "Oversize loads use a D sign.",
    "It marks one vehicle, not a route.",
    "No trucks is a red slash."
-  ]
+  ],
+  "hs": "Signs > Other signs > Long commercial vehicle (LCV)"
  },
  {
   "sec": "signs",
@@ -10832,7 +11216,8 @@
    "They're for emergency response, not mail.",
    "They aren't speeds.",
    "They aren't bus routes."
-  ]
+  ],
+  "hs": "Signs > Emergency response signs"
  },
  {
   "sec": "signs",
@@ -10863,7 +11248,8 @@
    "Both give the same message.",
    "It's one rule in two languages.",
    "It's not a border sign."
-  ]
+  ],
+  "hs": "Signs > Bilingual signs"
  },
  {
   "sec": "signs",
@@ -10894,7 +11280,8 @@
    "Green still means yield to those already in the intersection.",
    "You may turn on green.",
    "No stop needed on a green light."
-  ]
+  ],
+  "hs": "Traffic lights > Green light"
  },
  {
   "sec": "signs",
@@ -10925,7 +11312,8 @@
    "Never speed up to beat a light.",
    "Stop only if you can do so safely.",
    "Yellow is not green. Stop if you can."
-  ]
+  ],
+  "hs": "Traffic lights > Yellow light"
  },
  {
   "sec": "signs",
@@ -10956,7 +11344,8 @@
    "Red means stop completely.",
    "Red means stop every time.",
    "You may not turn left freely on red."
-  ]
+  ],
+  "hs": "Traffic lights > Red light"
  },
  {
   "sec": "signs",
@@ -10987,7 +11376,8 @@
    "You may also go straight or right.",
    "Oncoming traffic is stopped.",
    "It's for vehicles."
-  ]
+  ],
+  "hs": "Traffic lights > Advance green light or arrow"
  },
  {
   "sec": "signs",
@@ -11018,7 +11408,8 @@
    "It's not broken.",
    "It's for vehicles.",
    "You may turn too."
-  ]
+  ],
+  "hs": "Traffic lights > Advance green light or arrow"
  },
  {
   "sec": "signs",
@@ -11049,7 +11440,8 @@
    "The red light means don't go straight.",
    "The arrow lets you turn left now.",
    "Only from the left-turn lane."
-  ]
+  ],
+  "hs": "Traffic lights > Advance green light or arrow"
  },
  {
   "sec": "signs",
@@ -11080,7 +11472,8 @@
    "The turn priority is ending.",
    "It's a normal change.",
    "Red means you can't go straight."
-  ]
+  ],
+  "hs": "Traffic lights > Simultaneous left turn"
  },
  {
   "sec": "signs",
@@ -11111,7 +11504,8 @@
    "It's for transit, not cars.",
    "It's for transit, not pedestrians.",
    "It's not a railway signal."
-  ]
+  ],
+  "hs": "Traffic lights > Transit priority signals"
  },
  {
   "sec": "signs",
@@ -11142,7 +11536,8 @@
    "Straight traffic has a red.",
    "It's protected, no waiting for oncoming traffic.",
    "It's for left turns."
-  ]
+  ],
+  "hs": "Traffic lights > Fully protected left turn"
  },
  {
   "sec": "signs",
@@ -11173,7 +11568,8 @@
    "A red left signal means no left turn.",
    "Straight and right may go.",
    "Everyone may use the green, not just buses."
-  ]
+  ],
+  "hs": "Traffic lights > Advance green light or arrow"
  },
  {
   "sec": "signs",
@@ -11204,7 +11600,8 @@
    "Slowing down isn't enough. Stop.",
    "It doesn't mean green is coming.",
    "Treat it as a stop sign."
-  ]
+  ],
+  "hs": "Traffic lights > Flashing red light"
  },
  {
   "sec": "signs",
@@ -11235,7 +11632,8 @@
    "Flashing red means stop. Yellow means caution.",
    "It's not broken. It's a caution signal.",
    "Never speed up. Use caution."
-  ]
+  ],
+  "hs": "Traffic lights > Flashing yellow light"
  },
  {
   "sec": "signs",
@@ -11266,7 +11664,8 @@
    "No one has the right-of-way. Treat it as an all-way stop.",
    "Main road traffic does not go first.",
    "Honking gives no right-of-way."
-  ]
+  ],
+  "hs": "Traffic lights > Blank traffic lights"
  },
  {
   "sec": "signs",
@@ -11297,7 +11696,8 @@
    "Slowing isn't enough. Stop.",
    "Railway signals are different.",
    "It's an intersection signal, not a siren."
-  ]
+  ],
+  "hs": "Traffic lights > Flashing red light"
  },
  {
   "sec": "signs",
@@ -11328,7 +11728,8 @@
    "Flashing red means stop. Yellow means caution.",
    "It's for drivers, not a crossing signal.",
    "School buses use their own lights."
-  ]
+  ],
+  "hs": "Traffic lights"
  },
  {
   "sec": "signs",
@@ -11359,7 +11760,8 @@
    "Drivers still yield to people crossing.",
    "The hand means don't start, not run.",
    "They are signals for pedestrians."
-  ]
+  ],
+  "hs": "Pedestrian signals"
  },
  {
   "sec": "signs",
@@ -11390,7 +11792,8 @@
    "White is same direction. Yellow is opposite.",
    "Yellow lines separate directions.",
    "Broken lines may allow passing."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11421,7 +11824,8 @@
    "A solid line on your side means no passing.",
    "It doesn't mean stop.",
    "It applies to everyone."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11452,7 +11856,8 @@
    "Broken means passing is allowed when safe.",
    "You may pass when safe.",
    "You may pass any vehicle when safe."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11483,7 +11888,8 @@
    "They aren't bike lanes.",
    "They don't mean stop.",
    "They aren't parking markings."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11514,7 +11920,8 @@
    "A crosswalk is two parallel lines.",
    "Bike lanes run along the road.",
    "It's paint, not a bump."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11545,7 +11952,8 @@
    "A stop line is a single line.",
    "Railway crossings have their own signs.",
    "It's not a bus stop marking."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11576,7 +11984,8 @@
    "They must be followed.",
    "Only from the lane with that arrow.",
    "They are for all vehicles."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11607,7 +12016,8 @@
    "It's for pedestrians, not trains.",
    "It's a crossover, not a two-way stop.",
    "It's for pedestrians."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11638,7 +12048,8 @@
    "They're about avoiding the object.",
    "They're for all traffic.",
    "They're not parking markings."
-  ]
+  ],
+  "hs": "Pavement markings"
  },
  {
   "sec": "signs",
@@ -11669,7 +12080,8 @@
    "Merchandise is the No Parking rule.",
    "No Stopping is the never rule.",
    "There's no time allowance."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11700,7 +12112,8 @@
    "Goods are allowed too, not just passengers.",
    "No Stopping is the never rule.",
    "Staying in the car doesn't allow parking."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11731,7 +12144,8 @@
    "No Standing allows passengers.",
    "No Parking allows loading.",
    "It applies at all times shown, not only nights."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11758,7 +12172,8 @@
    "No Stopping means never stop.",
    "No Standing allows passengers only.",
    "Do Not Enter means you can't drive in at all."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11785,7 +12200,8 @@
    "No Stopping allows nothing.",
    "Do Not Enter means you can't drive in.",
    "No Pedestrians is about people walking."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11812,7 +12228,8 @@
    "No Standing lets you drop off a passenger.",
    "No Parking lets you load and drop off.",
    "Permit parking lets permit holders park."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11843,7 +12260,8 @@
    "Only when the lights flash.",
    "The lights decide, not set hours.",
    "The lights decide, not whether you see kids."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11874,7 +12292,8 @@
    "Buses don't use the lights here.",
    "It's a loading zone, not a depot.",
    "It's a loading zone, not a lot."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11905,7 +12324,8 @@
    "Stop only if the bus has its red lights flashing.",
    "It's a warning, not a bus lane.",
    "Never speed up near a school bus stop."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -11932,7 +12352,8 @@
    "White rectangles are regulatory signs.",
    "Orange diamonds are temporary conditions.",
    "Green rectangles are information."
-  ]
+  ],
+  "hs": "Signs > Warning signs"
  },
  {
   "sec": "signs",
@@ -11959,7 +12380,8 @@
    "Yellow diamonds are permanent warnings.",
    "Red round signs are not the shape for work zones.",
    "Blue signs are for services."
-  ]
+  ],
+  "hs": "Signs > Temporary condition signs"
  },
  {
   "sec": "signs",
@@ -11986,7 +12408,8 @@
    "White rectangles are rules.",
    "Yellow diamonds are warnings.",
    "Blue is not for directions."
-  ]
+  ],
+  "hs": "Signs > Regulatory signs"
  },
  {
   "sec": "signs",
@@ -12013,7 +12436,8 @@
    "Yellow diamonds are warnings.",
    "The yield triangle is one special shape.",
    "Orange diamonds are temporary."
-  ]
+  ],
+  "hs": "Signs > Regulatory signs"
  },
  {
   "sec": "signs",
@@ -12040,7 +12464,8 @@
    "A red slash means not allowed.",
    "Warnings are yellow diamonds.",
    "Temporary signs are orange."
-  ]
+  ],
+  "hs": "Signs > Regulatory signs"
  },
  {
   "sec": "signs",
@@ -12067,7 +12492,8 @@
    "Green circle means allowed.",
    "Warnings are yellow diamonds.",
    "The slash means not allowed."
-  ]
+  ],
+  "hs": "Signs > Regulatory signs"
  },
  {
   "sec": "signs",
@@ -12094,7 +12520,8 @@
    "Eight-sided red is a stop sign.",
    "A white triangle with red border is yield.",
    "School zone signs have five sides."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -12121,7 +12548,8 @@
    "Five sides is a school zone.",
    "A triangle is yield.",
    "X-shaped is a railway crossing."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -12148,7 +12576,8 @@
    "Eight-sided red is a stop sign.",
    "Yellow diamonds are warnings.",
    "A green circle means allowed."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -12175,7 +12604,8 @@
    "Yellow diamonds are warnings.",
    "Red octagons are stop signs.",
    "Green rectangles are information."
-  ]
+  ],
+  "hs": "Signs"
  },
  {
   "sec": "signs",
@@ -12202,6 +12632,790 @@
    "Checkerboard signs mark a sharp turn's danger.",
    "Speed tabs give a safe speed.",
    "Hazard stripes mark objects near the road."
-  ]
+  ],
+  "hs": "Signs"
+ },
+ {
+  "sec": "rules",
+  "topic": "Getting ready",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-ready-drive",
+  "q": "May the windshield or front door windows be coated so people cannot see inside?",
+  "a": "No. They must not be coated to block the view in",
+  "d": [
+   "Yes, any tint is fine",
+   "Only the windshield",
+   "Yes, if you can still see out"
+  ],
+  "trick": "Front glass: see out and see in.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R276",
+  "weak": false,
+  "group": "Getting ready and driving along",
+  "sprite": null,
+  "set": "T16",
+  "why": [
+   "The handbook says the windshield and front door windows must not be coated to keep someone from seeing inside.",
+   "Not any tint: coatings that block the view in are not allowed on those windows.",
+   "The front door windows count too, not just the windshield.",
+   "Seeing out is not enough. Others must be able to see in through those windows."
+  ],
+  "hs": "Getting ready to drive > Keep a clear view",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Snow",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+  "q": "In a whiteout, should you stop on the travelled part of the road?",
+  "a": "No. You could start a chain-reaction collision",
+  "d": [
+   "Yes, stop in your lane with hazards on",
+   "Yes, if you sound your horn",
+   "Only on a freeway"
+  ],
+  "trick": "Whiteout: never stop in the lane.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R277",
+  "weak": false,
+  "group": "Night, weather and emergencies",
+  "sprite": null,
+  "set": "T29",
+  "why": [
+   "The handbook says don't stop on the travelled portion of the road in blowing snow. You could be the first link in a chain-reaction collision.",
+   "Stopping in your lane is exactly what the handbook says not to do.",
+   "A horn does not stop drivers behind who cannot see you.",
+   "It is unsafe on any road, not only freeways."
+  ],
+  "hs": "Driving at night and in bad weather > Whiteouts",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Roundabouts",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-directions",
+  "q": "A large truck is going through a roundabout. You should:",
+  "a": "Give it plenty of room. It may swing wide or use both lanes",
+  "d": [
+   "Drive beside it in the other lane",
+   "Pass it inside the roundabout",
+   "Follow close so you exit together"
+  ],
+  "trick": "Big truck in a roundabout: give it room.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R278",
+  "weak": false,
+  "group": "Intersections and right-of-way",
+  "sprite": null,
+  "set": "T21",
+  "why": [
+   "Large vehicles may swing wide or need both lanes and the apron. Give them plenty of room.",
+   "Beside a truck in a roundabout is where it may swing into you.",
+   "Do not pass large vehicles in a roundabout. Give them room.",
+   "Following close cuts your space and view."
+  ],
+  "hs": "Changing directions > Dealing with particular situations at a roundabout > Consider large vehicles",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Towing",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/towing",
+  "q": "Before you tow a trailer on a public road, it must:",
+  "a": "Be registered, with its own licence plate and permit",
+  "d": [
+   "Use the plate from your car",
+   "Be registered only if it is over 1,360 kg",
+   "Need nothing if it is for camping"
+  ],
+  "trick": "Trailer = its own vehicle, its own plate.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R279",
+  "weak": false,
+  "group": "Your vehicle and towing",
+  "sprite": null,
+  "set": "T34",
+  "why": [
+   "A trailer is a separate vehicle. You register it, get a plate and permit, and carry the permit.",
+   "The trailer gets its own plate, attached at the back where it is clearly visible.",
+   "Every trailer on a public road must be registered, not only heavy ones.",
+   "Camping trailers are trailers too. They must be registered."
+  ],
+  "hs": "Towing > Registering your trailer",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Towing",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/towing",
+  "q": "When you tow a trailer, a sudden stop can make the trailer:",
+  "a": "Jackknife or slide sideways, so leave more following distance",
+  "d": [
+   "Stop faster than your car",
+   "Unhitch safely by itself",
+   "Nothing, trailers have their own brakes"
+  ],
+  "trick": "Towing? Double the space, no sudden stops.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R280",
+  "weak": false,
+  "group": "Your vehicle and towing",
+  "sprite": null,
+  "set": "T34",
+  "why": [
+   "The handbook says a sudden stop can make a trailer jackknife, slide sideways or shift its load. Leave more space ahead.",
+   "A trailer adds weight and makes stopping take longer, not shorter.",
+   "Coming unhitched is a danger, never a safe outcome.",
+   "Even with trailer brakes, sudden stops can still jackknife it."
+  ],
+  "hs": "Towing > Slowing down and stopping",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Suspensions",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "Who must report a driver with a condition that may affect safe driving, like a stroke, to the Ministry?",
+  "a": "Doctors",
+  "d": [
+   "Only the driver",
+   "The insurance company",
+   "Nobody, it is private"
+  ],
+  "trick": "Medical risk? Your doctor tells the Ministry.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R281",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T33",
+  "why": [
+   "All doctors must report people 16 or older with a condition that may affect safe driving. It goes only to the Ministry.",
+   "Doctors must report it, not only the driver.",
+   "Insurers are not the ones the handbook names.",
+   "It is reported to the Ministry, but not given to anyone else."
+  ],
+  "hs": "Other ways to lose your licence > Medical suspension",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Suspensions",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "If you are convicted of driving while suspended (Highway Traffic Act), what is added to your suspension?",
+  "a": "Six months",
+  "d": [
+   "Nothing",
+   "30 days",
+   "Five years"
+  ],
+  "trick": "Drive suspended: +6 months.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R282",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T33",
+  "why": [
+   "The handbook says six months are added to your current suspension, plus fines in the thousands and possible jail.",
+   "Something is added: six months, plus fines.",
+   "It is six months, not 30 days.",
+   "Five years is for failing to stop for police."
+  ],
+  "hs": "Other ways to lose your licence > Driving under suspension",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Suspensions",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "Caught driving while suspended for a Criminal Code offence, the vehicle is impounded for at least:",
+  "a": "45 days",
+  "d": [
+   "Seven days",
+   "24 hours",
+   "90 days"
+  ],
+  "trick": "Criminal Code suspended: 45-day impound.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R283",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T33",
+  "why": [
+   "Driving while suspended for a Criminal Code offence means at least a 45-day impoundment.",
+   "Seven days is for a Highway Traffic Act suspension.",
+   "24 hours is not the impoundment rule.",
+   "The minimum the handbook gives is 45 days."
+  ],
+  "hs": "Other ways to lose your licence > Vehicle-Impoundment Program",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Suspensions",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "Does vehicle impoundment apply if the car was borrowed from a friend or rented?",
+  "a": "Yes. It applies no matter who owns it",
+  "d": [
+   "No, only if you own it",
+   "Only for rental cars",
+   "Only on a second offence"
+  ],
+  "trick": "Borrowed car? Still impounded.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R284",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T33",
+  "why": [
+   "Impoundment applies whether the vehicle is borrowed, from an employer, or rented. The owner pays towing and storage.",
+   "Not owning the car does not stop impoundment.",
+   "It applies to any vehicle, not only rentals.",
+   "It can apply the first time."
+  ],
+  "hs": "Other ways to lose your licence > Vehicle-Impoundment Program",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "If you are 21 or under and convicted of driving with alcohol in your system, you face a fine and:",
+  "a": "At least a 30-day licence suspension",
+  "d": [
+   "A warning only",
+   "A 3-day suspension",
+   "Two demerit points only"
+  ],
+  "trick": "21 and under: zero, or 30 days off.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R285",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T32",
+  "why": [
+   "On top of the 24-hour roadside suspension, a conviction brings a fine and at least a 30-day suspension.",
+   "It is not just a warning.",
+   "Three days is the first warn-range suspension for fully licensed drivers.",
+   "The handbook gives a fine and at least 30 days suspended."
+  ],
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Suspensions",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "Escalating sanctions for novice drivers apply to repeat problems within how many years?",
+  "a": "Five years",
+  "d": [
+   "One year",
+   "Two years",
+   "Ten years"
+  ],
+  "trick": "Novice repeat window: 5 years.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R286",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T33",
+  "why": [
+   "Escalating sanctions apply for repeat novice violations, 4+ point convictions or court suspensions within five years.",
+   "The window is five years, not one.",
+   "It is five years, not two.",
+   "Ten years is how long Criminal Code convictions stay on your record."
+  ],
+  "hs": "Other ways to lose your licence > Escalating sanctions",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "Criminal Code driving convictions stay on your driver record for at least:",
+  "a": "10 years",
+  "d": [
+   "Two years",
+   "Five years",
+   "One year"
+  ],
+  "trick": "Criminal Code on record: 10 years.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R287",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T32",
+  "why": [
+   "The handbook says Criminal Code convictions remain on your record for a minimum of 10 years.",
+   "Two years is how long demerit points stay.",
+   "It is at least 10 years.",
+   "One year is the first suspension length, not the record time."
+  ],
+  "hs": "Other ways to lose your licence > Criminal Code suspensions",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Distracted driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
+  "q": "Which GPS use is allowed while driving?",
+  "a": "Viewing a GPS screen that is built in or securely mounted",
+  "d": [
+   "Typing an address on a hand-held phone",
+   "Holding the phone to check the map",
+   "Watching a video on the GPS"
+  ],
+  "trick": "GPS: mounted and look, never hold.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R288",
+  "weak": false,
+  "group": "Safe and smart driving",
+  "sprite": null,
+  "set": "T31",
+  "why": [
+   "You may view GPS screens built into the dash or securely mounted. Entering info by hand is not allowed while driving.",
+   "Typing on a hand-held device while driving is illegal.",
+   "Holding the phone is hand-held use. Illegal.",
+   "Display screens unrelated to driving, like video, are illegal."
+  ],
+  "hs": "Dealing with particular situations > Distracted driving",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Emergency vehicles",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
+  "q": "Slowing for a stopped emergency vehicle in a manual car, you should slow down with:",
+  "a": "Your brakes, so your brake lights warn drivers behind",
+  "d": [
+   "Only by shifting down",
+   "The parking brake",
+   "Only by lifting off the gas"
+  ],
+  "trick": "Slow for flashers: brake early, gently.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R289",
+  "weak": false,
+  "group": "School buses and emergency vehicles",
+  "sprite": null,
+  "set": "T26",
+  "why": [
+   "The handbook recommends brakes, not downshifting, so your brake lights show and you keep full control. Brake early and gradually.",
+   "Shifting down does not light your brake lights.",
+   "The parking brake is not how you slow in traffic.",
+   "Brake lights tell others you are slowing. Use the brakes."
+  ],
+  "hs": "Dealing with particular situations > Reacting to a stopped emergency vehicle or tow truck",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Fog",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+  "q": "There is a fog warning before your trip. The best choice is to:",
+  "a": "Delay your trip until it clears",
+  "d": [
+   "Drive faster to beat it",
+   "Use high beams the whole way",
+   "Follow close behind a truck"
+  ],
+  "trick": "Fog warning? Wait it out.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R290",
+  "weak": false,
+  "group": "Night, weather and emergencies",
+  "sprite": null,
+  "set": "T29",
+  "why": [
+   "The handbook says check the forecast and, with a fog warning, delay your trip until it clears.",
+   "Speeding into fog is the opposite of safe.",
+   "High beams reflect off fog and make it worse.",
+   "Following close leaves no time to stop."
+  ],
+  "hs": "Driving at night and in bad weather > Fog",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Farm and slow vehicles",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+  "q": "Passing a horse-drawn buggy, you should:",
+  "a": "Pass only when safe and leave as much space as possible",
+  "d": [
+   "Honk so the horse knows you are there",
+   "Pass close and quickly",
+   "Flash your high beams"
+  ],
+  "trick": "Horse ahead: slow, wide, quiet.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R291",
+  "weak": false,
+  "group": "Sharing the road",
+  "sprite": null,
+  "set": "T25",
+  "why": [
+   "The handbook says slow down, keep a safe distance and leave as much space as possible when passing so the horse is not startled.",
+   "A horn can scare the horse.",
+   "Passing close can startle the horse into the road.",
+   "Bright lights can startle the horse too."
+  ],
+  "hs": "Sharing the road with other road users > Sharing the road with horse-drawn vehicles",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Driving along",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
+  "q": "Your turn signals and brake lights stop working. You should:",
+  "a": "Use hand and arm signals",
+  "d": [
+   "Flash your headlights",
+   "Just honk before turning",
+   "Drive without signalling"
+  ],
+  "trick": "Lights dead? Use your arm.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R292",
+  "weak": false,
+  "group": "Getting ready and driving along",
+  "sprite": null,
+  "set": "T15",
+  "why": [
+   "If your turn signals and brake lights are not working, the handbook says use hand and arm signals.",
+   "Headlight flashes do not tell others you are turning.",
+   "A horn does not show your direction.",
+   "You must still signal."
+  ],
+  "hs": "Driving along > Use of turn signals and brake lights",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Road rage",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
+  "q": "Street racing can lead to charges under:",
+  "a": "The Criminal Code of Canada",
+  "d": [
+   "Only a parking bylaw",
+   "Nothing if no one is hurt",
+   "Only a warning letter"
+  ],
+  "trick": "Street race = criminal risk.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R293",
+  "weak": false,
+  "group": "Safe and smart driving",
+  "sprite": null,
+  "set": "T31",
+  "why": [
+   "The handbook says street racers run the risk of Criminal Code charges.",
+   "It is far more than a bylaw matter.",
+   "You can be charged even if no one is hurt.",
+   "It is not just a warning."
+  ],
+  "hs": "Dealing with particular situations > Street racing",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Road rage",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "Which is listed as aggressive driving in the handbook?",
+  "a": "Intentionally cutting off another vehicle",
+  "d": [
+   "Driving at the speed limit in the right lane",
+   "Signalling early",
+   "Leaving a three-second gap"
+  ],
+  "trick": "Cutting off on purpose = aggressive.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R294",
+  "weak": false,
+  "group": "Safe and smart driving",
+  "sprite": null,
+  "set": "T31",
+  "why": [
+   "The handbook lists intentionally cutting off another vehicle as aggressive driving.",
+   "Driving the limit in the right lane is normal.",
+   "Signalling early is good driving.",
+   "A bigger gap is safe driving, not aggressive."
+  ],
+  "hs": "Other ways to lose your licence > Sanctions – dangerous behaviours",
+  "v30": 1
+ },
+ {
+  "sec": "signs",
+  "topic": "Traffic lights",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pedestrian-signals",
+  "q": "At an intersection pedestrian signal, what controls the smaller crossroad?",
+  "a": "Stop signs",
+  "d": [
+   "Traffic lights",
+   "Nothing, it is uncontrolled",
+   "A flashing yellow beacon"
+  ],
+  "trick": "Ped signal: lights on main, stops on side.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "S432",
+  "weak": false,
+  "group": "Traffic lights and signals",
+  "sprite": null,
+  "set": "T11",
+  "why": [
+   "An intersection pedestrian signal has traffic lights on the main road only. Stop signs control the smaller crossroad.",
+   "The lights face the main road only.",
+   "The side road has stop signs.",
+   "Stop signs, not a beacon, control the side road."
+  ],
+  "hs": "Pedestrian signals > Intersection pedestrian signals",
+  "v30": 1
+ },
+ {
+  "sec": "signs",
+  "topic": "Pedestrian signals",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pedestrian-signals",
+  "q": "At traffic lights with no pedestrian signals, may pedestrians start crossing on a flashing green light or left-turn arrow?",
+  "a": "No",
+  "d": [
+   "Yes, any green works",
+   "Only if no cars are coming",
+   "Only at night"
+  ],
+  "trick": "Flashing green or arrow: walkers wait.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "S433",
+  "weak": false,
+  "group": "Traffic lights and signals",
+  "sprite": null,
+  "set": "T11",
+  "why": [
+   "With no pedestrian signals, pedestrians may cross on a green light, but not on a flashing green or a left-turn green arrow.",
+   "Not any green: flashing green and green arrows do not count.",
+   "It is about the signal, not traffic.",
+   "The rule does not change at night."
+  ],
+  "hs": "Pedestrian signals",
+  "v30": 1
+ },
+ {
+  "sec": "signs",
+  "topic": "Pedestrian signals",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pedestrian-signals",
+  "q": "The orange hand appears while a pedestrian is already crossing. Who has the right-of-way?",
+  "a": "The pedestrian, until they finish crossing",
+  "d": [
+   "You, once the hand shows",
+   "Whoever is faster",
+   "Turning drivers"
+  ],
+  "trick": "Already crossing? Still their right-of-way.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "S434",
+  "weak": false,
+  "group": "Traffic lights and signals",
+  "sprite": null,
+  "set": "T11",
+  "why": [
+   "Pedestrians who already started should go quickly to safety, and they still have the right-of-way while crossing.",
+   "The hand stops people from starting. It does not take away right-of-way.",
+   "Speed has nothing to do with it.",
+   "Turning drivers must still yield."
+  ],
+  "hs": "Pedestrian signals",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "After a conviction for an impaired, driving-related Criminal Code offence, which program must every driver complete?",
+  "a": "Back on Track",
+  "d": [
+   "A defensive driving course",
+   "A G2 road test",
+   "Nothing, the fine is enough"
+  ],
+  "trick": "Impaired conviction = Back on Track.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R295",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T32",
+  "why": [
+   "The handbook says the mandatory Back on Track program is for all drivers convicted of impaired, driving-related Criminal Code offences. The licence stays suspended until it is done.",
+   "A defensive driving course is not the required program.",
+   "A road test is not the remedial program.",
+   "The suspension stays until the program is done."
+  ],
+  "hs": "Other ways to lose your licence > Remedial measures",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "You break a Criminal Code driving prohibition order for the first time. Your suspension is:",
+  "a": "One year",
+  "d": [
+   "30 days",
+   "Six months",
+   "Five years"
+  ],
+  "trick": "Breaking a prohibition: 1 year, then 2.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R296",
+  "weak": false,
+  "group": "Demerits, alcohol and suspensions",
+  "sprite": null,
+  "set": "T32",
+  "why": [
+   "The handbook says one year for a first offence and two years for a later one.",
+   "30 days is the novice-violation suspension.",
+   "Six months is what is added for driving while suspended under the HTA.",
+   "Five years is for failing to stop for police."
+  ],
+  "hs": "Other ways to lose your licence > Driving while prohibited",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Vehicle",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/maintaining-your-vehicle",
+  "q": "When can a police officer or Ministry inspector examine your vehicle and its equipment?",
+  "a": "At any time",
+  "d": [
+   "Only after a crash",
+   "Only once a year",
+   "Only with your permission"
+  ],
+  "trick": "Inspection can happen any time.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R297",
+  "weak": false,
+  "group": "Your vehicle and towing",
+  "sprite": null,
+  "set": "T34",
+  "why": [
+   "The handbook says they can examine your vehicle, its equipment and any trailer at any time. An unsafe vehicle can be taken off the road.",
+   "It is not only after a crash.",
+   "There is no once-a-year limit.",
+   "They do not need your permission."
+  ],
+  "hs": "Maintaining your vehicle",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Vehicle",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/maintaining-your-vehicle",
+  "q": "For the best traction in winter, the handbook recommends:",
+  "a": "Four winter or all-weather tires with the same tread",
+  "d": [
+   "Winter tires on the front only",
+   "Summer tires with more air",
+   "Two new tires on the back only"
+  ],
+  "trick": "Winter: four matching tires.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R298",
+  "weak": false,
+  "group": "Your vehicle and towing",
+  "sprite": null,
+  "set": "T34",
+  "why": [
+   "The handbook recommends four winter or all-weather tires with the same tread pattern, and similar tires on all four wheels.",
+   "Mixing tires front and back hurts control.",
+   "Summer tires do not grip in snow and ice.",
+   "Use similar tires on all four wheels."
+  ],
+  "hs": "Maintaining your vehicle > Tires",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Vehicle",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/maintaining-your-vehicle",
+  "q": "Which belongs in your car as winter emergency supplies?",
+  "a": "A shovel, booster cables, flares, a blanket and a towing chain",
+  "d": [
+   "Only a phone charger",
+   "Spare summer tires",
+   "Nothing, roadside help is enough"
+  ],
+  "trick": "Winter kit: shovel, cables, flares, blanket.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R299",
+  "weak": false,
+  "group": "Your vehicle and towing",
+  "sprite": null,
+  "set": "T34",
+  "why": [
+   "The handbook lists a shovel, booster cables, emergency flares or warning lights, a blanket and a towing chain. Carry extra washer fluid too.",
+   "A charger helps, but it is not the kit the handbook lists.",
+   "Summer tires do not help in a storm.",
+   "Help can take hours in a storm."
+  ],
+  "hs": "Maintaining your vehicle > Winter maintenance",
+  "v30": 1
  }
 ]

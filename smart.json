@@ -1,0 +1,1245 @@
+{
+ "note": "Drive smart bonus track. Not on the G1 test path and not in the mock. Answers come from the Official MTO Driver's Handbook section listed in hs. Ottawa scenes are written for this app.",
+ "sets": [
+  {
+   "id": "D01",
+   "sec": "smart",
+   "group": "Drive smart",
+   "name": "Look ahead",
+   "qids": [
+    "D001",
+    "D002",
+    "D003",
+    "D004",
+    "D005",
+    "D006"
+   ]
+  },
+  {
+   "id": "D02",
+   "sec": "smart",
+   "group": "Drive smart",
+   "name": "Space cushion",
+   "qids": [
+    "D007",
+    "D008",
+    "D009",
+    "D010",
+    "D011",
+    "D012"
+   ]
+  },
+  {
+   "id": "D03",
+   "sec": "smart",
+   "group": "Drive smart",
+   "name": "Blind spots and lanes",
+   "qids": [
+    "D013",
+    "D014",
+    "D015",
+    "D016",
+    "D017",
+    "D018"
+   ]
+  },
+  {
+   "id": "D04",
+   "sec": "smart",
+   "group": "Drive smart",
+   "name": "Skids, snow and ice",
+   "qids": [
+    "D019",
+    "D020",
+    "D021",
+    "D022",
+    "D023",
+    "D024"
+   ]
+  },
+  {
+   "id": "D05",
+   "sec": "smart",
+   "group": "Drive smart",
+   "name": "Night and glare",
+   "qids": [
+    "D025",
+    "D026",
+    "D027",
+    "D028",
+    "D029",
+    "D030"
+   ]
+  },
+  {
+   "id": "D06",
+   "sec": "smart",
+   "group": "Drive smart",
+   "name": "Cyclists and buses",
+   "qids": [
+    "D031",
+    "D032",
+    "D033",
+    "D034",
+    "D035",
+    "D036"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "sec": "smart",
+   "topic": "Look ahead",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/safe-and-responsible-driving",
+   "q": "Driving down Bank St, how often should you check your mirrors?",
+   "a": "About every five seconds",
+   "d": [
+    "Only when changing lanes",
+    "Once a minute",
+    "Only at red lights"
+   ],
+   "trick": "Mirrors: every 5 seconds.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D001",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D01",
+   "why": [
+    "The handbook says keep your eyes moving and check mirrors every five seconds or so.",
+    "Mirrors are for all the time, not just lane changes.",
+    "Once a minute is far too long. Traffic changes fast.",
+    "Waiting for red lights leaves you blind while moving."
+   ],
+   "hs": "Safe and Responsible Driving",
+   "x": {
+    "p": "ic;mirror;Every # s",
+    "ex": "Mirror check every five seconds or so. Keep your eyes moving.",
+    "n": "5"
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Look ahead",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/safe-and-responsible-driving",
+   "q": "Defensive driving is built on three ideas. Which set is it?",
+   "a": "Visibility, space and communication",
+   "d": [
+    "Speed, power and braking",
+    "Horn, lights and signals",
+    "Luck, timing and nerve"
+   ],
+   "trick": "See, space, signal.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D002",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D01",
+   "why": [
+    "The handbook names visibility, space and communication as the base of defensive driving.",
+    "Speed and power are not defensive ideas.",
+    "Those are tools for communication, only one of the three.",
+    "Defensive driving is a skill, not luck."
+   ],
+   "hs": "Safe and Responsible Driving",
+   "x": {
+    "p": "ic;eye;3 ideas",
+    "ex": "See and be seen, keep space, and let others know your moves."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Look ahead",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
+   "q": "Passing parked cars on Preston St, what should you watch for?",
+   "a": "People in the cars who may pull out or open a door",
+   "d": [
+    "Nothing, parked cars do not move",
+    "Only parking signs",
+    "The car behind you"
+   ],
+   "trick": "Parked cars hide doors and drivers.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D003",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D01",
+   "why": [
+    "The handbook says watch for people in parked vehicles. They may pull out or open a door.",
+    "Parked cars can pull out or open doors without warning.",
+    "Signs matter, but people in cars are the hazard here.",
+    "Behind you matters, but the door risk is beside you."
+   ],
+   "hs": "Driving along",
+   "x": {
+    "p": "road2;car@150,63,0;you@90,97,0",
+    "ex": "Parked cars on Preston? Watch for doors opening and cars pulling out."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Look ahead",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
+   "q": "When is it extra hard for everyone to see well?",
+   "a": "Dusk and dawn",
+   "d": [
+    "Noon on a clear day",
+    "Mid-morning",
+    "Early afternoon"
+   ],
+   "trick": "Dusk and dawn: double look.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D004",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D01",
+   "why": [
+    "The handbook says be extra careful at dusk and dawn, when everyone has trouble adjusting to the changing light.",
+    "Clear daylight is the easiest light to see in.",
+    "Mid-morning light is steady.",
+    "Early afternoon light is steady too."
+   ],
+   "hs": "Driving along",
+   "x": {
+    "p": "road2+night;you@120,97,0",
+    "ex": "Dusk on the Airport Parkway? Slow down and look twice."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Look ahead",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
+   "q": "Driving Hwy 417 toward Arnprior at night, you see shining eyes at the roadside. You:",
+   "a": "Slow down and be ready to stop",
+   "d": [
+    "Speed up to get past",
+    "Swerve onto the shoulder",
+    "Flash your hazards and keep going"
+   ],
+   "trick": "Shining eyes? Slow, ready to stop.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D005",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D01",
+   "why": [
+    "The handbook says if you see shining eyes, slow down and be ready to stop.",
+    "Speeding up gives you less time if the animal bolts.",
+    "The handbook says do not try to drive around an animal.",
+    "Hazards do not slow you down. Slowing down does."
+   ],
+   "hs": "Dealing with particular situations > Animals on the road",
+   "x": {
+    "p": "road2+night;eyes@220,70,0;you@100,97,0",
+    "ex": "Shining eyes by the road? Slow down. Be ready to stop."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Look ahead",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/safe-and-responsible-driving",
+   "q": "Where is the greatest risk of a collision, so you should stay well back?",
+   "a": "In front of you",
+   "d": [
+    "Behind you",
+    "On your left",
+    "On your right"
+   ],
+   "trick": "Biggest risk: straight ahead.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D006",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D01",
+   "why": [
+    "The handbook says the greatest risk of a collision is in front of you, so stay well back.",
+    "Behind matters, but the front is the biggest risk.",
+    "Sides matter, but the front is the biggest risk.",
+    "Sides matter, but the front is the biggest risk."
+   ],
+   "hs": "Safe and Responsible Driving",
+   "x": {
+    "p": "road2;car@200,97,0;you@100,97,0;dist@120,120,190,120,#",
+    "ex": "Most crashes are ahead of you. Keep a big gap in front."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Space cushion",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
+   "q": "On Carling in good weather, what is the minimum safe following distance?",
+   "a": "At least two seconds",
+   "d": [
+    "One car length",
+    "Half a second",
+    "As close as traffic allows"
+   ],
+   "trick": "2 seconds minimum.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D007",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D02",
+   "why": [
+    "The handbook says at least two seconds behind the vehicle ahead in ideal conditions.",
+    "Car lengths change with speed. Use seconds.",
+    "Half a second gives no time to react.",
+    "Too close leaves no room to stop."
+   ],
+   "hs": "Driving along > Maintaining space",
+   "x": {
+    "p": "road2;car@210,97,0;you@110,97,0;dist@130,120,200,120,#",
+    "ex": "Count one thousand and one, one thousand and two, behind the car ahead."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Space cushion",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
+   "q": "How do you check your two-second gap?",
+   "a": "Pick a marker and count as the car ahead passes it",
+   "d": [
+    "Look at the speedometer",
+    "Count the cars ahead",
+    "Guess by the lane lines"
+   ],
+   "trick": "Pole, count to two.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D008",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D02",
+   "why": [
+    "Pick a marker like a pole. Start counting when the car ahead passes it. Stop when you reach it.",
+    "Speed alone does not show the gap.",
+    "Counting cars does not measure time.",
+    "Guessing is not a check."
+   ],
+   "hs": "Driving along > Maintaining space",
+   "x": {
+    "p": "ic;clock;# seconds",
+    "ex": "Pick a pole. Count to two after the car ahead passes it.",
+    "n": "2"
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Space cushion",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
+   "q": "The two-second rule is enough when it is snowing on the Queensway.",
+   "a": "False. Bad weather needs extra space",
+   "d": [
+    "True, two seconds is always enough",
+    "True, if you have winter tires",
+    "False, use one second"
+   ],
+   "trick": "Bad weather: more than 2.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D009",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D02",
+   "why": [
+    "Two seconds is a minimum for ideal conditions. Bad weather needs more space.",
+    "It is only the minimum for ideal conditions.",
+    "Winter tires help, but you still need more space.",
+    "Less space is the wrong way."
+   ],
+   "hs": "Driving along > Maintaining space",
+   "x": {
+    "p": "road2+snow;car@210,97,0;you@100,97,0",
+    "ex": "Snow on the Queensway? Leave much more than two seconds."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Space cushion",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
+   "q": "You are following a motorcycle on Merivale Rd. You should:",
+   "a": "Leave extra space",
+   "d": [
+    "Follow closer, it is small",
+    "Pass it in the same lane",
+    "Use the normal two seconds"
+   ],
+   "trick": "Motorcycle ahead: extra space.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D010",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D02",
+   "why": [
+    "The handbook says you need extra space when following motorcycles or large trucks.",
+    "Small vehicles still need space, more in fact.",
+    "Motorcycles use a full lane. Do not share it.",
+    "Two seconds is the minimum. Motorcycles need extra."
+   ],
+   "hs": "Driving along > Maintaining space",
+   "x": {
+    "p": "road2;moto@210,97,0;you@100,97,0",
+    "ex": "Motorcycle ahead? Give it extra room. It is a full lane."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Space cushion",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+   "q": "A transport truck on the 417 is right ahead. If you cannot see its driver in its side mirror:",
+   "a": "The driver cannot see you",
+   "d": [
+    "The driver can see you on camera",
+    "You are in a safe spot",
+    "You should honk"
+   ],
+   "trick": "No face in the mirror = not seen.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D011",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D02",
+   "why": [
+    "The handbook says if you cannot see the driver in the side mirror, the driver cannot see you.",
+    "Do not count on cameras. Assume you are not seen.",
+    "It is a blind spot, not a safe spot.",
+    "Honking does not fix being in a blind spot. Move out of it."
+   ],
+   "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles",
+   "x": {
+    "p": "road4;truck@200,95,0;you@120,123,0",
+    "ex": "Behind a big truck? See its driver in the mirror, or back off."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Space cushion",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+   "q": "A truck ahead of you on Innes Rd swings left to make a right turn. You should:",
+   "a": "Stay back. Do not move into the space on its right",
+   "d": [
+    "Pass it on the right",
+    "Move up beside it",
+    "Honk so it hurries"
+   ],
+   "trick": "Truck turning right: hang back.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D012",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D02",
+   "why": [
+    "The handbook says do not move into the space that opens on the right. You could be squeezed against the curb.",
+    "Passing on the right puts you where the trailer will swing back.",
+    "Beside it is the squeeze zone.",
+    "Honking does not make the turn safer."
+   ],
+   "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles",
+   "x": {
+    "p": "inter;truck@150,90,0;you@180,140,-90",
+    "ex": "Truck swinging wide to turn right? Stay back until it clears."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Blind spots and lanes",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-ready-drive",
+   "q": "Where are the blind spots on most cars?",
+   "a": "Back left and back right",
+   "d": [
+    "Straight ahead",
+    "Directly behind",
+    "Under the hood"
+   ],
+   "trick": "Blind spots: back corners.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D013",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D03",
+   "why": [
+    "The handbook says blind spots in most vehicles are to the back left and back right.",
+    "Straight ahead you can see.",
+    "Your inside mirror shows directly behind.",
+    "That is not a driving blind spot."
+   ],
+   "hs": "Getting ready to drive > Find your blind spots",
+   "x": {
+    "p": "ic;mirror;Blind spots?",
+    "ex": "Blind spots sit at your back corners. Turn your head to check."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Blind spots and lanes",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-ready-drive",
+   "q": "What is the only way to be sure your blind spot is clear?",
+   "a": "Turn your head for a shoulder check",
+   "d": [
+    "Look in the side mirror",
+    "Use the inside mirror",
+    "Signal longer"
+   ],
+   "trick": "Mirrors, then shoulder.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D014",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D03",
+   "why": [
+    "The handbook says turning your head to do shoulder checks is the only way to be sure.",
+    "Side mirrors show only a narrow angle.",
+    "The inside mirror shows behind, not your back corners.",
+    "Signalling warns others but does not show you anything."
+   ],
+   "hs": "Getting ready to drive > Find your blind spots",
+   "x": {
+    "p": "ic;eye;Shoulder check",
+    "ex": "Mirror, signal, shoulder check. Then move."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Blind spots and lanes",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-positions",
+   "q": "You want to change lanes on the 174. What is the right order?",
+   "a": "Mirrors, shoulder check, signal, check again, steer gently",
+   "d": [
+    "Signal and move right away",
+    "Move, then signal",
+    "Brake, then move"
+   ],
+   "trick": "Look, look, signal, look, glide.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D015",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D03",
+   "why": [
+    "The handbook steps: check mirrors, check the blind spot, signal, check again, then steer gradually.",
+    "Signalling alone is not enough.",
+    "Signal before you move, never after.",
+    "Do not slow down. Keep your speed or gently increase it."
+   ],
+   "hs": "Changing positions > Changing lanes",
+   "x": {
+    "p": "road4;you@120,123,0;car@60,95,0",
+    "ex": "Lane change? Mirrors, shoulder, signal, check again, glide over."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Blind spots and lanes",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-positions",
+   "q": "Changing lanes on Hunt Club, what should your speed do?",
+   "a": "Stay the same or gently increase",
+   "d": [
+    "Slow down a lot",
+    "Stop in your lane first",
+    "Speed up hard"
+   ],
+   "trick": "Lane change: keep speed.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D016",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D03",
+   "why": [
+    "The handbook says do not slow down. Keep the same speed or gently increase it.",
+    "Slowing down in a lane change surprises drivers behind.",
+    "Stopping in a live lane is dangerous.",
+    "Hard speeding up is not needed. Gentle is the rule."
+   ],
+   "hs": "Changing positions > Changing lanes",
+   "x": {
+    "p": "road4;you@140,110,-20",
+    "ex": "Changing lanes? Keep your speed steady. Glide, do not brake."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Blind spots and lanes",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
+   "q": "A car keeps driving in your blind spot on the 417. You should:",
+   "a": "Change your speed so it is not in your blind spot",
+   "d": [
+    "Ignore it",
+    "Honk until it moves",
+    "Change lanes into it"
+   ],
+   "trick": "Car in blind spot? Adjust speed.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D017",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D03",
+   "why": [
+    "The handbook says keep other drivers out of your blind spot by changing your speed.",
+    "Ignoring it means you might move into it.",
+    "The horn will not move it. Your speed can.",
+    "Never move toward a car you might not see."
+   ],
+   "hs": "Driving along",
+   "x": {
+    "p": "road4;car@90,95,0;you@140,123,0",
+    "ex": "Car hiding in your blind spot? Ease off or speed up a little."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Blind spots and lanes",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-positions",
+   "q": "Is it safer to weave around slow traffic on Woodroffe?",
+   "a": "No. A few seconds behind a car is often safer",
+   "d": [
+    "Yes, weaving saves time",
+    "Yes, if you signal each time",
+    "Only in heavy traffic"
+   ],
+   "trick": "Patience beats weaving.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D018",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D03",
+   "why": [
+    "The handbook says avoid weaving. Spending a few seconds behind another vehicle is often safer.",
+    "Weaving makes a collision more likely.",
+    "Signalling does not make weaving safe.",
+    "Heavy traffic is where weaving is most dangerous."
+   ],
+   "hs": "Changing positions > Changing lanes",
+   "x": {
+    "p": "road4;you@120,123,0;car@200,123,0",
+    "ex": "Slow car ahead? Wait a few seconds. Weaving causes crashes."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Skids, snow and ice",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "Your car starts to skid on an icy Riverside Dr. You should:",
+   "a": "Ease off the gas or brake and steer where you want to go",
+   "d": [
+    "Slam on the brakes",
+    "Steer hard the other way",
+    "Let go of the wheel"
+   ],
+   "trick": "Skid: ease off, look and steer where you want to go.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D019",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D04",
+   "why": [
+    "The handbook says ease off the accelerator or brake and steer in the direction you want to go. Do not oversteer.",
+    "Hard braking makes a skid worse.",
+    "Oversteering can spin you.",
+    "You need to keep steering where you want to go."
+   ],
+   "hs": "Driving at night and in bad weather > Skids",
+   "x": {
+    "p": "road2+ice;you@140,100,25",
+    "ex": "Skidding? Ease off. Look and steer where you want to go."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Skids, snow and ice",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "What causes most skids?",
+   "a": "Driving too fast for road conditions",
+   "d": [
+    "Old windshield wipers",
+    "Too much fuel",
+    "Low radio volume"
+   ],
+   "trick": "Most skids: too fast.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D020",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D04",
+   "why": [
+    "The handbook says most skids come from driving too fast for road conditions.",
+    "Wipers affect vision, not grip.",
+    "Fuel level does not cause skids.",
+    "Radio has nothing to do with grip."
+   ],
+   "hs": "Driving at night and in bad weather > Skids",
+   "x": {
+    "p": "road2+snow;you@130,100,15",
+    "ex": "Slippery roads? Slow down first. Speed causes most skids."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Skids, snow and ice",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "You brake hard with ABS and feel the pedal pulse. You should:",
+   "a": "Keep pressing. The pulsing is normal",
+   "d": [
+    "Let go of the brake",
+    "Pump the brake fast",
+    "Shift into park"
+   ],
+   "trick": "ABS pulses: keep pressing.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D021",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D04",
+   "why": [
+    "The handbook says do not release the pedal because of the pulsing. It is how ABS works.",
+    "Letting go removes your braking.",
+    "ABS pumps for you.",
+    "Never shift to park while moving."
+   ],
+   "hs": "Driving at night and in bad weather > Skids > Anti-lock braking systems (ABS)",
+   "x": {
+    "p": "ic;abs;ABS",
+    "ex": "ABS pedal buzzing? Keep your foot down and steer."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Skids, snow and ice",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "The road over a bridge on the Rideau looks black and shiny in January. That may be:",
+   "a": "Black ice. Slow down",
+   "d": [
+    "Fresh asphalt, safe to speed",
+    "A dry road",
+    "Salt, so no risk"
+   ],
+   "trick": "Shiny black in winter = ice.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D022",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D04",
+   "why": [
+    "The handbook says black and shiny asphalt may be black ice. Winter asphalt should look grey-white.",
+    "Winter roads should look grey-white, not shiny black.",
+    "Shiny black in winter can mean ice.",
+    "Do not assume salt has worked."
+   ],
+   "hs": "Driving at night and in bad weather > Ice",
+   "x": {
+    "p": "bridge+ice;you@120,97,0",
+    "ex": "Shiny black road in winter? Think black ice. Slow down."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Skids, snow and ice",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "Which parts of the road freeze first?",
+   "a": "Bridges, overpasses and shaded areas",
+   "d": [
+    "Sunny straight roads",
+    "Busy intersections",
+    "Parking lots"
+   ],
+   "trick": "Bridges freeze first.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D023",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D04",
+   "why": [
+    "The handbook says shaded areas, bridges and overpasses freeze first.",
+    "Sun warms the road.",
+    "Traffic and salt often help busy spots.",
+    "The handbook names bridges, overpasses and shade."
+   ],
+   "hs": "Driving at night and in bad weather > Ice",
+   "x": {
+    "p": "bridge;you@120,97,0",
+    "ex": "Bridges and shady spots freeze first. Ease off before them."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Skids, snow and ice",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "You get stuck in a snowstorm on a rural road near Richmond. You should:",
+   "a": "Stay with your car, open a window a bit, run the motor sparingly",
+   "d": [
+    "Walk to find help",
+    "Run the engine nonstop with windows shut",
+    "Turn off all lights"
+   ],
+   "trick": "Stuck in snow: stay, crack, flash.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D024",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D04",
+   "why": [
+    "The handbook says stay with your vehicle, open a window slightly for air, run the motor sparingly and use flashers.",
+    "Leaving the car in a storm is dangerous.",
+    "A running engine with no fresh air is a danger.",
+    "Use emergency flashers so others can see you."
+   ],
+   "hs": "Driving at night and in bad weather > Whiteouts > Tips for driving in blowing snow and whiteout conditions > REMEMBER",
+   "x": {
+    "p": "ic;snowcar;Stuck in snow",
+    "ex": "Stuck in a storm? Stay in the car. Crack a window. Use flashers."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Night and glare",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "Driving on an unlit road at night, what does overdriving your headlights mean?",
+   "a": "Going so fast you cannot stop within what your lights show",
+   "d": [
+    "Using high beams in the city",
+    "Driving with lights off",
+    "Lights aimed too high"
+   ],
+   "trick": "Stop within your lights.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D025",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D05",
+   "why": [
+    "Overdriving means your stopping distance is longer than you can see with your headlights.",
+    "High beams in the city is a different issue.",
+    "Lights off is a different danger.",
+    "Aim matters, but overdriving is about speed."
+   ],
+   "hs": "Driving at night and in bad weather > Overdriving your headlights",
+   "x": {
+    "p": "road2+night+beam;you@120,97,0",
+    "ex": "Dark road? Slow so you can stop within your headlights."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Night and glare",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "Bright oncoming headlights on Hwy 7 at night. Where do you look?",
+   "a": "Up, beyond and slightly to the right of the lights",
+   "d": [
+    "Straight into the lights",
+    "At your phone",
+    "At the centre line only"
+   ],
+   "trick": "Glare? Look right edge.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D026",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D05",
+   "why": [
+    "The handbook says look up and beyond and slightly to the right of oncoming lights.",
+    "Staring at the lights blinds you.",
+    "Never look at your phone while driving.",
+    "The handbook says slightly right, not the centre line."
+   ],
+   "hs": "Driving at night and in bad weather > Glare",
+   "x": {
+    "p": "road2+night+glare;you@120,97,0",
+    "ex": "Blinded by headlights? Look a little right, along the road edge."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Night and glare",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "You enter a tunnel on a bright day. You should:",
+   "a": "Slow down, take off sunglasses and turn on headlights",
+   "d": [
+    "Speed up to get through",
+    "Keep sunglasses on",
+    "Turn on high beams only"
+   ],
+   "trick": "Tunnel: slow, shades off, lights on.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D027",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D05",
+   "why": [
+    "The handbook says slow down so your eyes adjust, remove sunglasses and turn on headlights.",
+    "Speeding up is the wrong way while your eyes adjust.",
+    "Sunglasses make a dark tunnel darker.",
+    "Headlights on, not high beams."
+   ],
+   "hs": "Driving at night and in bad weather > Glare",
+   "x": {
+    "p": "tunnel;you@120,97,0",
+    "ex": "Into a tunnel? Shades off, lights on, slow down."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Night and glare",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+   "q": "At night on unlit roads near Kanata, you should:",
+   "a": "Slow down",
+   "d": [
+    "Keep your daytime speed",
+    "Speed up to get home",
+    "Turn off headlights to see stars"
+   ],
+   "trick": "Dark road, lower speed.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D028",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D05",
+   "why": [
+    "The handbook says slow down at night, especially on unlit roads.",
+    "You cannot see as far at night as in the day.",
+    "Speeding at night is more dangerous.",
+    "Headlights must be on at night."
+   ],
+   "hs": "Driving at night and in bad weather",
+   "x": {
+    "p": "road2+night;you@120,97,0",
+    "ex": "Night on an unlit road? Drive slower than in daylight."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Night and glare",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
+   "q": "Driving home from a late shift, your head keeps tilting and you yawn a lot. You should:",
+   "a": "Pull off somewhere safe and take a nap",
+   "d": [
+    "Turn the radio up loud",
+    "Open the window and push on",
+    "Drink a coffee and keep going"
+   ],
+   "trick": "Sleepy? Only sleep fixes it.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D029",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D05",
+   "why": [
+    "The handbook says pull off to a safe place and nap. Radio, windows and caffeine do not replace sleep.",
+    "Loud radio does not keep you safely awake.",
+    "A cold window wears off quickly.",
+    "Caffeine wears off fast if you need sleep."
+   ],
+   "hs": "Dealing with particular situations > Drowsy driving",
+   "x": {
+    "p": "ic;zzz;Drowsy",
+    "ex": "Yawning and drifting? Pull over safely and nap."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Night and glare",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
+   "q": "When do drowsy-driving crashes happen most?",
+   "a": "2 to 6 a.m. and 2 to 4 p.m.",
+   "d": [
+    "8 to 10 a.m.",
+    "Noon to 1 p.m.",
+    "6 to 8 p.m."
+   ],
+   "trick": "Danger hours: 2 to 6, and 2 to 4.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D030",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D05",
+   "why": [
+    "The handbook says late night and early morning (2 to 6 a.m.) and late afternoon (2 to 4 p.m.).",
+    "Morning is not a listed peak.",
+    "Noon is not a listed peak.",
+    "Early evening is not a listed peak."
+   ],
+   "hs": "Dealing with particular situations > Drowsy driving",
+   "x": {
+    "p": "ic;clock;Sleepy hours",
+    "ex": "Driving 2 to 6 a.m.? Watch for drowsiness."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Cyclists and buses",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+   "q": "Passing a cyclist on Laurier Ave, what is the minimum distance?",
+   "a": "One metre, where practical",
+   "d": [
+    "Half a metre",
+    "Any gap is fine",
+    "Ten centimetres"
+   ],
+   "trick": "Bike pass: 1 metre.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D031",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D06",
+   "why": [
+    "The handbook says keep at least one metre between your car and a cyclist, where practical.",
+    "Half a metre is too close.",
+    "There is a minimum: one metre.",
+    "Far too close."
+   ],
+   "hs": "Sharing the road with other road users > Sharing the road with cyclists",
+   "x": {
+    "p": "road2;bike@190,105,0;you@110,90,0",
+    "ex": "Passing a bike? At least one metre. Change lanes if you can."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Cyclists and buses",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+   "q": "Why should you not follow a cyclist closely?",
+   "a": "Bikes have no brake lights to warn you",
+   "d": [
+    "Cyclists ride too fast",
+    "It is legal only for trucks",
+    "The bike lane is closed"
+   ],
+   "trick": "No brake lights on bikes.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D032",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D06",
+   "why": [
+    "The handbook says do not follow cyclists closely. They have no brake lights to warn you.",
+    "Speed is not the reason.",
+    "Following closely is unsafe for everyone.",
+    "Bike lanes are not the reason."
+   ],
+   "hs": "Sharing the road with other road users > Sharing the road with cyclists",
+   "x": {
+    "p": "road2;bike@200,100,0;you@120,97,0",
+    "ex": "Behind a bike? Leave room. It has no brake lights."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Cyclists and buses",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+   "q": "Turning right off Somerset with a bike lane on your right, you should:",
+   "a": "Signal, check mirror and right blind spot, enter the lane only when safe",
+   "d": [
+    "Turn fast before the cyclist",
+    "Honk and turn",
+    "Turn from the left lane"
+   ],
+   "trick": "Right turn: shoulder check for bikes.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D033",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D06",
+   "why": [
+    "The handbook says signal, check your mirrors and right blind spot, and enter the bike lane only when safe.",
+    "Racing a cyclist to the corner is how right hooks happen.",
+    "A horn can scare a cyclist into a fall.",
+    "Turn from the right side, after checking."
+   ],
+   "hs": "Sharing the road with other road users > Sharing the road with cyclists",
+   "x": {
+    "p": "inter;bike@182,150,-90;you@177,170,-90",
+    "ex": "Turning right across a bike lane? Shoulder check first."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Cyclists and buses",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+   "q": "Overtaking a cyclist on a quiet road near Manotick, should you honk?",
+   "a": "No, a loud honk can startle them",
+   "d": [
+    "Yes, always honk loudly",
+    "Yes, hold the horn",
+    "Only at night"
+   ],
+   "trick": "Bikes: no loud honks.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D034",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D06",
+   "why": [
+    "The handbook says do not honk unnecessarily. If you must, tap it lightly from a distance.",
+    "A loud honk can make the cyclist lose control.",
+    "Holding the horn is worse.",
+    "The rule does not change at night."
+   ],
+   "hs": "Sharing the road with other road users > Sharing the road with cyclists",
+   "x": {
+    "p": "road2;bike@190,105,0;you@100,97,0",
+    "ex": "Passing a bike? No loud honk. Give space quietly."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Cyclists and buses",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+   "q": "An OC Transpo bus in a bus bay flashes its left signal on Baseline. You are in the lane beside it. You must:",
+   "a": "Let the bus back into traffic",
+   "d": [
+    "Speed up to pass it",
+    "Honk and keep going",
+    "Change lanes into the bus bay"
+   ],
+   "trick": "Bus signalling out? Let it in.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D035",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D06",
+   "why": [
+    "The handbook says when a bus in a bus bay flashes its left signal, you must let it re-enter traffic.",
+    "Racing the bus is unsafe and against the rule.",
+    "The horn does not give you the right-of-way.",
+    "The bay is for the bus."
+   ],
+   "hs": "Sharing the road with other road users > Sharing the road with municipal buses",
+   "x": {
+    "p": "road2;bus@150,63,0;you@100,97,0",
+    "ex": "OC Transpo bus signalling to leave the bay? Let it in."
+   }
+  },
+  {
+   "sec": "smart",
+   "topic": "Cyclists and buses",
+   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
+   "q": "A cyclist ahead on Elgin moves to the middle of the lane to avoid a pothole. That is:",
+   "a": "Allowed. Cyclists can use the lane for safety",
+   "d": [
+    "Illegal, bikes must hug the curb",
+    "A reason to honk",
+    "A reason to pass close"
+   ],
+   "trick": "Bikes may take the lane for safety.",
+   "official": false,
+   "img": null,
+   "desc": null,
+   "id": "D036",
+   "weak": false,
+   "group": "Drive smart",
+   "sprite": null,
+   "set": "D06",
+   "why": [
+    "The handbook says cyclists can use any part of the lane for safety, such as to avoid potholes or grates.",
+    "They are expected near the edge, but may move out for safety.",
+    "Honking can startle them.",
+    "Never pass close. One metre minimum."
+   ],
+   "hs": "Sharing the road with other road users > Sharing the road with cyclists",
+   "x": {
+    "p": "road2;bike@180,97,0;you@100,97,0",
+    "ex": "Bike moving out for a pothole? Normal. Wait and give room."
+   }
+  }
+ ]
+}
