@@ -192,3 +192,13 @@ body.inround .foot{display:none}
 .duo>.pic.anim{flex:1 1 55%}
 .duo>.sign+.pic.anim{flex:1 1 55%}
 @media (max-height:720px){.pic.anim svg.alt{height:96px}}
+/* v30: locked nodes, unlock line, replay row, Drive smart bonus card */
+.node.lock .disc{border-style:dashed;font-size:22px;opacity:.75}
+.node.lock{cursor:not-allowed}
+.unl{white-space:nowrap}
+.row.two{margin-top:8px;flex-wrap:nowrap}.row.two .btn{flex:1}
+.smart{margin:6px 12px 24px}.smart h2{margin:0 0 2px;font-size:18px}.smart p{margin:0 0 10px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.sbtn span{color:var(--starOn);font-size:14px;letter-spacing:1px}
+.sbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
