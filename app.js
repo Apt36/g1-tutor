@@ -10,10 +10,10 @@
     3: { short: "L3", name: "Check", what: "Right or wrong only, with a short reason. Full explanations at the end." },
     4: { short: "Mock", name: "Mock", what: "The real format: 20 signs and 20 rules, no help, results only at the end." }
   };
-  var BANK = [], BY = {}, SETS = [], SETBY = {};
+  var BANK = [], BY = {}, SETS = [], SETBY = {}, SMART = [];
   var app = document.getElementById("app");
   var level = 0; /* 0 = auto (the app picks the level per topic) */
-  var VER = window.G1_VERSION || "v29";
+  var VER = window.G1_VERSION || "v30";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -50,8 +50,14 @@
     var d = { xp: 0, days: {}, badges: {}, bestStreak: 0, bestCombo: 0, perfect: 0, goal: 10, goalDone: null, sfx: true, vib: true, quick: true };
     for (var k in d) if (s.g[k] === undefined || s.g[k] === null && k !== "goalDone") s.g[k] = d[k];
     if (s.g.ui27 !== 1) { s.g.quick = true; s.g.ui27 = 1; }
+    s.g.recent = s.g.recent || {};
     s.mastered = s.mastered || { 1: {}, 2: {}, 3: {} }; [1, 2, 3].forEach(function (l) { s.mastered[l] = s.mastered[l] || {}; });
     s.topics = s.topics || {}; s.mocks = s.mocks || []; s.sittings = s.sittings || [];
+    if (s.g.ui30 !== 1) {
+      /* v30: any finished round at a topic now earns that level's star. Credit rounds finished before v30. */
+      s.sittings.forEach(function (x) { if (x && x.set && /^T\d+$/.test(x.set) && x.level >= 1 && x.level <= 3) { s.topics[x.set] = s.topics[x.set] || {}; if (!s.topics[x.set][x.level]) s.topics[x.set][x.level] = x.date || today(); } });
+      s.g.ui30 = 1;
+    }
     return s;
   }
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.v === 1 && s.q) return migrate(s); } catch (e) {} return migrate(fresh()); }
@@ -219,7 +225,7 @@
     return '<div class="sign"><img src="' + esc((window.G1_IMG || {})[q.img] || "") + '" alt="' + esc(q.desc || "Road sign") + '"></div>' + (nocap ? "" : '<p class="muted small cap">' + esc(q.desc || "") + "</p>");
   }
   /* v28 pictures: overlay data in extra.js, keyed by question id (bank.json unchanged) */
-  function xq(q) { return (window.G1_X || {})[q.id] || {}; }
+  function xq(q) { return (window.G1_X || {})[q.id] || q.x || {}; }
   function qText(q, lvl) { var x = xq(q); return lvl && lvl < 3 && x.sq ? x.sq : q.q; }
   function picSrc(spec, x, rev) {
     if (!spec) return "";
@@ -255,7 +261,7 @@
     if (x.ex || x.sq) o += '<p class="small">Ottawa scenes are written for this app, not taken from the handbook.</p>';
     return o;
   }
-  function srcLink(q, label) { return '<a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + (label || "Handbook section") + "</a>"; }
+  function srcLink(q, label) { return '<a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + esc(label || (q.hs ? "Handbook: " + q.hs : "Handbook section")) + "</a>"; }
 
   /* ---------- sittings (Levels 1 to 3) ---------- */
   function startSitting(lvl, ids, name, setId, extra) {
@@ -266,6 +272,7 @@
     ids.forEach(function (id) { sit.items[id] = { status: "new", streak: 0, attempts: 0, missedFirst: false, taught: false }; });
     view = "sit"; location.hash = "#sit"; nextItem();
   }
+  var MAX_MISSES = 3; /* after 3 misses on one item the round moves on and the item waits in Review */
   function masteredCount() { var n = 0; for (var k in sit.items) if (sit.items[k].status === "mastered") n++; return n; }
   function nextItem() {
     if (!sit.queue.length) { finishSitting(); return; }
@@ -287,6 +294,8 @@
       if (it.streak >= 2) { it.status = "mastered"; S.mastered[sit.level][id] = today(); }
       else requeue(id, 5);
     } else { it.streak = 0; requeue(id, 3); }
+    if (!ok) it.wrong = (it.wrong || 0) + 1;
+    if (it.status !== "mastered" && it.wrong >= MAX_MISSES) { var qi = sit.queue.indexOf(id); if (qi >= 0) sit.queue.splice(qi, 1); it.status = "later"; }
     /* game: XP, combo, effects */
     var gain = 0, notes = [], snd = ok ? "ok" : "bad", vib = ok ? 12 : [30, 40, 30];
     if (ok) {
@@ -302,6 +311,7 @@
         snd = null; vib = null;
       }
     } else { sit.combo = 0; }
+    if (it.status === "later") notes.push("Saved to Review for later");
     c.gain = gain; c.notes = notes;
     if (gain) addXP(gain, sit);
     noteStudy(1);
@@ -317,10 +327,8 @@
     var flawless = missed.length === 0, lvl = sit.level;
     var target = sit.setId || sit.parent;
     if (sit.setId) { S.topics[sit.setId] = S.topics[sit.setId] || {}; if (!S.topics[sit.setId][lvl]) sit.starNew = true; S.topics[sit.setId][lvl] = today(); }
-    else if (sit.parent) {
-      var st = SETBY[sit.parent];
-      if (st.qids.every(function (id) { return S.mastered[lvl][id]; })) { S.topics[sit.parent] = S.topics[sit.parent] || {}; if (!S.topics[sit.parent][lvl]) sit.starNew = true; S.topics[sit.parent][lvl] = today(); }
-    }
+    else if (sit.parent) { S.topics[sit.parent] = S.topics[sit.parent] || {}; if (!S.topics[sit.parent][lvl]) sit.starNew = true; S.topics[sit.parent][lvl] = today(); }
+    if (target) S.g.recent[target] = sit.ids.slice();
     var bonus = 10 + (flawless ? 15 : 0) + (sit.starNew ? 30 : 0);
     sit.bonus = bonus; sit.flawless = flawless;
     addXP(bonus, sit);
@@ -397,15 +405,29 @@
     });
     return h + "</div>";
   }
-  function nextTopicId() { for (var i = 0; i < SETS.length; i++) if (starsFor(SETS[i].id) < 3) return SETS[i].id; return null; }
+  /* Start node: first topic still missing a star in the current pass (pass 1 = Learn on every topic, then Practice, then Check). */
+  function nextTopicId() { for (var p = 1; p <= 3; p++) for (var i = 0; i < SETS.length; i++) if (starsFor(SETS[i].id) < p) return SETS[i].id; return null; }
+  function firstEmpty() { for (var i = 0; i < SETS.length; i++) if (starsFor(SETS[i].id) === 0) return i; return -1; }
+  function isLocked(id) { var f = firstEmpty(), k = SETS.indexOf(SETBY[id]); return f >= 0 && k > f; }
+  function roundSize(st) { return Math.max(5, Math.ceil(st.qids.length / 3)); }
   function autoLevel(id) { return !topicDone(id, 1) ? 1 : !topicDone(id, 2) ? 2 : 3; }
+  /* round picker: up to 2 due misses, then never-seen, then not mastered at this level, then not in the last round, then the rest */
   function pickQuick(st, lvl) {
-    var un = st.qids.filter(function (id) { return !S.mastered[lvl][id]; }), dn = st.qids.filter(function (id) { return S.mastered[lvl][id]; });
-    return shuffle(un).concat(shuffle(dn)).slice(0, 5);
+    var n = roundSize(st), t = today(), recent = S.g.recent[st.id] || [], used = {}, out = [];
+    function take(list, max) { shuffle(list).forEach(function (id) { if (out.length < n && (max === undefined || max-- > 0) && !used[id]) { used[id] = 1; out.push(id); } }); }
+    var q = st.qids;
+    take(q.filter(function (id) { var r = S.q[id]; return r && r.due && r.due <= t; }), 2);
+    take(q.filter(function (id) { return !S.q[id] || !S.q[id].n; }));
+    take(q.filter(function (id) { return !S.mastered[lvl][id] && recent.indexOf(id) < 0; }));
+    take(q.filter(function (id) { return recent.indexOf(id) < 0; }));
+    take(q);
+    return shuffle(out);
   }
   function playSet(setId, lvl) {
-    var st = SETBY[setId]; lvl = lvl || autoLevel(setId);
-    if (S.g.quick) startSitting(lvl, pickQuick(st, lvl), st.name + " (quick 5)", null, { quick: true, parent: st.id });
+    var st = SETBY[setId]; if (!st) return;
+    if (isLocked(setId)) { var f = SETS[firstEmpty()]; toast("Locked. Finish " + (firstEmpty() + 1) + ". " + shortName(f.name) + " first."); sfx("tap"); return; }
+    lvl = lvl || autoLevel(setId);
+    if (S.g.quick) startSitting(lvl, pickQuick(st, lvl), st.name, null, { quick: true, parent: st.id });
     else startSitting(lvl, st.qids, st.name, st.id);
     window.scrollTo(0, 0);
   }
@@ -427,14 +449,23 @@
     var passed = false;
     SETS.forEach(function (st, k) {
       var stars = starsFor(st.id), isCur = st.id === cur; if (isCur) passed = true;
-      var state = isCur ? "cur" : stars === 3 ? "done" : stars > 0 ? "part" : passed ? "next" : "new";
+      var lock = !isCur && isLocked(st.id);
+      var state = isCur ? "cur" : stars === 3 ? "done" : stars > 0 ? "part" : lock ? "next lock" : "new";
       var sg = ""; for (var q = 1; q <= 3; q++) sg += '<i class="' + (q <= stars ? "on" : "off") + '">' + (q <= stars ? "★" : "☆") + "</i>";
-      h += '<button type="button" class="node ' + state + '" data-set="' + st.id + '" style="left:' + pts[k + 1].x.toFixed(1) + '%;top:' + (pts[k + 1].y - 32) + 'px" aria-label="' + esc(st.name) + ", " + stars + ' of 3 stars' + (isCur ? ", start here" : "") + '">' +
-        (isCur ? '<span class="bubble">Start</span>' : "") + '<span class="disc"><span class="dn">' + (stars === 3 ? "✓" : k + 1) + '</span></span><span class="nst" aria-hidden="true">' + sg + '</span><span class="nlab">' + esc(shortName(st.name)) + "</span></button>";
+      h += '<button type="button" class="node ' + state + '" data-set="' + st.id + '" style="left:' + pts[k + 1].x.toFixed(1) + '%;top:' + (pts[k + 1].y - 32) + 'px" aria-label="' + esc(st.name) + ", " + stars + ' of 3 stars' + (isCur ? ", start here" : lock ? ", locked" : "") + '">' +
+        (isCur ? '<span class="bubble">Start</span>' : "") + '<span class="disc"><span class="dn">' + (stars === 3 ? "✓" : lock ? "🔒" : k + 1) + '</span></span><span class="nst" aria-hidden="true">' + sg + '</span><span class="nlab">' + esc(shortName(st.name)) + "</span></button>";
     });
     var all = !cur;
     h += '<button type="button" class="node trophy ' + (all ? "cur" : "new") + '" data-act="mock" style="left:' + pts[rows - 1].x.toFixed(1) + '%;top:' + (pts[rows - 1].y - 32) + 'px" aria-label="Mock test">' + (all ? '<span class="bubble">Mock</span>' : "") + '<span class="disc"><span class="dn">🏆</span></span><span class="nlab">Mock</span></button>';
-    return h + "</div>";
+    h += "</div>" + smartCard();
+    return h;
+  }
+  /* bonus track: not on the test path, not in the mock */
+  function smartCard() {
+    if (!SMART.length) return "";
+    var h = '<section class="card smart" aria-label="Bonus track"><h2>Bonus: Drive smart</h2><p class="small muted">Not on the G1 test. Real-road skills from the handbook.</p><div class="sgrid">';
+    SMART.forEach(function (st) { var n = starsFor(st.id); h += '<button type="button" class="sbtn" data-set="' + st.id + '"><b>' + esc(st.name) + '</b><span aria-label="' + n + ' of 3 stars">' + stars3(n) + "</span></button>"; });
+    return h + "</div></section>";
   }
   function topBar() {
     var el = document.getElementById("hstat"); if (!el || !BANK.length) return;
@@ -508,10 +539,12 @@
     var rate = missed.length === 0 ? 3 : missed.length <= Math.max(1, Math.floor(n / 4)) ? 2 : 1;
     var big = ""; for (var k = 1; k <= 3; k++) big += '<span class="bs ' + (k <= rate ? "on" : "off") + '" style="animation-delay:' + (k * 0.18) + 's">★</span>';
     var h = '<div class="card cele clear"><div class="bigstars" role="img" aria-label="' + rate + ' of 3 stars">' + big + '</div><p class="xpbig">+' + sit.xp + ' XP</p><p class="rline">' + right + "/" + n + " · 🔥 " + streakNow() + "</p>";
-    if (sit.starNew) h += '<p class="fb ok newstar">★ New star</p>';
-    var mv = motiveLine(); if (mv) h += '<p class="motive">' + esc(mv) + "</p>";
+    var nx = nextTopicId(), nk = nx ? SETS.indexOf(SETBY[nx]) : -1, again = sit.parent || sit.setId, opened = sit.starNew && nx && again !== nx && SETS.indexOf(SETBY[again]) >= 0;
+    if (sit.starNew) h += '<p class="fb ok newstar">★ New star' + (opened ? ' · <span class="unl">🔓 Level ' + (nk + 1) + " unlocked</span>" : "") + "</p>";
+    var mv = sit.newBadges.length ? "" : motiveLine(); if (mv) h += '<p class="motive">' + esc(mv) + "</p>";
     sit.newBadges.forEach(function (b) { h += '<p class="fb ok">' + b.icon + " " + esc(b.name) + "</p>"; });
-    h += '<button type="button" class="btn primary block big" data-act="keep">Next level</button><button type="button" class="btn block" data-act="home">Done</button></div>';
+    h += '<button type="button" class="btn primary block big" data-act="keep">' + (nx ? "Next level" : "Mock test") + "</button>" +
+      '<div class="row two">' + (again ? '<button type="button" class="btn" data-act="replay">Replay</button>' : "") + '<button type="button" class="btn" data-act="home">Done</button></div></div>';
     h += '<details class="card more"><summary>More</summary>';
     if (missed.length) {
       missed.forEach(function (id) {
@@ -587,10 +620,10 @@
     h += '<div class="card"><h3>Mock test</h3><p class="muted small">20 signs and 20 rules. No help until the end.</p><button class="btn primary block" data-act="mock">Start a mock</button></div>';
     h += '<div class="row"><button class="btn" data-act="reviewall">Review (' + dueIds().length + ' due)</button><button class="btn" data-act="weak">Weak spots (' + weakIds().length + ')</button></div>';
     h += '<details class="card"><summary>Play options</summary><h3>Level</h3><div class="seg" role="group" aria-label="Level">' + [[0, "Auto"], [1, "Learn"], [2, "Practice"], [3, "Check"]].map(function (l) { return '<button type="button" data-level="' + l[0] + '" class="' + (l[0] === level ? "on" : "") + '">' + l[1] + "</button>"; }).join("") + "</div>" +
-      '<h3>Round size</h3><div class="seg" role="group" aria-label="Round size"><button type="button" data-round="quick" class="' + (S.g.quick ? "on" : "") + '">Quick 5</button><button type="button" data-round="full" class="' + (S.g.quick ? "" : "on") + '">Full set</button></div>' +
+      '<h3>Round size</h3><div class="seg" role="group" aria-label="Round size"><button type="button" data-round="quick" class="' + (S.g.quick ? "on" : "") + '">Quick (5 to 7)</button><button type="button" data-round="full" class="' + (S.g.quick ? "" : "on") + '">Full set</button></div>' +
       '<h3>Daily goal (answers)</h3><div class="seg" role="group" aria-label="Daily goal">' + [5, 10, 20].map(function (g) { return '<button type="button" data-goal="' + g + '" class="' + (S.g.goal === g ? "on" : "") + '">' + g + "</button>"; }).join("") + "</div>" +
       '<div class="row settings"><button type="button" class="btn" data-act="tsfx" aria-pressed="' + !!S.g.sfx + '">Sound: ' + (S.g.sfx ? "on" : "off") + '</button><button type="button" class="btn" data-act="tvib" aria-pressed="' + !!S.g.vib + '">Vibration: ' + (S.g.vib ? "on" : "off") + "</button></div>" +
-      '<p class="muted small">Auto picks Learn, then Practice, then Check for each topic. Stars: 1 Learn, 2 Practice, 3 Check. Sound and vibration are off in the mock. iPhones do not vibrate in web apps.</p></details>';
+      '<p class="muted small">Start takes you through every topic at Learn, then all again at Practice, then Check, then the mock. Each finished round opens the next topic. Stars: 1 Learn, 2 Practice, 3 Check. Sound and vibration are off in the mock. iPhones do not vibrate in web apps.</p></details>';
     h += '<details class="card"><summary>About the real test</summary><p class="small">From drivetest.ca: multiple choice, at least 80% to pass, not timed. This mock uses 20 + 20 questions and needs 16 in each section, which is stricter than 80% total.</p><p class="small">8 questions are the official MTO sample questions word for word. The rest were written by Voiture in the handbook\'s wording, so they are practice, not real test questions. Sign pictures are from the official handbook.</p></details>';
     h += '<details class="card"><summary>Picture credits</summary><p class="small">Sign pictures and road diagrams: Official MTO Driver\'s Handbook, © King\'s Printer for Ontario, used for personal study. Simple road scenes and icons are drawn for this app. The Ottawa scenario lines are written for this app to match the handbook rule; they are not official. In Learn and Practice, many rules questions use a scenario line; Check and the mock keep the test wording.</p>' +
       Object.keys(window.G1_PHOTO || {}).map(function (k) { var ph = G1_PHOTO[k]; return '<p class="small">Street photo: ' + esc(ph.by) + ", " + esc(ph.lic) + ', <a href="' + esc(ph.url) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>'; }).join("") + "</details>";
@@ -650,7 +683,8 @@
     switch (a) {
       case "review": case "reviewall": startSitting(level || 2, dueIds().slice(0, S.g.quick ? 5 : 15), "Review", null); window.scrollTo(0, 0); break;
       case "weak": startSitting(level || 2, weakIds().slice(0, S.g.quick ? 5 : 15), "Weak spots", null); window.scrollTo(0, 0); break;
-      case "keep": autoStart(); break;
+      case "keep": if (nextTopicId()) autoStart(); else { startMock(); window.scrollTo(0, 0); } break;
+      case "replay": var rid = sit && (sit.parent || sit.setId), rl = sit && sit.level; if (rid) { if (sit.setId) { startSitting(rl, SETBY[rid].qids, SETBY[rid].name, rid); window.scrollTo(0, 0); } else playSet(rid, rl); } break;
       case "tsfx": S.g.sfx = !S.g.sfx; save(); render(); if (S.g.sfx) sfx("tap"); break;
       case "tvib": S.g.vib = !S.g.vib; save(); render(); if (S.g.vib) buzz(20); break;
       case "taught": sit.items[sit.cur.id].taught = true; addXP(2, sit); save(); sfx("tap"); sit.cur.phase = "ask"; render(); window.scrollTo(0, 0); flushFx(); break;
@@ -682,10 +716,12 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=29").then(function (r) { return r.json(); }), fetch("sets.json?v=29").then(function (r) { return r.json(); })])
+  Promise.all([fetch("bank.json?v=30").then(function (r) { return r.json(); }), fetch("sets.json?v=30").then(function (r) { return r.json(); }),
+    fetch("smart.json?v=30").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; })])
     .then(function (res) {
-      BANK = res[0]; SETS = res[1];
+      BANK = res[0]; SETS = res[1]; SMART = res[2].sets || [];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
+      (res[2].questions || []).forEach(function (q) { BY[q.id] = q; }); SMART.forEach(function (s) { SETBY[s.id] = s; });
       var h = location.hash.replace("#", ""); view = h === "progress" ? "progress" : "home";
       checkBadges(true); FX = []; save();
       render(); window.G1_READY = true;
