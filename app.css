@@ -203,8 +203,13 @@ body.inround .foot{display:none}
 .sbtn span{color:var(--starOn);font-size:14px;letter-spacing:1px}
 .sbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 /* v31: Ready to book meter, weak spots chip, strength bars, intro cards */
-.hstrip{margin:8px 12px 0;display:flex;flex-direction:column;gap:8px}
-.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hstrip{display:contents}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:var(--hb,52px);z-index:4;background:var(--bg);margin:0;padding:8px 12px 6px}
+.hstrip .strs{margin:2px 12px 0}
+.hrow{flex-wrap:nowrap;gap:6px}
+.hrow .rdy,.hrow .wchip{font-size:13px;padding:6px 10px;gap:6px;min-height:38px;white-space:nowrap}
+.hrow .rdy .dot{width:11px;height:11px}
+.hrow .rdy .dots{gap:4px}
 .rdy{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
 .rdy .dots{display:inline-flex;gap:5px}
 .rdy .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:transparent;display:inline-block}
