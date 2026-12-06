@@ -48,7 +48,7 @@
   "sprite": null,
   "set": "T13",
   "why": [
-   "Your licence is only for you. Lending it to anyone is against the law.",
+   "Never lend your licence. It is only for you.",
    "Emergencies are no exception. It is never allowed.",
    "A learner needs their own licence. Yours can't be lent.",
    "Lending it for ID is still lending it. Not allowed."
@@ -90,9 +90,9 @@
   "q": "Never change lanes in traffic without:",
   "a": "Giving proper signal and looking to make sure the move can be made safely.",
   "d": [
-   "Looking in the rear view mirror only.",
-   "Blowing your horn and looking to the rear.",
-   "Decreasing speed and giving correct signal."
+   "Checking the rear view mirror only before you move over",
+   "Blowing your horn and looking to the rear before you go",
+   "Slowing down a little and giving the correct signal"
   ],
   "trick": "Signal + look. Both.",
   "official": true,
@@ -160,7 +160,7 @@
   "sprite": null,
   "set": "T19",
   "why": [
-   "Check first if a U-turn is even legal there. Many places ban it.",
+   "Before a U-turn, first check that traffic rules allow it here.",
    "Obstacles matter later. Legality comes first.",
    "Turning radius matters only after you know it's allowed.",
    "Curb height is not the first check. Is it legal?"
@@ -244,7 +244,7 @@
   "sprite": null,
   "set": "T15",
   "why": [
-   "The handbook says sit high enough to see the ground four metres in front of your vehicle.",
+   "Sit high enough to see the ground four metres in front of your vehicle.",
    "One metre is too close. The rule is four metres.",
    "Ten metres is too far. The rule is four metres.",
    "Twenty metres is too far. The rule is four metres."
@@ -258,9 +258,9 @@
   "q": "Where should your headrest be?",
   "a": "The back of your head directly in front of the middle of the headrest",
   "d": [
-   "Touching the top of your neck",
-   "As low as it goes",
-   "Level with your shoulders"
+   "Touching the top of your neck, just below your head",
+   "As low as it will go, resting on the seat back",
+   "Level with your shoulders, in line with the seat top"
   ],
   "trick": "Head in the middle of the rest.",
   "official": false,
@@ -284,7 +284,7 @@
   "topic": "Getting ready",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-ready-drive",
   "q": "What is the only way to make sure there is nothing in your blind spots?",
-  "a": "Turn your head and do a shoulder check",
+  "a": "Do a shoulder check",
   "d": [
    "Check your inside mirror",
    "Check both side mirrors",
@@ -300,7 +300,7 @@
   "sprite": null,
   "set": "T15",
   "why": [
-   "A shoulder check is the only way to see into your blind spots.",
+   "Turn your head and do a shoulder check. A shoulder check is the only way to see into your blind spots.",
    "The inside mirror can't show your blind spots.",
    "Side mirrors leave blind spots too.",
    "A signal shows your plan. It doesn't show what is there."
@@ -452,7 +452,7 @@
   "topic": "Seatbelts",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-ready-drive",
   "q": "If your seat has an active airbag, should you still wear your seatbelt?",
-  "a": "Yes. Airbags do not replace seatbelts",
+  "a": "Yes, always wear it",
   "d": [
    "No, the airbag is enough",
    "Only on highways",
@@ -468,7 +468,7 @@
   "sprite": null,
   "set": "T15",
   "why": [
-   "Yes. Airbags work with seatbelts, they don't replace them.",
+   "Yes. Airbags do not replace seatbelts. Yes. Airbags work with seatbelts, they don't replace them.",
    "An airbag alone does not keep you in your seat.",
    "You wear it on every road.",
    "You wear it at all times."
@@ -594,9 +594,9 @@
   "q": "Toddlers 9 to 18 kg (20 to 40 lbs) must use a child car seat. For a forward-facing seat, what must also be attached?",
   "a": "The seat's tether strap to the vehicle's tether anchor",
   "d": [
-   "A second seatbelt",
-   "Nothing else",
-   "A locking clip on the headrest"
+   "A second seatbelt run through the back of the seat",
+   "Nothing else, the seatbelt alone holds it in place",
+   "A locking clip fixed to the vehicle's headrest"
   ],
   "trick": "Forward-facing = tether too.",
   "official": false,
@@ -804,7 +804,7 @@
   "sprite": null,
   "set": "T16",
   "why": [
-   "The handbook says hold the wheel at nine and three o'clock.",
+   "Hold the wheel at nine and three o'clock.",
    "One hand at the top gives poor control.",
    "The handbook says nine and three.",
    "Six and twelve gives poor control."
@@ -902,9 +902,9 @@
   "q": "When should you not use cruise control?",
   "a": "On wet, icy or slippery roads",
   "d": [
-   "On a dry highway",
-   "In light traffic",
-   "During the day"
+   "On a dry highway in daylight",
+   "In light traffic on a clear day",
+   "When driving in the daytime"
   ],
   "trick": "Slippery? Cruise off.",
   "official": false,
@@ -930,9 +930,9 @@
   "q": "Speed measuring warning devices (radar detectors) in your vehicle are:",
   "a": "Illegal, with a fine and demerit points",
   "d": [
-   "Legal if switched off",
-   "Legal on highways only",
-   "Legal for G2 drivers"
+   "Legal as long as the device is switched off",
+   "Legal on highways only, but not on city roads",
+   "Legal for G2 drivers who hold a full licence"
   ],
   "trick": "Detector = fine + demerits.",
   "official": false,
@@ -1012,11 +1012,11 @@
   "topic": "Police",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
   "q": "When a police officer signals you to pull over, you should:",
-  "a": "Pull over as far right as you safely can, stop, and stay in your vehicle",
+  "a": "Pull over to the right, stop and stay in your car",
   "d": [
-   "Stop in your lane right away",
-   "Get out and walk to the police car",
-   "Keep driving to the next exit"
+   "Stop in your lane right away and stay in your car",
+   "Get out and walk back to the police car",
+   "Keep driving until you reach the next exit"
   ],
   "trick": "Right, stop, stay.",
   "official": false,
@@ -1028,7 +1028,7 @@
   "sprite": null,
   "set": "T17",
   "why": [
-   "Pull over to the right as far as you safely can, stop, and stay in the vehicle.",
+   "Pull over as far right as you safely can, stop, and stay in your vehicle. Pull over to the right as far as you safely can, stop, and stay in the vehicle.",
    "Stopping in your lane blocks traffic. Pull right.",
    "Getting out is not allowed unless told. Stay in.",
    "Keeping going ignores the officer. Stop as soon as it's safe."
@@ -1042,9 +1042,9 @@
   "q": "A safe following distance in ideal conditions is at least:",
   "a": "Two seconds behind the vehicle ahead",
   "d": [
-   "One second",
-   "One car length",
-   "Five metres"
+   "One second behind the vehicle ahead of you",
+   "One car length for every 10 km/h of speed",
+   "Five metres behind the vehicle ahead of you"
   ],
   "trick": "One thousand and one, one thousand and two.",
   "official": false,
@@ -1068,11 +1068,11 @@
   "topic": "Following distance",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along",
   "q": "When do you need more than a two-second following distance?",
-  "a": "In bad weather, behind motorcycles or large trucks, or with a heavy load",
+  "a": "In bad weather, or behind motorcycles and trucks",
   "d": [
-   "Only at night",
-   "Only on gravel roads",
-   "Never, two seconds is always enough"
+   "Only at night, when it is harder to see",
+   "Only on gravel roads, where the surface is loose",
+   "Never. Two seconds is always enough in any conditions"
   ],
   "trick": "Two seconds is the minimum, not the goal.",
   "official": false,
@@ -1096,10 +1096,10 @@
   "topic": "Pedestrians",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
   "q": "A vehicle ahead is stopped at a crosswalk. You should:",
-  "a": "Not pass it. A pedestrian may be crossing",
+  "a": "Not pass it, someone may be crossing",
   "d": [
-   "Pass it carefully on the left",
-   "Honk and pass",
+   "Pass it carefully on the left side",
+   "Honk your horn and then pass it",
    "Pass if no light is showing"
   ],
   "trick": "Stopped car at a crosswalk = person you can't see.",
@@ -1112,7 +1112,7 @@
   "sprite": null,
   "set": "T21",
   "why": [
-   "A stopped vehicle at a crosswalk may be stopping for someone you can't see. Don't pass it.",
+   "Not pass it. A pedestrian may be crossing. A stopped vehicle at a crosswalk may be stopping for someone you can't see. Don't pass it.",
    "Passing on the left could hit a hidden pedestrian.",
    "Honking doesn't make it safe to pass.",
    "Pedestrians can be there with or without a light."
@@ -1126,9 +1126,9 @@
   "q": "At pedestrian crossovers, school crossings and where there is a crossing guard, drivers must:",
   "a": "Stop and wait until people have completely crossed the road",
   "d": [
-   "Stop until people pass your half of the road",
-   "Slow down and go around them",
-   "Honk to warn them"
+   "Stop until people have passed your half of the road",
+   "Slow down and go around them when it is clear",
+   "Honk to warn them that you are coming through"
   ],
   "trick": "Whole road clear, then go.",
   "official": false,
@@ -1154,9 +1154,9 @@
   "q": "Are all crosswalks marked with lines?",
   "a": "No. Not all are marked, but nearly all intersections have crosswalks",
   "d": [
-   "Yes, always",
-   "Only in cities",
-   "Only near schools"
+   "Yes, every crosswalk is marked with painted lines",
+   "Only in cities, where the lines are required",
+   "Only near schools, where the lines are required"
   ],
   "trick": "No lines doesn't mean no crosswalk.",
   "official": false,
@@ -1182,9 +1182,9 @@
   "q": "Why take extra care around people with vision loss when driving a hybrid or electric car?",
   "a": "Your car makes little or no sound when slowing or stopping",
   "d": [
-   "These cars cannot stop quickly",
-   "They have no headlights",
-   "They cannot use the horn"
+   "These cars cannot stop as quickly as other cars",
+   "They have no headlights that people can see",
+   "They cannot use a horn to warn pedestrians"
   ],
   "trick": "Quiet car = they can't hear you.",
   "official": false,
@@ -1264,10 +1264,10 @@
   "topic": "Cyclists",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
   "q": "Why should you not follow a cyclist too closely?",
-  "a": "Bicycles have no brake lights to warn you they are slowing",
+  "a": "Bikes have no brake lights to warn you",
   "d": [
    "Cyclists must ride in the middle of the lane",
-   "Bicycles are faster than cars",
+   "Bicycles always travel faster than cars",
    "It is legal only on highways"
   ],
   "trick": "No brake lights, leave room.",
@@ -1292,9 +1292,9 @@
   "topic": "Cyclists",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
   "q": "Cyclists may use any part of the lane when needed for safety, for example to:",
-  "a": "Cross railway or streetcar tracks at a 90 degree angle",
+  "a": "Cross tracks at a 90 degree angle",
   "d": [
-   "Race other cyclists",
+   "Race other cyclists along the road",
    "Pass on the right of a turning car",
    "Ride two side by side for fun"
   ],
@@ -1308,7 +1308,7 @@
   "sprite": null,
   "set": "T24",
   "why": [
-   "Cyclists may use any part of the lane for safety, like crossing tracks at 90 degrees.",
+   "Cross railway or streetcar tracks at a 90 degree angle. Cyclists may use any part of the lane for safety, like crossing tracks at 90 degrees.",
    "Racing is never a safety reason.",
    "Passing a turning car on the right is not the example given.",
    "Riding side by side for fun is not a safety reason."
@@ -1350,9 +1350,9 @@
   "q": "What does a sharrow (two chevrons above a bicycle symbol painted in the lane) mean?",
   "a": "The lane is shared by vehicles and bicycles",
   "d": [
-   "Bicycles only",
-   "No bicycles allowed",
-   "Bike lane ends"
+   "The lane is for bicycles only, no cars allowed",
+   "Bicycles are not allowed to use this lane",
+   "The bike lane ends and merges with traffic ahead"
   ],
   "trick": "Sharrow = share + arrow.",
   "official": false,
@@ -1379,8 +1379,8 @@
   "a": "Enter the bike lane only when it is safe, then make the turn",
   "d": [
    "Turn from the left lane across the bike lane",
-   "Honk so cyclists move",
-   "Speed up to get ahead of cyclists"
+   "Honk so that any cyclists move out of your way",
+   "Speed up to get ahead of the cyclists before you turn"
   ],
   "trick": "Check, merge into the lane, then turn.",
   "official": false,
@@ -1406,9 +1406,9 @@
   "q": "If you must use your horn when overtaking a cyclist, you should:",
   "a": "Tap it quickly and lightly while still some distance away",
   "d": [
-   "Hold it down as you pass beside them",
-   "Honk twice right behind them",
-   "Never pass a cyclist"
+   "Hold it down as you pass right beside them",
+   "Honk twice, right behind them, before you pass",
+   "Never pass a cyclist, even when the lane is clear"
   ],
   "trick": "Light tap, far back.",
   "official": false,
@@ -1434,9 +1434,9 @@
   "q": "Before opening your door when parked on the street, you should:",
   "a": "Check mirrors and blind spots for a passing cyclist",
   "d": [
-   "Open it quickly",
-   "Honk first",
-   "Only check in front"
+   "Open it quickly so you do not block traffic",
+   "Honk first, then open it right away",
+   "Check only the traffic in front of your car"
   ],
   "trick": "Look back before the door.",
   "official": false,
@@ -1462,9 +1462,9 @@
   "q": "An oncoming motorcycle has its turn signal on. Before turning left in front of it, you should:",
   "a": "Make sure it is really turning. The signal may not have shut off",
   "d": [
-   "Turn right away, it is turning",
-   "Flash your lights and go",
-   "Honk and go"
+   "Turn right away, because it is clearly turning too",
+   "Flash your lights at it and then make your turn",
+   "Honk your horn and make your turn"
   ],
   "trick": "Signal on doesn't mean turning.",
   "official": false,
@@ -1518,9 +1518,9 @@
   "q": "A large truck ahead swings left to make a right turn. You should:",
   "a": "Stay well back and not move into the space on the right",
   "d": [
-   "Pass on the right quickly",
-   "Honk to warn the driver",
-   "Move up beside the trailer"
+   "Pass it on the right quickly while it swings left",
+   "Honk to warn the driver that you are there",
+   "Move up beside the trailer to see around it"
   ],
   "trick": "Don't get squeezed between truck and curb.",
   "official": false,
@@ -1544,7 +1544,7 @@
   "topic": "Large vehicles",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
   "q": "Why leave plenty of room when stopped behind a large vehicle?",
-  "a": "It may roll back when the brakes are released",
+  "a": "It may roll back a little",
   "d": [
    "Its exhaust is hot",
    "It always backs up at lights",
@@ -1560,7 +1560,7 @@
   "sprite": null,
   "set": "T25",
   "why": [
-   "A large vehicle may roll back when its brakes are released, so leave room.",
+   "It may roll back when the brakes are released. A large vehicle may roll back when its brakes are released, so leave room.",
    "The reason given is rolling back, not heat.",
    "They don't always back up. They may roll back.",
    "There is no 20 metre rule here. Just leave room."
@@ -1572,7 +1572,7 @@
   "topic": "Large vehicles",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
   "q": "After passing a large truck, you should:",
-  "a": "Not cut in close. Leave extra room before moving back",
+  "a": "Leave extra room before you move back",
   "d": [
    "Cut in quickly so you are out of the way",
    "Slow down right in front of it",
@@ -1588,7 +1588,7 @@
   "sprite": null,
   "set": "T25",
   "why": [
-   "After passing a truck, don't cut in close. It needs a lot of room to stop.",
+   "Not cut in close. Leave extra room before moving back. After passing a truck, don't cut in close. It needs a lot of room to stop.",
    "Cutting in close leaves the truck no room to stop.",
    "Slowing in front of a truck can cause a crash.",
    "Staying beside it keeps you in its blind spot."
@@ -1658,9 +1658,9 @@
   "q": "A horse-drawn vehicle is coming toward you. You should:",
   "a": "Move to the far right of your lane",
   "d": [
-   "Honk to warn the horse",
-   "Flash your high beams",
-   "Speed up to pass quickly"
+   "Honk to warn the horse and rider",
+   "Flash your high beams at the horse",
+   "Speed up to pass it quickly"
   ],
   "trick": "Give horses room and quiet.",
   "official": false,
@@ -1686,9 +1686,9 @@
   "q": "A school bus ahead has its overhead amber (yellow) lights flashing. This means:",
   "a": "It is about to stop. Slow down and prepare to stop",
   "d": [
-   "It is stopped. You must stop now",
-   "Pass it quickly before it stops",
-   "The bus is broken down"
+   "It is already stopped, so you must stop now",
+   "Pass it quickly before it has a chance to stop",
+   "The bus is broken down and cannot move"
   ],
   "trick": "Amber = about to stop. Red = stopped.",
   "official": false,
@@ -1770,9 +1770,9 @@
   "q": "On a road WITH a median strip, a school bus stops with red lights flashing. Who must stop?",
   "a": "Only vehicles coming from behind the bus",
   "d": [
-   "Vehicles from both directions",
-   "Only oncoming vehicles",
-   "No one"
+   "Vehicles coming from both directions",
+   "Only oncoming vehicles in the other lanes",
+   "No one has to stop"
   ],
   "trick": "Median = only behind stops.",
   "official": false,
@@ -1796,11 +1796,11 @@
   "topic": "School buses",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users",
   "q": "After stopping for a school bus, when may you go?",
-  "a": "When the bus moves or the red lights stop flashing and the stop arm folds back",
+  "a": "When the bus moves or the red lights stop flashing",
   "d": [
-   "After 30 seconds",
-   "When the children reach the sidewalk",
-   "When the driver waves you on"
+   "After waiting 30 seconds for the children to clear",
+   "When the children reach the sidewalk and you see no more",
+   "When the bus driver waves you on past the bus"
   ],
   "trick": "Lights off, arm in, then go.",
   "official": false,
@@ -1854,9 +1854,9 @@
   "q": "At an all-way stop, who has the right-of-way?",
   "a": "The first vehicle to come to a complete stop",
   "d": [
-   "The vehicle on the left",
-   "The vehicle going straight",
-   "The largest vehicle"
+   "The vehicle on the left, because it came first",
+   "The vehicle going straight, because it keeps moving",
+   "The largest vehicle, because it is harder to stop"
   ],
   "trick": "First to stop, first to go.",
   "official": false,
@@ -1882,9 +1882,9 @@
   "q": "At an all-way stop, two vehicles stop at the same time. Who must yield?",
   "a": "The vehicle on the left yields to the one on the right",
   "d": [
-   "The vehicle on the right yields",
-   "The one turning right yields",
-   "Whoever is faster goes"
+   "The vehicle on the right yields to the one on the left",
+   "The one turning right yields to the one going left",
+   "Whoever is driving faster goes first and the other yields"
   ],
   "trick": "Tie? Right wins.",
   "official": false,
@@ -1910,9 +1910,9 @@
   "q": "You are on a main road and the intersection ahead is blocked with traffic. Going straight, you should:",
   "a": "Stop before the intersection and wait for traffic to move",
   "d": [
-   "Enter and wait in the middle",
-   "Go around on the shoulder",
-   "Honk until it clears"
+   "Enter and wait in the middle of the intersection",
+   "Go around the traffic using the shoulder",
+   "Honk until the traffic ahead clears the intersection"
   ],
   "trick": "Don't block the box.",
   "official": false,
@@ -1938,9 +1938,9 @@
   "q": "Does signalling give you the right-of-way?",
   "a": "No. You must make sure the way is clear",
   "d": [
-   "Yes, always",
-   "Yes, after 3 seconds",
-   "Only at stop signs"
+   "Yes, always. Your signal gives you the right-of-way",
+   "Yes, but only after you have signalled for 3 seconds",
+   "Only at stop signs, where drivers expect your signal"
   ],
   "trick": "A signal is a request, not a right.",
   "official": false,
@@ -1966,9 +1966,9 @@
   "q": "Turning left at an intersection, you must wait for:",
   "a": "Oncoming traffic and pedestrians in or near your path",
   "d": [
-   "Only pedestrians",
-   "Only traffic from your right",
-   "Nobody once the light is green"
+   "Only pedestrians, because traffic will wait for you",
+   "Only traffic coming from your right side",
+   "Nobody, once the light has turned green"
   ],
   "trick": "Left turns yield to everyone ahead.",
   "official": false,
@@ -1994,9 +1994,9 @@
   "q": "The light has been green for a while as you approach. You should:",
   "a": "Be prepared to stop when it turns yellow",
   "d": [
-   "Speed up to make it",
-   "Stop now",
-   "Honk to warn others"
+   "Speed up to make it through before it changes",
+   "Stop now, even if you are close to the intersection",
+   "Honk to warn the other drivers that you are coming"
   ],
   "trick": "Stale green = get ready.",
   "official": false,
@@ -2106,9 +2106,9 @@
   "q": "Driving a manual down a long steep hill, you should be in:",
   "a": "The same gear you would use going up the hill",
   "d": [
-   "Neutral",
-   "The highest gear",
-   "Any gear, just brake hard"
+   "Neutral, so the car can coast down at a safe speed",
+   "The highest gear, so the engine does not rev",
+   "Any gear at all, as long as you brake hard"
   ],
   "trick": "Same gear down as up.",
   "official": false,
@@ -2190,9 +2190,9 @@
   "q": "The railway gate is going up but not all the way. You should:",
   "a": "Wait until it has fully risen before crossing",
   "d": [
-   "Drive under it carefully",
-   "Go around it",
-   "Go if you see no train"
+   "Drive under it carefully at a slow speed",
+   "Go around it if you can see that the tracks are clear",
+   "Go across if you cannot see a train coming"
   ],
   "trick": "Never around, under or through a gate.",
   "official": false,
@@ -2218,9 +2218,9 @@
   "q": "Your vehicle gets stuck on a railway crossing. What first?",
   "a": "Get everyone out and away from the vehicle right away",
   "d": [
-   "Try to restart the engine",
-   "Push the car off the tracks",
-   "Call for a tow and wait in the car"
+   "Try to restart the engine to move the vehicle",
+   "Push the car off the tracks yourself",
+   "Call for a tow truck and wait in the car"
   ],
   "trick": "Out first, call second.",
   "official": false,
@@ -2300,11 +2300,11 @@
   "topic": "School crossings",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping",
   "q": "A school crossing guard shows a stop sign. When may you go?",
-  "a": "When everyone, including the guard, has cleared the entire road",
+  "a": "When the guard and everyone have cleared the road",
   "d": [
-   "When the children pass your lane",
-   "When the guard lowers the sign halfway",
-   "After 10 seconds"
+   "When the children have passed your own lane of traffic",
+   "When the guard lowers the sign halfway down",
+   "After counting 10 seconds from the stop"
   ],
   "trick": "Guard off the road, then go.",
   "official": false,
@@ -2316,7 +2316,7 @@
   "sprite": null,
   "set": "T21",
   "why": [
-   "Wait until everyone, the guard too, is off the road.",
+   "When everyone, including the guard, has cleared the entire road. Wait until everyone, the guard too, is off the road.",
    "Your lane isn't enough. Wait for the whole road.",
    "Wait for the guard to leave the road, not lower the sign.",
    "There's no time rule. Wait until the road is clear."
@@ -2386,9 +2386,9 @@
   "q": "When must you obey the school bus stopping law?",
   "a": "On any road, at any time, not just school hours",
   "d": [
-   "Only during school hours",
-   "Only on roads under 80 km/h",
-   "Only on school days"
+   "Only during school hours, when children are around",
+   "Only on roads with speed limits under 80 km/h",
+   "Only on school days, from September to June"
   ],
   "trick": "Any road, any time.",
   "official": false,
@@ -2412,11 +2412,11 @@
   "topic": "School buses",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping",
   "q": "Approaching a stopped school bus from the front with red lights flashing, you should:",
-  "a": "Stop at a safe distance so children can get off and cross in front of you",
+  "a": "Stop and let the children cross in front of you",
   "d": [
-   "Pass slowly",
-   "Stop only if you see children",
-   "Honk and pass"
+   "Pass slowly on the left, keeping well clear",
+   "Stop only if you can see children near the bus",
+   "Honk to warn the children and then pass"
   ],
   "trick": "From the front, stop too.",
   "official": false,
@@ -2428,7 +2428,7 @@
   "sprite": null,
   "set": "T26",
   "why": [
-   "From the front, stop far enough back for children to get off and cross in front of you.",
+   "Stop at a safe distance so children can get off and cross in front of you. From the front, stop far enough back for children to get off and cross in front of you.",
    "You must stop, not pass.",
    "Stop whether or not you see children.",
    "You must stop. Honking is no substitute."
@@ -2471,8 +2471,8 @@
   "a": "When the pedestrians have crossed and are safely on the sidewalk",
   "d": [
    "When they are past the middle of the road",
-   "When they are out of your lane",
-   "When the yellow lights stop"
+   "When they have moved out of your lane",
+   "When the yellow lights above the crossover stop flashing"
   ],
   "trick": "Curb to curb, then go.",
   "official": false,
@@ -2498,9 +2498,9 @@
   "q": "When should you finish braking for a turn?",
   "a": "Before you turn the steering wheel",
   "d": [
-   "While turning",
-   "After the turn",
-   "It does not matter"
+   "While you are already turning the steering wheel",
+   "After you have completed the turn",
+   "It does not matter, as long as you stay in control"
   ],
   "trick": "Brake, then steer.",
   "official": false,
@@ -2554,9 +2554,9 @@
   "q": "Unless a sign says not to, you may turn right on a red light after:",
   "a": "Coming to a complete stop and waiting until the way is clear",
   "d": [
-   "Slowing down",
-   "Honking",
-   "Waiting 10 seconds"
+   "Slowing down and checking that the way is clear",
+   "Honking to warn any pedestrians and then going",
+   "Waiting 10 seconds and then turning when you can"
   ],
   "trick": "Full stop, then right on red.",
   "official": false,
@@ -2582,9 +2582,9 @@
   "q": "You may turn left on a red light only when:",
   "a": "Turning from a one-way road onto a one-way road, after a complete stop",
   "d": [
-   "Turning from a two-way road onto a one-way road",
-   "There is no oncoming traffic",
-   "It is after midnight"
+   "Turning from a two-way road onto a one-way road, after a complete stop",
+   "Turning when there is no oncoming traffic at all",
+   "Turning after midnight, when the roads are quiet"
   ],
   "trick": "Left on red = one-way to one-way.",
   "official": false,
@@ -2610,9 +2610,9 @@
   "q": "Waiting in an intersection to turn left, your wheels should be:",
   "a": "Straight until you can complete the turn",
   "d": [
-   "Turned left, ready to go",
-   "Turned right",
-   "It does not matter"
+   "Turned left, ready to go when there is a gap",
+   "Turned right, away from the oncoming traffic",
+   "Any way you like, since it does not matter"
   ],
   "trick": "Wheels straight, or a rear-end pushes you into traffic.",
   "official": false,
@@ -2692,11 +2692,11 @@
   "topic": "Turns",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-directions",
   "q": "You are turning left behind a motorcycle that is also turning left. You should:",
-  "a": "Stay behind it and turn when the way is clear",
+  "a": "Stay behind it and turn when clear",
   "d": [
    "Pull up beside it and turn together",
-   "Pass it on the right",
-   "Honk so it hurries"
+   "Pass it on the right side",
+   "Honk so that it hurries up"
   ],
   "trick": "One lane, one turn.",
   "official": false,
@@ -2722,9 +2722,9 @@
   "q": "In a roundabout, which way do you travel?",
   "a": "Counter-clockwise, keeping right of the central island",
   "d": [
-   "Clockwise",
-   "Either way",
-   "Straight across the island"
+   "Clockwise, keeping left of the central island",
+   "Either way, whichever direction is shorter",
+   "Straight across the central island if it is clear"
   ],
   "trick": "Counter-clockwise, island on your left.",
   "official": false,
@@ -2741,7 +2741,7 @@
    "There's only one direction: counter-clockwise.",
    "Never drive over the central island."
   ],
-  "hs": "Changing directions"
+  "hs": "Changing directions > Driving through roundabouts > Entering:"
  },
  {
   "sec": "rules",
@@ -2769,7 +2769,7 @@
    "Traffic in the roundabout comes from your left. You yield to it.",
    "Speed gives no right-of-way."
   ],
-  "hs": "Changing directions"
+  "hs": "Changing directions > Driving through roundabouts > Entering:"
  },
  {
   "sec": "rules",
@@ -2825,7 +2825,7 @@
    "Cutting across lanes is dangerous. Go around again.",
    "Rushing a lane change to exit is dangerous."
   ],
-  "hs": "Changing directions"
+  "hs": "Changing directions > Driving through roundabouts > Entering:"
  },
  {
   "sec": "rules",
@@ -2834,9 +2834,9 @@
   "q": "An emergency vehicle comes while you are in a roundabout. You should:",
   "a": "Leave at your exit, go past the traffic island, then pull over",
   "d": [
-   "Stop in the roundabout",
-   "Pull onto the central island",
-   "Stop at the yield line"
+   "Stop in the roundabout and wait for it to pass",
+   "Pull onto the central island and let it go by",
+   "Stop at the yield line before you enter again"
   ],
   "trick": "Exit first, then pull over.",
   "official": false,
@@ -2860,10 +2860,10 @@
   "topic": "Roundabouts",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-directions",
   "q": "When do you signal right in a roundabout?",
-  "a": "Once you pass the exit before the one you want",
+  "a": "After the exit before yours",
   "d": [
-   "When you enter",
-   "Halfway around",
+   "When you first enter it",
+   "Halfway around the roundabout",
    "You never signal in a roundabout"
   ],
   "trick": "Passed the one before? Blink right.",
@@ -2881,7 +2881,7 @@
    "Signal once you pass the exit before yours, not halfway.",
    "You do signal, to show where you are leaving."
   ],
-  "hs": "Changing directions"
+  "hs": "Changing directions > Driving through roundabouts > Exiting:"
  },
  {
   "sec": "rules",
@@ -2890,9 +2890,9 @@
   "q": "Backing straight back, you should look:",
   "a": "Over your right shoulder, turning your body",
   "d": [
-   "Only in the rear-view mirror",
-   "Only in the side mirrors",
-   "Straight ahead"
+   "Only in the rear-view mirror, since it shows the whole view",
+   "Only in the side mirrors, since they cover the blind spots",
+   "Straight ahead, and trust your mirrors to see behind"
   ],
   "trick": "Turn and look back right.",
   "official": false,
@@ -2972,11 +2972,11 @@
   "topic": "U-turns",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-directions",
   "q": "Where is a U-turn illegal?",
-  "a": "On a curve, near a railway crossing, hilltop, bridge or tunnel that blocks your view",
+  "a": "On a curve, hilltop, bridge, tunnel or near a railway crossing",
   "d": [
-   "On any two-lane road",
-   "On any road with a speed limit",
-   "In daytime"
+   "On any two-lane road, whatever the traffic is like",
+   "On any road that has a posted speed limit sign",
+   "Anywhere in daytime, as long as you can see clearly"
   ],
   "trick": "Can't see? Can't U.",
   "official": false,
@@ -2988,7 +2988,7 @@
   "sprite": null,
   "set": "T20",
   "why": [
-   "U-turns are illegal on curves, and near railway crossings, hilltops, bridges or tunnels that block your view.",
+   "On a curve, near a railway crossing, hilltop, bridge or tunnel that blocks your view. U-turns are illegal on curves, and near railway crossings, hilltops, bridges or tunnels that block your view.",
    "A two-lane road alone doesn't ban U-turns.",
    "A speed limit alone doesn't ban U-turns.",
    "Daytime has nothing to do with it."
@@ -3016,7 +3016,7 @@
   "sprite": null,
   "set": "T20",
   "why": [
-   "The handbook says the simplest and safest way to turn around is to drive around the block.",
+   "The simplest and safest way to turn around is to drive around the block.",
    "A U-turn is riskier than going around the block.",
    "A three-point turn is riskier than going around the block.",
    "Backing into a busy road is risky."
@@ -3030,9 +3030,9 @@
   "q": "May you take off your seatbelt to turn and see while backing up?",
   "a": "Yes, but buckle up again before moving forward",
   "d": [
-   "No, never",
-   "Only at night",
-   "Only in parking lots"
+   "No, never. You must keep your seatbelt on",
+   "Only at night, when it is harder to see behind",
+   "Only in parking lots, where there is no traffic"
   ],
   "trick": "Reverse = belt optional. Forward = belt on.",
   "official": false,
@@ -3058,9 +3058,9 @@
   "q": "While steering into the new lane during a lane change, you should:",
   "a": "Keep your speed or gently increase it",
   "d": [
-   "Slow down",
-   "Brake firmly",
-   "Stop and check"
+   "Slow down, so you can finish the move safely",
+   "Brake firmly while you steer into the new lane",
+   "Stop and check your blind spot once more"
   ],
   "trick": "Don't slow down mid-change.",
   "official": false,
@@ -3140,11 +3140,11 @@
   "topic": "Passing",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-positions",
   "q": "After passing, it is safe to move back into the lane when you can see:",
-  "a": "The entire front of the vehicle you passed in your inside mirror",
+  "a": "All of its front end in your inside mirror",
   "d": [
-   "Its side mirror beside you",
+   "Its side mirror, beside your own car",
    "Its back bumper in your side mirror",
-   "Any part of it"
+   "Any part of it in your inside mirror"
   ],
   "trick": "Whole front in the inside mirror.",
   "official": false,
@@ -3156,7 +3156,7 @@
   "sprite": null,
   "set": "T22",
   "why": [
-   "Move back once you can see the whole front of the passed vehicle in your inside mirror.",
+   "The entire front of the vehicle you passed in your inside mirror. Move back once you can see the whole front of the passed vehicle in your inside mirror.",
    "Its side mirror beside you is too close.",
    "Its back bumper means you're still beside it.",
    "You need to see the whole front."
@@ -3170,9 +3170,9 @@
   "q": "The vehicle you are passing speeds up. You should:",
   "a": "Not race. Go back to your original lane",
   "d": [
-   "Speed up to beat it",
-   "Honk",
-   "Stay beside it"
+   "Speed up to beat it back into the lane",
+   "Honk to warn the driver and keep going",
+   "Stay beside it until it slows back down"
   ],
   "trick": "Never race. Drop back.",
   "official": false,
@@ -3226,9 +3226,9 @@
   "q": "When may you drive on the right shoulder to pass?",
   "a": "Only to pass a vehicle turning left, and only if the shoulder is paved",
   "d": [
-   "Any time traffic is slow",
-   "Whenever it is paved",
-   "Never"
+   "Any time traffic is slow, if the shoulder is clear",
+   "Whenever the shoulder is paved, to pass any vehicle",
+   "Never. Passing on the shoulder is always illegal"
   ],
   "trick": "Right shoulder: left-turner + paved only.",
   "official": false,
@@ -3280,11 +3280,11 @@
   "topic": "Passing",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-positions",
   "q": "You may pass on the right on multi-lane or one-way roads, and when overtaking:",
-  "a": "A streetcar or a left-turning vehicle",
+  "a": "A streetcar or left-turning vehicle",
   "d": [
-   "Any slow car",
-   "A school bus",
-   "A cyclist in the same lane"
+   "Any slow-moving car ahead",
+   "A school bus that is loading",
+   "A cyclist riding in the same lane"
   ],
   "trick": "Right pass: streetcar or left-turner.",
   "official": false,
@@ -3296,7 +3296,7 @@
   "sprite": null,
   "set": "T22",
   "why": [
-   "You may pass on the right to overtake a streetcar or a vehicle turning left.",
+   "A streetcar or a left-turning vehicle. You may pass on the right to overtake a streetcar or a vehicle turning left.",
    "Not just any slow car.",
    "Never pass a stopped school bus with red lights flashing.",
    "Change lanes to pass a cyclist."
@@ -3338,9 +3338,9 @@
   "q": "Passing at night: when should you switch on your high beams?",
   "a": "As you move alongside the vehicle you are passing",
   "d": [
-   "While still behind it",
-   "Before you signal",
-   "Never while passing"
+   "While you are still behind the vehicle you will pass",
+   "Before you signal, so you can see the road better",
+   "Never while passing. Use low beams the whole time"
   ],
   "trick": "Low behind, high beside.",
   "official": false,
@@ -3422,9 +3422,9 @@
   "q": "On roads with three or more lanes where trucks can't use the far left lane, a truck wants to pass you in the next lane. You should:",
   "a": "Move into the right-hand lane as soon as you can",
   "d": [
-   "Speed up",
-   "Stay in your lane",
-   "Move to the far left lane"
+   "Speed up so the truck cannot catch you",
+   "Stay in your lane, since you were there first",
+   "Move to the far left lane to stay clear of it"
   ],
   "trick": "Truck passing lane? Move right.",
   "official": false,
@@ -3646,9 +3646,9 @@
   "q": "The 'Dutch reach' means opening the driver's door with:",
   "a": "Your right hand, which makes you shoulder check",
   "d": [
-   "Your left hand quickly",
-   "Your foot",
-   "Both hands"
+   "Your left hand, reaching across your body quickly",
+   "Your foot, pushing the door open from inside",
+   "Both hands, pushing the door wide open at once"
   ],
   "trick": "Far hand opens, eyes look back.",
   "official": false,
@@ -3674,9 +3674,9 @@
   "q": "Parking facing downhill (with or without a curb), turn your front wheels:",
   "a": "Toward the curb or right shoulder",
   "d": [
-   "Toward the road",
-   "Straight ahead",
-   "It does not matter"
+   "Toward the road, so the car rolls away from the curb",
+   "Straight ahead, parallel with the curb",
+   "Any way you like, since it does not matter"
   ],
   "trick": "Down = toward the curb.",
   "official": false,
@@ -3756,11 +3756,11 @@
   "topic": "Parking",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways",
   "q": "To parallel park, look for a space about how long?",
-  "a": "One and a half times the length of your vehicle",
+  "a": "One and a half times your vehicle's length",
   "d": [
-   "Exactly your vehicle's length",
-   "Twice your vehicle's length",
-   "Three times your vehicle's length"
+   "Exactly the length of your vehicle",
+   "Twice the length of your vehicle",
+   "Three times the length of your vehicle"
   ],
   "trick": "One and a half cars.",
   "official": false,
@@ -3772,7 +3772,7 @@
   "sprite": null,
   "set": "T27",
   "why": [
-   "For parallel parking, find a space about one and a half times your vehicle's length.",
+   "One and a half times the length of your vehicle. For parallel parking, find a space about one and a half times your vehicle's length.",
    "Exactly your length is too tight.",
    "The handbook says one and a half times.",
    "Three times is more than you need."
@@ -3784,11 +3784,11 @@
   "topic": "Accessible parking",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways",
   "q": "When may you park in a space for people with disabilities?",
-  "a": "When you display an Accessible Parking Permit that belongs to you or a passenger",
+  "a": "When you display a permit that is yours or a passenger's",
   "d": [
-   "For a few minutes",
-   "After 6 PM",
-   "If no one else is using it"
+   "For a few minutes, if you are only dropping someone off",
+   "After 6 PM, when the lot is mostly empty",
+   "If no one else is using the space at the time"
   ],
   "trick": "Permit + its owner in the car.",
   "official": false,
@@ -3800,7 +3800,7 @@
   "sprite": null,
   "set": "T27",
   "why": [
-   "Only with a valid Accessible Parking Permit, when its holder is the driver or a passenger.",
+   "When you display an Accessible Parking Permit that belongs to you or a passenger. Only with a valid Accessible Parking Permit, when its holder is the driver or a passenger.",
    "A few minutes without a permit is still illegal.",
    "Time of day doesn't matter. You need the permit.",
    "An empty space doesn't make it legal."
@@ -3842,9 +3842,9 @@
   "q": "Once stopped at the roadside, you should:",
   "a": "Turn off your signal and turn on your hazard lights",
   "d": [
-   "Leave your turn signal on",
-   "Turn on your high beams",
-   "Turn off all lights"
+   "Leave your turn signal on so others see you",
+   "Turn on your high beams so you can be seen",
+   "Turn off all your lights to save the battery"
   ],
   "trick": "Signal off, flashers on.",
   "official": false,
@@ -3870,9 +3870,9 @@
   "q": "After parking, you should:",
   "a": "Turn off the engine and lights, remove the key and lock the doors",
   "d": [
-   "Leave it running if it is quick",
-   "Leave children inside with the windows down",
-   "Leave the key in for the next driver"
+   "Leave it running if you will only be a minute",
+   "Leave children inside with the windows rolled down",
+   "Leave the key in the ignition for the next driver"
   ],
   "trick": "Off, out, locked.",
   "official": false,
@@ -3926,9 +3926,9 @@
   "q": "In a freeway acceleration lane, you should:",
   "a": "Signal and speed up to match freeway traffic, then merge smoothly",
   "d": [
-   "Stop and wait for a gap",
-   "Drive slowly and merge at the end",
-   "Merge right away without speeding up"
+   "Stop at the end and wait for a gap in traffic",
+   "Drive slowly and merge at the very end of the lane",
+   "Merge right away without speeding up to match traffic"
   ],
   "trick": "Match their speed, then merge.",
   "official": false,
@@ -3954,9 +3954,9 @@
   "q": "On a freeway, how far ahead should you look?",
   "a": "Where you will be in the next 15 to 20 seconds",
   "d": [
-   "2 to 3 seconds ahead",
-   "Only at the car ahead",
-   "5 metres ahead"
+   "2 to 3 seconds ahead, to the car in front",
+   "Only at the car directly ahead of you",
+   "5 metres ahead, at the road in front of the car"
   ],
   "trick": "Freeway eyes: 15 to 20 seconds out.",
   "official": false,
@@ -3996,7 +3996,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "Don't slow down on the freeway. Slow down once you're in the exit lane.",
+   "Don't slow down on the freeway. Slow down once you are in the exit lane.",
    "Slowing in the freeway lane can cause a rear-end crash.",
    "Slowing on the freeway is dangerous. Wait for the exit lane.",
    "Waiting until the end of the ramp is too late."
@@ -4066,9 +4066,9 @@
   "q": "On a multi-lane freeway, the far left lane is for:",
   "a": "Passing slower traffic. Don't stay there",
   "d": [
-   "Slow drivers",
-   "Trucks",
-   "Cruising at any speed"
+   "Slow drivers who prefer to stay away from trucks",
+   "Trucks and buses only, to keep them off the right lanes",
+   "Cruising at any speed you are comfortable with"
   ],
   "trick": "Left lane is for passing.",
   "official": false,
@@ -4094,9 +4094,9 @@
   "q": "When are provincial highway HOV lanes in effect?",
   "a": "24 hours a day, 7 days a week",
   "d": [
-   "Rush hour only",
-   "Weekdays only",
-   "Daytime only"
+   "Rush hour only, from 6 to 9 AM and 3 to 7 PM",
+   "Weekdays only, from Monday to Friday",
+   "Daytime only, from sunrise until sunset"
   ],
   "trick": "HOV never sleeps.",
   "official": false,
@@ -4206,9 +4206,9 @@
   "q": "Another driver is driving aggressively at you. You should:",
   "a": "Not return aggression. Avoid eye contact and keep away",
   "d": [
-   "Gesture back so they stop",
-   "Follow them to get their plate",
-   "Brake hard in front of them"
+   "Gesture back so that they know you are annoyed",
+   "Follow them to get their plate number",
+   "Brake hard in front of them to make them back off"
   ],
   "trick": "Don't feed it.",
   "official": false,
@@ -4234,9 +4234,9 @@
   "q": "You think another driver is following you. You should:",
   "a": "Drive to a police station or busy public place, not home",
   "d": [
-   "Drive home quickly",
-   "Pull over and talk to them",
-   "Speed up to lose them"
+   "Drive home quickly so you can get out of the car",
+   "Pull over and talk to them to see what they want",
+   "Speed up to lose them on the road"
   ],
   "trick": "Followed? Police or crowds, never home.",
   "official": false,
@@ -4262,9 +4262,9 @@
   "q": "If you feel threatened by another driver, you should:",
   "a": "Stay in your vehicle, lock the doors and call police",
   "d": [
-   "Get out and talk it out",
-   "Chase them",
-   "Roll down your window"
+   "Get out and talk it out face to face",
+   "Chase them to get their licence plate",
+   "Roll down your window and speak to them"
   ],
   "trick": "Lock, stay, call.",
   "official": false,
@@ -4290,9 +4290,9 @@
   "q": "Drowsy-driving collisions tend to happen between:",
   "a": "2 a.m. and 6 a.m., and 2 p.m. and 4 p.m.",
   "d": [
-   "6 a.m. and 9 a.m. only",
-   "Noon and 2 p.m. only",
-   "6 p.m. and 10 p.m. only"
+   "6 a.m. and 9 a.m. only, in the morning rush",
+   "Noon and 2 p.m. only, after lunch",
+   "6 p.m. and 10 p.m. only, in the evening"
   ],
   "trick": "Two to six, two to four.",
   "official": false,
@@ -4347,8 +4347,8 @@
   "a": "Not change lanes, be ready for sudden stops and watch for workers",
   "d": [
    "Change lanes often to find the fastest lane",
-   "Speed up to get through quickly",
-   "Follow closely so no one cuts in"
+   "Speed up to get through the zone quickly",
+   "Follow closely so that no one cuts in ahead of you"
   ],
   "trick": "Work zone: one lane, slow, alert.",
   "official": false,
@@ -4374,9 +4374,9 @@
   "q": "Your lane is blocked and no one is directing traffic. You should:",
   "a": "Yield to the driver coming from the opposite direction",
   "d": [
-   "Go first, you were there first",
-   "Honk and go",
-   "Drive on the shoulder"
+   "Go first, because you got there first",
+   "Honk your horn and drive through",
+   "Drive onto the shoulder to get around it"
   ],
   "trick": "Your lane blocked = you wait.",
   "official": false,
@@ -4512,11 +4512,11 @@
   "topic": "Animals",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
   "q": "If you hit a deer or moose, you should:",
-  "a": "Report it to police or the Ministry of Natural Resources",
+  "a": "Report it to police or the Ministry",
   "d": [
    "Move the injured animal off the road yourself",
-   "Drive away",
-   "Put it in your trunk"
+   "Drive away without stopping",
+   "Put the animal in your trunk"
   ],
   "trick": "Report it. Don't touch it.",
   "official": false,
@@ -4528,7 +4528,7 @@
   "sprite": null,
   "set": "T25",
   "why": [
-   "Report a crash with a deer or moose to police or the Ministry of Natural Resources.",
+   "Report it to police or the Ministry of Natural Resources. Report a crash with a deer or moose to police or the Ministry of Natural Resources.",
    "Don't touch an injured animal. It can hurt you.",
    "You must report it.",
    "Don't take the animal."
@@ -4540,11 +4540,11 @@
   "topic": "Distracted driving",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
   "q": "Stopped at a red light, may you text on a hand-held phone?",
-  "a": "No. It is illegal while driving, including stopped in traffic or at a red light",
+  "a": "No. It is illegal, even at a red light",
   "d": [
-   "Yes, the car is stopped",
-   "Yes, for under a minute",
-   "Yes, if your foot is on the brake"
+   "Yes, because the car is not moving",
+   "Yes, as long as it is for less than a minute",
+   "Yes, if your foot is on the brake pedal"
   ],
   "trick": "Red light still counts as driving.",
   "official": false,
@@ -4556,7 +4556,7 @@
   "sprite": null,
   "set": "T31",
   "why": [
-   "No. Hand-held use is illegal while driving, even stopped at a red light.",
+   "No. It is illegal while driving, including stopped in traffic or at a red light. No. Hand-held use is illegal while driving, even stopped at a red light.",
    "A stopped car in traffic still counts as driving.",
    "There's no time allowance.",
    "Foot on the brake is still driving."
@@ -4570,9 +4570,9 @@
   "q": "When may you use a hand-held phone while driving?",
   "a": "Only to call 911 in an emergency",
   "d": [
-   "To read a short text",
-   "At a red light",
-   "In slow traffic"
+   "To read a short text message",
+   "When stopped at a red light",
+   "When traffic is moving slowly"
   ],
   "trick": "Hand-held only for 911.",
   "official": false,
@@ -4598,9 +4598,9 @@
   "q": "Which is allowed while driving?",
   "a": "A hands-free phone with an earpiece or Bluetooth",
   "d": [
-   "Typing a GPS address by hand",
-   "Watching a video on a dash screen",
-   "Playing on a tablet"
+   "Typing a GPS address into your phone by hand",
+   "Watching a video on a screen on the dash",
+   "Playing a game on a tablet at a red light"
   ],
   "trick": "Hands-free yes, hands-on no.",
   "official": false,
@@ -4640,7 +4640,7 @@
   "sprite": null,
   "set": "T31",
   "why": [
-   "The handbook says texting or browsing makes you about 10 times more likely to crash.",
+   "Texting or browsing makes you about 10 times more likely to crash.",
    "Much worse than 2 times. About 10.",
    "Quick doesn't make it safe.",
    "It raises the risk, not lowers it."
@@ -4680,11 +4680,11 @@
   "topic": "Emergency vehicles",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
   "q": "How can you recognize an emergency vehicle?",
-  "a": "Flashing red or blue lights, a siren or bell, or alternating flashing white high beams",
+  "a": "Flashing red or blue lights, a siren or bell",
   "d": [
-   "Green flashing lights",
-   "Yellow flashing lights only",
-   "Orange triangle on the back"
+   "Green flashing lights on the roof or grille",
+   "Yellow flashing lights only, with no siren",
+   "An orange triangle on the back of the vehicle"
   ],
   "trick": "Red or blue + siren.",
   "official": false,
@@ -4711,8 +4711,8 @@
   "a": "Pull as near as practical to the right edge and stop",
   "d": [
    "Speed up to get out of its way",
-   "Stop right where you are in the lane",
-   "Pull onto the left shoulder"
+   "Stop right where you are, in the lane",
+   "Pull onto the left shoulder and stop there"
   ],
   "trick": "Siren = right and stop.",
   "official": false,
@@ -4766,9 +4766,9 @@
   "q": "You are in an intersection, about to turn, when an emergency vehicle approaches. You should:",
   "a": "Skip the turn, go straight through when safe, then pull right and stop",
   "d": [
-   "Finish your turn quickly",
-   "Stop in the middle of the intersection",
-   "Back up out of the intersection"
+   "Finish your turn quickly so you are out of the way",
+   "Stop in the middle of the intersection until it passes",
+   "Back up out of the intersection to give it room"
   ],
   "trick": "Abandon the turn, clear the box.",
   "official": false,
@@ -4836,7 +4836,7 @@
   "sprite": null,
   "set": "T26",
   "why": [
-   "A flashing green light means a volunteer firefighter on a call. Yield to them.",
+   "A flashing green light is a volunteer firefighter on a call. Yield to them.",
    "It's allowed by law. Yield to it.",
    "Pull over safely and let them by.",
    "Never follow an emergency responder closely."
@@ -4850,9 +4850,9 @@
   "q": "Approaching an emergency vehicle stopped with lights flashing, in your direction, on a road with two or more lanes your way, you must:",
   "a": "Slow down, go with caution and move over a lane if safe",
   "d": [
-   "Keep your speed and pass close",
-   "Stop beside it",
-   "Speed up to get past"
+   "Keep your speed and pass it as closely as you like",
+   "Stop beside it and wait until it leaves",
+   "Speed up so that you get past it quickly"
   ],
   "trick": "Slow down, move over.",
   "official": false,
@@ -4934,9 +4934,9 @@
   "q": "Why should you not drive on or block the shoulder of a freeway?",
   "a": "Emergency vehicles use it when lanes are blocked",
   "d": [
-   "It is only for trucks",
-   "It is always under construction",
-   "It is a passing lane"
+   "It is for trucks only, never for cars",
+   "It is always being used for road construction",
+   "It is an extra passing lane when traffic is heavy"
   ],
   "trick": "Shoulder = emergency lane.",
   "official": false,
@@ -4960,11 +4960,11 @@
   "topic": "Night driving",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
   "q": "'Overdriving your headlights' means:",
-  "a": "Driving so fast your stopping distance is farther than your headlights let you see",
+  "a": "Driving too fast to stop within your headlight range",
   "d": [
-   "Using high beams in the city",
-   "Driving with one headlight",
-   "Leaving headlights on after parking"
+   "Using high beams on well-lit city streets",
+   "Driving with only one headlight turned on",
+   "Leaving your headlights on after you have parked"
   ],
   "trick": "Can't stop within what you can see.",
   "official": false,
@@ -4976,7 +4976,7 @@
   "sprite": null,
   "set": "T28",
   "why": [
-   "Overdriving your headlights: going so fast you can't stop within the distance your lights show.",
+   "Driving so fast your stopping distance is farther than your headlights let you see. Overdriving your headlights: going so fast you can't stop within the distance your lights show.",
    "High beams in the city is a different issue.",
    "One headlight is a different issue.",
    "Leaving lights on after parking is a different issue."
@@ -4990,9 +4990,9 @@
   "q": "An oncoming car has bright headlights at night. You should look:",
   "a": "Up, beyond and slightly to the right of the oncoming lights",
   "d": [
-   "Straight at the lights",
-   "At the centre line",
-   "Down at your dashboard"
+   "Straight at the oncoming lights to see the road",
+   "At the centre line, right between the two cars",
+   "Down at your dashboard until the car has passed"
   ],
   "trick": "Look right of the glare.",
   "official": false,
@@ -5018,9 +5018,9 @@
   "q": "Entering a tunnel on a bright day, you should:",
   "a": "Slow down, remove sunglasses and turn on headlights",
   "d": [
-   "Speed up to get through",
-   "Put on sunglasses",
-   "Turn on high beams and hazards"
+   "Speed up to get through the tunnel quickly",
+   "Put on your sunglasses so the light is easier on your eyes",
+   "Turn on high beams and hazards so others can see you"
   ],
   "trick": "Tunnel: shades off, lights on.",
   "official": false,
@@ -5093,18 +5093,18 @@
    "Following tail lights can lead you into trouble.",
    "The left shoulder isn't the guide."
   ],
-  "hs": "Driving at night and in bad weather"
+  "hs": "Driving at night and in bad weather > Fog > Tips for driving safely in fog > DO :"
  },
  {
   "sec": "rules",
   "topic": "Fog",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
   "q": "The fog is too thick to keep going. You should:",
-  "a": "Pull completely off the road into a safe area, with hazard lights and low beams on",
+  "a": "Pull completely off the road, with hazards and low beams on",
   "d": [
-   "Stop in your lane with hazards on",
-   "Speed up to get out of it",
-   "Follow the car ahead closely"
+   "Stop in your lane with your hazards on",
+   "Speed up to get out of the fog quickly",
+   "Follow the tail lights of the car ahead closely"
   ],
   "trick": "Never stop on the road in fog.",
   "official": false,
@@ -5116,12 +5116,12 @@
   "sprite": null,
   "set": "T28",
   "why": [
-   "Pull fully off the road somewhere safe, with hazard lights and low beams on.",
+   "Pull completely off the road into a safe area, with hazard lights and low beams on. Pull fully off the road somewhere safe, with hazard lights and low beams on.",
    "Stopping on the road can get you hit.",
    "Speeding up in fog is dangerous.",
    "Following closely leaves no room to stop."
   ],
-  "hs": "Driving at night and in bad weather"
+  "hs": "Driving at night and in bad weather > Fog > Tips for driving safely in fog > DO :"
  },
  {
   "sec": "rules",
@@ -5130,9 +5130,9 @@
   "q": "The fog seems to be clearing. You should:",
   "a": "Not speed up suddenly. You could drive back into fog",
   "d": [
-   "Speed up right away",
-   "Switch to high beams",
-   "Pass slow vehicles"
+   "Speed up right away to make up lost time",
+   "Switch to your high beams to see farther",
+   "Pass the slow vehicles while the road is clear"
   ],
   "trick": "Fog comes back. Stay slow.",
   "official": false,
@@ -5149,7 +5149,7 @@
    "High beams still bounce off fog.",
    "Passing in patchy fog is dangerous."
   ],
-  "hs": "Driving at night and in bad weather"
+  "hs": "Driving at night and in bad weather > Fog > Tips for driving safely in fog > Don’t :"
  },
  {
   "sec": "rules",
@@ -5242,9 +5242,9 @@
   "q": "Most skids happen because of:",
   "a": "Driving too fast for road conditions",
   "d": [
-   "Bald spare tires",
-   "Driving too slowly",
-   "Using the parking brake"
+   "Bald spare tires in the trunk",
+   "Driving too slowly for the road",
+   "Using the parking brake too often"
   ],
   "trick": "Too fast for the road.",
   "official": false,
@@ -5270,9 +5270,9 @@
   "q": "With anti-lock brakes (ABS) in an emergency stop, you should:",
   "a": "Press the brake hard and let the system work",
   "d": [
-   "Pump the brakes",
-   "Release the pedal when it pulses",
-   "Shift to neutral and coast"
+   "Pump the brakes quickly and repeatedly",
+   "Release the pedal as soon as it pulses",
+   "Shift to neutral and let the car coast"
   ],
   "trick": "ABS: stomp and steer.",
   "official": false,
@@ -5298,9 +5298,9 @@
   "q": "Do anti-lock brakes shorten your stopping distance?",
   "a": "You should not expect them to",
   "d": [
-   "Yes, by half",
-   "Yes, always",
-   "Only on ice"
+   "Yes, they cut your stopping distance by half",
+   "Yes, they always shorten it on every road",
+   "Only on ice, where the wheels slide the most"
   ],
   "trick": "ABS = steering control, not shorter stops.",
   "official": false,
@@ -5326,9 +5326,9 @@
   "q": "In threshold braking (no ABS), when a wheel starts to lock you should:",
   "a": "Ease off the pedal slightly, then press again",
   "d": [
-   "Pump the brakes fast",
-   "Release the brake completely",
-   "Pull the parking brake"
+   "Pump the brakes fast and hard",
+   "Release the brake completely and wait",
+   "Pull the parking brake to slow the car"
   ],
   "trick": "Brake to the edge, ease, repeat. No pumping.",
   "official": false,
@@ -5410,9 +5410,9 @@
   "q": "Which parts of the road freeze first?",
   "a": "Shaded areas, bridges and overpasses",
   "d": [
-   "Sunny straight roads",
-   "Intersections in the city",
-   "Gravel shoulders only"
+   "Sunny, straight stretches of road",
+   "Intersections in the city centre",
+   "Gravel shoulders at the roadside"
   ],
   "trick": "Bridges freeze first.",
   "official": false,
@@ -5464,11 +5464,11 @@
   "topic": "Snow and ice",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
   "q": "You are stranded in a severe winter storm. You should:",
-  "a": "Stay with your vehicle, open a window slightly, and run the motor sparingly",
+  "a": "Stay with your car and run the motor sparingly",
   "d": [
-   "Walk to find help",
-   "Run the engine with windows shut",
-   "Turn off all lights"
+   "Walk to find help, even in the storm",
+   "Run the engine all the time with the windows shut",
+   "Turn off all your lights and sleep to save fuel"
   ],
   "trick": "Stay put, crack a window.",
   "official": false,
@@ -5485,7 +5485,7 @@
    "Engine on with windows shut can poison you with exhaust.",
    "Lights help rescuers see you."
   ],
-  "hs": "Driving at night and in bad weather"
+  "hs": "Driving at night and in bad weather > Whiteouts > Tips for driving in blowing snow and whiteout conditions > REMEMBER :"
  },
  {
   "sec": "rules",
@@ -5576,11 +5576,11 @@
   "topic": "Emergencies",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies",
   "q": "Pumping the brakes did not work. Next, you should:",
-  "a": "Apply the parking brake gently but firmly, holding the release button",
+  "a": "Apply the parking brake gently but firmly",
   "d": [
-   "Pull the parking brake as hard as you can",
-   "Shift into reverse",
-   "Open the door and drag your foot"
+   "Pull the parking brake as hard as you can right away",
+   "Shift into reverse to slow the car down",
+   "Open the door and drag your foot on the road"
   ],
   "trick": "Parking brake, gently.",
   "official": false,
@@ -5606,9 +5606,9 @@
   "q": "Your gas pedal sticks. First, you should:",
   "a": "Try to lift it by slipping your foot under it",
   "d": [
-   "Reach down with your hand",
-   "Turn off the engine at speed",
-   "Pump the brakes"
+   "Reach down with your hand and pull it up",
+   "Turn off the engine while you are at speed",
+   "Pump the brakes quickly until it frees itself"
   ],
   "trick": "Foot under the pedal, never hands.",
   "official": false,
@@ -5688,11 +5688,11 @@
   "topic": "Emergencies",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies",
   "q": "Your right wheels drop off the pavement. You should:",
-  "a": "Grip the wheel, ease off the gas, avoid heavy braking, then steer back when in control",
+  "a": "Grip the wheel, ease off the gas, then steer back slowly",
   "d": [
-   "Brake hard and steer back right away",
-   "Speed up to get back on",
-   "Turn sharply back onto the road"
+   "Brake hard and steer back onto the road right away",
+   "Speed up so you can get back on the pavement",
+   "Turn the wheel sharply to get back onto the road"
   ],
   "trick": "Off gas, steady, then ease back.",
   "official": false,
@@ -5704,7 +5704,7 @@
   "sprite": null,
   "set": "T30",
   "why": [
-   "Hold the wheel, ease off the gas, don't brake hard, and steer back once in control.",
+   "Grip the wheel, ease off the gas, avoid heavy braking, then steer back when in control. Hold the wheel, ease off the gas, don't brake hard, and steer back once in control.",
    "Braking hard and jerking back can make you lose control.",
    "Speeding up is dangerous.",
    "A sharp turn back can send you across the road."
@@ -5716,11 +5716,11 @@
   "topic": "Emergencies",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies",
   "q": "A tire blows out. You should:",
-  "a": "Take your foot off the gas and steer firmly where you want to go",
+  "a": "Ease off the gas and steer firmly where you want to go",
   "d": [
-   "Brake hard right away",
-   "Speed up to keep control",
-   "Let go of the wheel"
+   "Brake hard right away to stop the car quickly",
+   "Speed up so you can keep control of the car",
+   "Let go of the wheel and let the car settle itself"
   ],
   "trick": "Off gas, steer firm.",
   "official": false,
@@ -5772,11 +5772,11 @@
   "topic": "Collisions",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies",
   "q": "In a collision with injuries, and no danger of fire, you should:",
-  "a": "Leave injured people where they are until trained help arrives",
+  "a": "Leave them where they are until help arrives",
   "d": [
-   "Move them into your car",
-   "Help them walk to the side",
-   "Drive them to hospital yourself"
+   "Move them into your car and drive away",
+   "Help them walk to the side of the road",
+   "Drive them to the hospital yourself right away"
   ],
   "trick": "Don't move the injured.",
   "official": false,
@@ -5828,11 +5828,11 @@
   "topic": "Collisions",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies",
   "q": "If damage is under $5,000 and no one is hurt, you must still:",
-  "a": "Exchange information with anyone whose vehicle was damaged",
+  "a": "Exchange information with the other driver",
   "d": [
-   "Report it to police within 24 hours",
-   "Pay the other driver on the spot",
-   "Do nothing"
+   "Report it to the police within 24 hours",
+   "Pay the other driver on the spot in cash",
+   "Do nothing, since no one was hurt"
   ],
   "trick": "Under 5K: swap info.",
   "official": false,
@@ -5884,11 +5884,11 @@
   "topic": "Collisions",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies",
   "q": "Every driver involved in a collision must:",
-  "a": "Stay at the scene, or return right away, and give all possible help",
+  "a": "Stay at the scene and give all possible help",
   "d": [
-   "Leave if they think it is not their fault",
+   "Leave if they think the crash was not their fault",
    "Leave if no one is hurt",
-   "Wait in their car only"
+   "Wait in their car and let the police find them"
   ],
   "trick": "Never leave the scene.",
   "official": false,
@@ -5900,7 +5900,7 @@
   "sprite": null,
   "set": "T30",
   "why": [
-   "Every driver in a collision must stay at the scene, or go back right away, and help.",
+   "Stay at the scene, or return right away, and give all possible help. Every driver in a collision must stay at the scene, or go back right away, and help.",
    "Fault doesn't matter. You must stay.",
    "No injuries doesn't mean you can leave.",
    "You must give all possible help, not just sit."
@@ -6148,7 +6148,7 @@
   "desc": null,
   "id": "R220",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6176,7 +6176,7 @@
   "desc": null,
   "id": "R221",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6204,7 +6204,7 @@
   "desc": null,
   "id": "R222",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6232,7 +6232,7 @@
   "desc": null,
   "id": "R223",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6260,7 +6260,7 @@
   "desc": null,
   "id": "R224",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6288,7 +6288,7 @@
   "desc": null,
   "id": "R225",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6316,7 +6316,7 @@
   "desc": null,
   "id": "R226",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6344,7 +6344,7 @@
   "desc": null,
   "id": "R227",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6372,7 +6372,7 @@
   "desc": null,
   "id": "R228",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6400,7 +6400,7 @@
   "desc": null,
   "id": "R229",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6428,7 +6428,7 @@
   "desc": null,
   "id": "R230",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6456,7 +6456,7 @@
   "desc": null,
   "id": "R231",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6484,7 +6484,7 @@
   "desc": null,
   "id": "R232",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T32",
   "why": [
@@ -6512,7 +6512,7 @@
   "desc": null,
   "id": "R233",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T33",
   "why": [
@@ -6540,9 +6540,9 @@
   "desc": null,
   "id": "R234",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "Drivers 21 and under must have a BAC of zero.",
    "Not under .05. Zero.",
@@ -6568,9 +6568,9 @@
   "desc": null,
   "id": "R235",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "A G1 driver's BAC must be zero.",
    "Not under .05. Zero.",
@@ -6596,16 +6596,16 @@
   "desc": null,
   "id": "R236",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "A driver 21 or under with any alcohol gets a 24-hour roadside suspension.",
    "Three days is the first warn range suspension.",
    "Seven days is not this rule. It's 24 hours.",
    "Ninety days is for over .08. This is 24 hours."
   ],
-  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers"
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration ( BAC ) for novice and young drivers"
  },
  {
   "sec": "rules",
@@ -6624,9 +6624,9 @@
   "desc": null,
   "id": "R237",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "Over .08 or refusing a breath test: an immediate 90-day suspension.",
    "Three days is the first warn range suspension.",
@@ -6652,9 +6652,9 @@
   "desc": null,
   "id": "R238",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "The warn range is a BAC of .05 to .08.",
    "The warn range is .05 to .08.",
@@ -6680,16 +6680,16 @@
   "desc": null,
   "id": "R239",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "A first warn range result means a three-day roadside suspension.",
    "Twenty-four hours is the young driver rule.",
    "Seven days is the second time.",
    "Thirty days is not this rule. It's three days."
   ],
-  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers"
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration ( BAC ) for novice and young drivers"
  },
  {
   "sec": "rules",
@@ -6708,9 +6708,9 @@
   "desc": null,
   "id": "R240",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "A first Criminal Code conviction means a one-year licence suspension.",
    "Thirty days is far too short. It's one year.",
@@ -6726,9 +6726,9 @@
   "q": "Can you be charged with impaired driving if your car is not moving?",
   "a": "Yes, if you are impaired behind the wheel",
   "d": [
-   "No, only while driving",
+   "No, only while the car is being driven",
    "Only if the engine is running",
-   "Only on a highway"
+   "Only if you are on a highway"
   ],
   "trick": "Behind the wheel counts.",
   "official": false,
@@ -6736,9 +6736,9 @@
   "desc": null,
   "id": "R241",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "Yes. Being impaired behind the wheel counts, even if the car isn't moving.",
    "You can be charged even when not moving.",
@@ -6754,9 +6754,9 @@
   "q": "Mixing drugs (even prescription) with any amount of alcohol:",
   "a": "Can have dangerous effects, even days after taking the drug",
   "d": [
-   "Is safe if the drug is prescribed",
-   "Cancels out the alcohol",
-   "Only matters for truck drivers"
+   "Is safe, as long as the drug was prescribed to you",
+   "Cancels out the effects of the alcohol",
+   "Only matters for truck drivers and bus drivers"
   ],
   "trick": "Drugs + any alcohol = danger.",
   "official": false,
@@ -6764,9 +6764,9 @@
   "desc": null,
   "id": "R242",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T33",
+  "set": "T35",
   "why": [
    "Drugs, even prescribed, mixed with any alcohol can be dangerous, even days later.",
    "A prescription doesn't make it safe with alcohol.",
@@ -6801,7 +6801,7 @@
    "Sixty days is for nine demerit points.",
    "One year is not the rule. It's 30 days."
   ],
-  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers"
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration ( BAC ) for novice and young drivers"
  },
  {
   "sec": "rules",
@@ -6820,7 +6820,7 @@
   "desc": null,
   "id": "R244",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T33",
   "why": [
@@ -6829,7 +6829,7 @@
    "Thirty days is not the rule. It's seven days.",
    "One year is not the rule. It's seven days."
   ],
-  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration (BAC) for novice and young drivers"
+  "hs": "Other ways to lose your licence > Zero Blood-Alcohol Concentration ( BAC ) for novice and young drivers"
  },
  {
   "sec": "rules",
@@ -6848,7 +6848,7 @@
   "desc": null,
   "id": "R245",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T33",
   "why": [
@@ -6864,11 +6864,11 @@
   "topic": "Speed",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
   "q": "Which counts as aggressive driving with strong sanctions?",
-  "a": "Driving 40 km/h or more over the limit on a road with a limit under 80 km/h",
+  "a": "Going 40 km/h or more over a limit under 80",
   "d": [
-   "Driving 10 km/h over the limit",
-   "Driving at the limit in the left lane",
-   "Using cruise control"
+   "Driving 10 km/h over the limit on any road",
+   "Driving at the limit in the left lane of a freeway",
+   "Using cruise control on a highway for a long trip"
   ],
   "trick": "40 over (under-80 road) or 50 over = stunt-level.",
   "official": false,
@@ -7174,9 +7174,9 @@
   "q": "Which is a G1 rule?",
   "a": "Each person in the vehicle must have a working seatbelt",
   "d": [
-   "You may drive alone in daylight",
-   "You may drive on any highway",
-   "You may have a BAC under .05"
+   "You may drive alone in daylight hours only",
+   "You may drive on any highway, including 400-series roads",
+   "You may have a blood alcohol level under .05"
   ],
   "trick": "Belt for everyone.",
   "official": false,
@@ -7342,9 +7342,9 @@
   "q": "During a road test, may you use driving aids like cruise control, a back-up camera or automatic parking?",
   "a": "No. Driving aids may not be used on a road test",
   "d": [
-   "Yes, all of them",
-   "Only the back-up camera",
-   "Only cruise control on highways"
+   "Yes, all of them are allowed on a road test",
+   "Only the back-up camera is allowed",
+   "Only cruise control, and only on highways"
   ],
   "trick": "Road test = no driving aids.",
   "official": false,
@@ -7452,11 +7452,11 @@
   "topic": "Insurance",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/vehicle-insurance-and-registration",
   "q": "In Ontario, vehicle insurance is:",
-  "a": "Required for every registered vehicle",
+  "a": "Required on every registered vehicle",
   "d": [
-   "Optional",
-   "Only for new cars",
-   "Only for drivers under 25"
+   "Optional for most drivers",
+   "Only needed for new cars",
+   "Only for drivers under age 25"
   ],
   "trick": "Insurance = the law.",
   "official": false,
@@ -7620,11 +7620,11 @@
   "topic": "Towing",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/towing",
   "q": "A truck passes you while you tow a trailer and the wind pushes your trailer. You should:",
-  "a": "Not brake. Steer back into position. A slight speed-up may help",
+  "a": "Not brake. Steer back into position slowly",
   "d": [
-   "Brake hard",
-   "Steer sharply the other way",
-   "Stop on the road"
+   "Brake hard to slow the trailer down",
+   "Steer sharply the other way to correct it",
+   "Stop on the road until the truck has passed"
   ],
   "trick": "Sway? No brakes, steer smooth.",
   "official": false,
@@ -7636,7 +7636,7 @@
   "sprite": null,
   "set": "T34",
   "why": [
-   "If wind pushes your trailer, don't brake. Steer back into place. A little more speed may help.",
+   "Not brake. Steer back into position. A slight speed-up may help. If wind pushes your trailer, don't brake. Steer back into place. A little more speed may help.",
    "Braking hard can make the sway worse.",
    "Sharp steering can make it worse.",
    "Stopping on the road is dangerous."
@@ -7736,7 +7736,7 @@
   "topic": "Key signs",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "School zone: slow down, take extra care and watch for children",
+  "a": "School zone",
   "d": [
    "Pedestrian crossover ahead",
    "Hiking trail crossing",
@@ -7756,23 +7756,23 @@
   ],
   "set": "T01",
   "why": [
-   "The five-sided school zone sign means slow down, take care and watch for children.",
+   "School zone. slow down, take extra care and watch for children",
    "A pedestrian crossover sign shows an X.",
    "It's a school zone, not a trail.",
    "It's a school zone, and speed limits apply."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Key signs",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Yield: let traffic in or near the intersection go first",
+  "a": "Yield, let other traffic go first",
   "d": [
-   "Stop for 3 seconds then go",
-   "Merge without slowing",
-   "Do not enter"
+   "Stop for 3 seconds, then go ahead",
+   "Merge without slowing down",
+   "Do not enter this road"
   ],
   "trick": "Point down = back down.",
   "official": false,
@@ -7800,7 +7800,7 @@
   "topic": "Key signs",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Railway tracks cross the road: slow down, look both ways, be ready to stop",
+  "a": "Railway tracks cross the road",
   "d": [
    "Intersection of two roads ahead",
    "Road closed",
@@ -7820,7 +7820,7 @@
   ],
   "set": "T01",
   "why": [
-   "The X-shaped sign marks a railway crossing. Slow down, look both ways, be ready to stop.",
+   "Railway tracks cross the road. slow down, look both ways, be ready to stop",
    "It means railway tracks, not a road crossing.",
    "It doesn't mean the road is closed.",
    "It marks tracks, not a pedestrian rule."
@@ -7832,7 +7832,7 @@
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Official bicycle route: watch for cyclists and share the road",
+  "a": "Official bicycle route",
   "d": [
    "Bicycles are not allowed",
    "Bicycle shop ahead",
@@ -7852,22 +7852,22 @@
   ],
   "set": "T02",
   "why": [
-   "A green circle around a bicycle marks a bicycle route. Share the road.",
+   "Official bicycle route. watch for cyclists and share the road",
    "Green means allowed. Red slash means not allowed.",
    "It marks a route, not a shop.",
    "It marks a road route, not the sidewalk."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "You may park between the signs during the times shown",
+  "a": "Parking allowed at the times shown",
   "d": [
    "No parking at the times shown",
-   "Paid parking only",
+   "Paid parking only, pay at the meter",
    "Parking for permit holders only"
   ],
   "trick": "Green P = you may park.",
@@ -7889,7 +7889,7 @@
    "Nothing on it says pay.",
    "Nothing on it says permit."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -7921,7 +7921,7 @@
    "It marks road use, not rentals.",
    "It doesn't close the road."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -7960,11 +7960,11 @@
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "No stopping between the signs, not even for a moment",
+  "a": "No stopping at all between the signs",
   "d": [
    "No parking, but you may load passengers",
-   "No standing",
-   "Stop sign ahead"
+   "No standing between the signs",
+   "Stop sign ahead, at the next corner"
   ],
   "trick": "Stop = nothing.",
   "official": false,
@@ -7980,23 +7980,23 @@
   ],
   "set": "T02",
   "why": [
-   "A slash over a stop shape means no stopping at all between the signs.",
+   "No stopping between the signs, not even for a moment. A slash over a stop shape means no stopping at all between the signs.",
    "You may not stop even to load people.",
    "No stopping is stricter than no standing.",
    "It's a ban sign, not a warning."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "No standing: you may stop only to load or unload passengers",
+  "a": "No standing. Only stop for passengers",
   "d": [
    "No stopping at any time",
    "You may stop to load passengers or merchandise",
-   "No pedestrians"
+   "No pedestrians allowed"
   ],
   "trick": "Stand = people.",
   "official": false,
@@ -8017,14 +8017,14 @@
    "Merchandise is the no parking rule. No standing is passengers only.",
    "It's about vehicles, not pedestrians."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "No parking: you may stop only to load or unload passengers or merchandise",
+  "a": "No parking",
   "d": [
    "No stopping at all",
    "You may stop only to load passengers",
@@ -8049,18 +8049,18 @@
    "You may load goods too, not just passengers.",
    "A red slash means not allowed."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Do not turn left at the intersection",
+  "a": "No left turn at the intersection",
   "d": [
-   "Left lane ends",
-   "Sharp left curve ahead",
-   "Left turn only"
+   "Left lane ends ahead of you",
+   "Sharp left curve ahead of you",
+   "Left turn only at the intersection"
   ],
   "trick": "Slash over the move = don't do it.",
   "official": false,
@@ -8076,12 +8076,12 @@
   ],
   "set": "T02",
   "why": [
-   "A slash over a left arrow means no left turn at this intersection.",
+   "Do not turn left at the intersection. A slash over a left arrow means no left turn at this intersection.",
    "Lane ending signs are yellow warnings.",
    "Curve signs are yellow diamonds.",
    "A slash means you may not."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8090,9 +8090,9 @@
   "q": "What does this sign mean?",
   "a": "Do not drive through the intersection",
   "d": [
-   "One-way road",
-   "Do not stop",
-   "Straight ahead only"
+   "One-way road ahead",
+   "Do not stop in the intersection",
+   "Straight ahead only, no turns"
   ],
   "trick": "Slash over straight = no straight.",
   "official": false,
@@ -8113,7 +8113,7 @@
    "It's about driving straight, not stopping.",
    "The slash means the opposite: not straight."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8145,7 +8145,7 @@
    "Winding roads are yellow warnings.",
    "The slash means not allowed."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8177,7 +8177,7 @@
    "The slash means not allowed.",
    "It's a turn rule, not a light warning."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8209,18 +8209,18 @@
    "Times on the sign mean only then.",
    "It's about turning, not a lane."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Parking only for vehicles showing a valid Accessible Parking Permit",
+  "a": "Accessible permit parking only",
   "d": [
-   "No parking for anyone",
-   "Hospital parking ahead",
-   "Wheelchair crossing ahead"
+   "No parking for anyone at any time",
+   "Hospital parking just ahead",
+   "Wheelchair crossing just ahead"
   ],
   "trick": "Blue chair + permit = permit holders only.",
   "official": false,
@@ -8236,12 +8236,12 @@
   ],
   "set": "T03",
   "why": [
-   "Only vehicles with a valid Accessible Parking Permit may park here.",
+   "Parking only for vehicles showing a valid Accessible Parking Permit. Only vehicles with a valid Accessible Parking Permit may park here.",
    "Permit holders may park.",
    "It's a parking rule, not a hospital.",
    "It's about parking."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8250,8 +8250,8 @@
   "q": "What does this sign mean?",
   "a": "No bicycles allowed on this road",
   "d": [
-   "Bicycle route",
-   "Bike lane ahead",
+   "Bicycle route ahead",
+   "Bike lane ahead of you",
    "Bicycle crossing ahead"
   ],
   "trick": "Red slash = not allowed.",
@@ -8273,7 +8273,7 @@
    "A slash means not allowed.",
    "A slash means not allowed."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8305,17 +8305,17 @@
    "School zone signs are five-sided.",
    "A slash means not allowed."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Keep to the right of the traffic island",
+  "a": "Keep right of the island",
   "d": [
    "Road forks ahead",
-   "Winding road",
+   "Winding road ahead",
    "Pass on either side"
   ],
   "trick": "Arrow shows your side.",
@@ -8337,7 +8337,7 @@
    "Winding roads are yellow warnings.",
    "The arrow shows one side only."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8369,7 +8369,7 @@
    "Curve advisories are yellow.",
    "It's not a distance sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8401,14 +8401,14 @@
    "Two-way traffic is a different sign.",
    "It's not a car pool sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Slow traffic on multi-lane roads must keep right",
+  "a": "Slow traffic keeps right",
   "d": [
    "Trucks must use the right lane",
    "Right lane ends",
@@ -8433,14 +8433,14 @@
    "It doesn't say a lane ends.",
    "Passing is done on the left."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Special pedestrian risk area. Traffic fines are increased here",
+  "a": "Special pedestrian risk area",
   "d": [
    "School zone, 40 km/h",
    "Construction zone",
@@ -8460,22 +8460,22 @@
   ],
   "set": "T03",
   "why": [
-   "A community safety zone: higher pedestrian risk, and traffic fines are increased.",
+   "Special pedestrian risk area. Traffic fines are increased here",
    "School zone signs are five-sided.",
    "Construction signs are orange.",
    "It's about fines in a safety zone, not horns."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Lower speed limit in the school zone when the yellow lights are flashing",
+  "a": "Lower speed when the yellow lights flash",
   "d": [
-   "Minimum speed 40 at all times",
-   "Stop when the lights flash",
+   "Minimum speed of 40 at all times",
+   "Stop whenever the lights flash",
    "School bus stop ahead"
   ],
   "trick": "Lights flashing = 40 applies.",
@@ -8492,23 +8492,23 @@
   ],
   "set": "T03",
   "why": [
-   "The lower school zone speed limit applies when the yellow lights are flashing.",
+   "Lower speed limit in the school zone when the yellow lights are flashing. The lower school zone speed limit applies when the yellow lights are flashing.",
    "It's a maximum, and only when the lights flash.",
    "Flashing lights mean slow to the limit, not stop.",
    "It's a speed sign, not a bus stop."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Stop for a school bus when its signals are flashing",
+  "a": "Stop for a school bus with signals on",
   "d": [
-   "School bus loading zone",
+   "School bus loading zone ahead",
    "School bus route ahead",
-   "Buses only"
+   "Buses only, no cars"
   ],
   "trick": "Signals flashing = stop.",
   "official": false,
@@ -8529,14 +8529,14 @@
    "It's a stopping rule, not a route sign.",
    "It doesn't make a bus lane."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "On a multi-lane road with no median, traffic from both directions must stop for a school bus with signals flashing",
+  "a": "No median: both directions stop",
   "d": [
    "Only traffic behind the bus must stop",
    "School buses may use both lanes",
@@ -8556,19 +8556,19 @@
   ],
   "set": "T03",
   "why": [
-   "On a multi-lane road with no median, traffic both ways must stop for a school bus with signals flashing.",
+   "Both directions stop for a school bus, no median. On a multi-lane road with no median, traffic both ways must stop for a school bus with signals flashing.",
    "Oncoming traffic must stop too here.",
    "It's about stopping, not bus lanes.",
    "It's not a turning warning."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Lane directions: lane 1 must turn left, lane 2 left or straight, lane 3 must turn right",
+  "a": "Lane directions",
   "d": [
    "Exits 1, 2 and 3 ahead",
    "Choose any lane",
@@ -8588,19 +8588,19 @@
   ],
   "set": "T03",
   "why": [
-   "Each arrow shows what that lane must do: 1 turns left, 2 goes left or straight, 3 turns right.",
+   "Lane directions. lane 1 must turn left, lane 2 left or straight, lane 3 must turn right",
    "The numbers are lanes, not exits.",
    "You must follow each lane's arrow.",
    "It doesn't close lanes."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Traffic may travel in one direction only",
+  "a": "One-way traffic",
   "d": [
    "Detour ahead",
    "Turn right only",
@@ -8620,19 +8620,19 @@
   ],
   "set": "T04",
   "why": [
-   "A long arrow sign means traffic goes one way only.",
+   "Traffic may travel in one direction only. A long arrow sign means traffic goes one way only.",
    "Detour signs are orange.",
    "It doesn't force a turn.",
    "Keep right shows an island."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Pedestrian crossover: be ready to stop and yield to pedestrians",
+  "a": "Pedestrian crossover",
   "d": [
    "Railway crossing ahead",
    "Intersection ahead, no passing",
@@ -8652,23 +8652,23 @@
   ],
   "set": "T04",
   "why": [
-   "A pedestrian crossover. Be ready to stop and yield to pedestrians.",
+   "Pedestrian crossover. be ready to stop and yield to pedestrians",
    "Railway signs are white X-shaped with red outline, no word.",
    "It's for people crossing, not just an intersection.",
    "Drivers yield to pedestrians here."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Centre lane is only for two-way left turns",
+  "a": "Centre lane for left turns only",
   "d": [
-   "Two-way traffic ahead",
-   "Roundabout ahead",
-   "U-turns allowed"
+   "Two-way traffic ahead of you",
+   "Roundabout ahead of you",
+   "U-turns allowed in this lane"
   ],
   "trick": "Two left arrows facing away = shared left-turn lane.",
   "official": false,
@@ -8684,23 +8684,23 @@
   ],
   "set": "T04",
   "why": [
-   "The centre lane is only for left turns, from both directions.",
+   "Centre lane is only for two-way left turns. The centre lane is only for left turns, from both directions.",
    "Two-way traffic warnings are yellow.",
    "Roundabout signs show arrows in a circle.",
    "It's for left turns, not U-turns."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Curb area reserved for permit vehicles picking up or dropping off passengers with disabilities",
+  "a": "Accessible pick-up and drop-off curb",
   "d": [
    "No standing for anyone at any time",
    "Accessible parking for 2 hours",
-   "Wheelchair ramp ahead"
+   "Wheelchair ramp just ahead"
   ],
   "trick": "Blue chair = permit holders only.",
   "official": false,
@@ -8716,22 +8716,22 @@
   ],
   "set": "T04",
   "why": [
-   "The curb is for permit vehicles picking up or dropping off people with disabilities.",
+   "Curb area for accessible pick-up and drop-off. Curb area reserved for permit vehicles picking up or dropping off passengers with disabilities. The curb is for permit vehicles picking up or dropping off people with disabilities.",
    "Permit vehicles may stop.",
    "There's no time limit on it.",
    "It's a curb rule, not a ramp."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Lane reserved for certain vehicles (buses, taxis, carpools, bicycles), all the time or at set hours",
+  "a": "Lane for buses, taxis and carpools",
   "d": [
-   "Lane closed for repairs",
-   "Truck route",
+   "Lane closed for road repairs",
+   "Truck route only, no cars",
    "Parking lane during rush hour"
   ],
   "trick": "Diamond = reserved lane.",
@@ -8748,23 +8748,23 @@
   ],
   "set": "T04",
   "why": [
-   "A diamond marks a reserved lane for certain vehicles, all the time or at set hours.",
+   "Lane reserved for buses, taxis and carpools. Lane reserved for certain vehicles (buses, taxis, carpools, bicycles), all the time or at set hours. A diamond marks a reserved lane for certain vehicles, all the time or at set hours.",
    "It's not closed. It's reserved.",
    "It doesn't name trucks.",
    "It's a reserved lane, not parking."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Keep right except when passing on two-lane sections with passing or climbing lanes",
+  "a": "Keep right except when passing",
   "d": [
-   "Road forks ahead",
-   "Right lane ends",
-   "Exit ahead"
+   "Road forks ahead of you",
+   "Right lane ends ahead",
+   "Exit ahead on the right"
   ],
   "trick": "Climbing lane: slow traffic right.",
   "official": false,
@@ -8780,22 +8780,22 @@
   ],
   "set": "T04",
   "why": [
-   "Keep right except to pass where there are passing or climbing lanes.",
+   "Keep right except when passing on two-lane sections with passing or climbing lanes. Keep right except to pass where there are passing or climbing lanes.",
    "It's not a fork sign.",
    "It doesn't say a lane ends.",
    "It's not an exit."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Yield to a bus pulling out from a bus stop once it signals",
+  "a": "Yield to a bus pulling out",
   "d": [
    "Buses must yield to you",
-   "Bus lane ahead",
+   "Bus lane ahead of you",
    "Bus station ahead"
   ],
   "trick": "Back of the bus = yield to me.",
@@ -8817,7 +8817,7 @@
    "It's a yield rule, not a bus lane.",
    "It's not a station sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -8849,18 +8849,18 @@
    "Keep right shows an island.",
    "It doesn't say a lane ends."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Regulatory",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "School buses load and unload here without using red lights and stop arm",
+  "a": "Buses stop here without red lights",
   "d": [
    "Stop for school buses here",
    "School buses only, no cars",
-   "School bus route"
+   "School bus route ahead"
   ],
   "trick": "Loading zone = no lights, no arm.",
   "official": false,
@@ -8876,19 +8876,19 @@
   ],
   "set": "T04",
   "why": [
-   "School buses load and unload here without using red lights and stop arm.",
+   "School buses stop here without red lights. School buses load and unload here without using red lights and stop arm.",
    "You don't stop here for the lights, because they aren't used.",
    "Cars are allowed.",
    "It's a loading zone, not a route."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "HOV",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "HOV lane: only buses or vehicles with the posted minimum number of people",
+  "a": "HOV lane",
   "d": [
    "Two-lane road ahead",
    "Car pool parking lot",
@@ -8920,10 +8920,10 @@
   "topic": "HOV",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "You may not change lanes into or out of the HOV lane here",
+  "a": "No lane changes in or out of the HOV lane",
   "d": [
-   "Pedestrians do not cross",
-   "Railway crossing ahead",
+   "Pedestrians must not cross here",
+   "Railway crossing is ahead",
    "Do not cross the centre line"
   ],
   "trick": "Stripes = no crossing into HOV.",
@@ -8940,7 +8940,7 @@
   ],
   "set": "T04",
   "why": [
-   "Don't change lanes into or out of the HOV lane here.",
+   "You may not change lanes into or out of the HOV lane here. Don't change lanes into or out of the HOV lane here.",
    "It's about lanes, not pedestrians.",
    "It's not a railway sign.",
    "It's about the HOV buffer, not the centre line."
@@ -8977,7 +8977,7 @@
    "Divided highway signs show an island.",
    "Lane ends shows one lane merging."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9009,14 +9009,14 @@
    "An intersection shows a line crossing all the way.",
    "Lane ends shows one lane merging."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Intersection ahead. The thick arrow shows who has the right-of-way",
+  "a": "Intersection ahead",
   "d": [
    "Railway crossing ahead",
    "Hospital ahead",
@@ -9036,19 +9036,19 @@
   ],
   "set": "T06",
   "why": [
-   "An intersection ahead. The thick arrow shows which road has the right-of-way.",
+   "Intersection ahead. The thick arrow shows who has the right-of-way",
    "Railway signs are white X shapes.",
    "It shows an intersection, not a hospital.",
    "A four-way stop is not shown this way."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Roundabout ahead: reduce speed, traffic goes counter-clockwise",
+  "a": "Roundabout ahead",
   "d": [
    "U-turns allowed",
    "Recycling depot ahead",
@@ -9068,19 +9068,19 @@
   ],
   "set": "T06",
   "why": [
-   "A roundabout ahead. Slow down. Traffic goes counter-clockwise.",
+   "Roundabout ahead. reduce speed, traffic goes counter-clockwise",
    "It's not a U-turn sign.",
    "It's a road sign, not recycling.",
    "Winding roads show a wavy arrow."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Drivers on the sideroad ahead don't have a clear view of traffic (hidden sideroad)",
+  "a": "Hidden sideroad ahead",
   "d": [
    "Road branching off ahead",
    "Right lane ends",
@@ -9100,12 +9100,12 @@
   ],
   "set": "T06",
   "why": [
-   "A hidden sideroad ahead: drivers there can't see traffic well.",
+   "Drivers on the sideroad ahead don't have a clear view of traffic (hidden sideroad). A hidden sideroad ahead: drivers there can't see traffic well.",
    "A branching road shows a thick branch.",
    "Lane ends shows a merge.",
    "Dead ends are a different sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9137,7 +9137,7 @@
    "Divided highway signs show an island.",
    "Merging lanes show two lines joining."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9146,9 +9146,9 @@
   "q": "What does this sign mean?",
   "a": "Slight bend or curve ahead",
   "d": [
-   "Sharp turn ahead",
-   "Right turn only",
-   "Road forks right"
+   "Sharp turn ahead of you",
+   "Right turn only at the corner",
+   "Road forks to the right"
   ],
   "trick": "Smooth arrow = smooth curve.",
   "official": false,
@@ -9169,14 +9169,14 @@
    "Turn rules are white regulatory signs.",
    "A fork shows a branch."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Maximum safe speed for the curve (posted under a curve warning)",
+  "a": "Maximum safe speed for the curve",
   "d": [
    "Minimum speed on this road",
    "Speed limit for trucks only",
@@ -9201,7 +9201,7 @@
    "It's for all vehicles.",
    "It's a speed, not a distance."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9233,18 +9233,18 @@
    "Turn rules are white regulatory signs.",
    "Detours are orange."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Chevrons in groups guide you around a sharp curve",
+  "a": "Chevrons mark a sharp curve",
   "d": [
-   "One-way road",
+   "One-way road ahead",
    "Passing lane ahead",
-   "Exit to the right"
+   "Exit to the right ahead"
   ],
   "trick": "Arrowheads point around the curve.",
   "official": false,
@@ -9260,12 +9260,12 @@
   ],
   "set": "T06",
   "why": [
-   "Chevrons guide you around a sharp curve.",
+   "Chevrons in groups guide you around a sharp curve. Chevrons guide you around a sharp curve.",
    "One-way signs are black and white.",
    "They mark a curve, not a passing lane.",
    "They mark a curve, not an exit."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9297,17 +9297,17 @@
    "A slight curve shows one smooth curve.",
    "Detours are orange."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "The bridge ahead lifts or swings to let boats pass",
+  "a": "Bridge lifts for boats",
   "d": [
    "Ferry dock ahead",
-   "Road may flood",
+   "Road may flood ahead",
    "Narrow bridge ahead"
   ],
   "trick": "Bridge + boat water = moving bridge.",
@@ -9324,12 +9324,12 @@
   ],
   "set": "T06",
   "why": [
-   "A bridge over water: the bridge ahead lifts or swings for boats.",
+   "Bridge lifts or swings for boats. A bridge over water: the bridge ahead lifts or swings for boats.",
    "Ferry signs are different.",
    "Flooding is not what it shows.",
    "Narrow bridge shows lines like )(."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9361,7 +9361,7 @@
    "Slippery shows skid marks.",
    "It shows the road surface changing, not trucks."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9393,7 +9393,7 @@
    "No bicycles is a red slash.",
    "It's a warning sign, not a shop."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9402,9 +9402,9 @@
   "q": "What does this sign mean?",
   "a": "Stop sign ahead. Slow down",
   "d": [
-   "Stop here",
-   "Four-way stop",
-   "Red light camera"
+   "Stop here at the line",
+   "Four-way stop ahead",
+   "Red light camera ahead"
   ],
   "trick": "Arrow to the stop = it's coming.",
   "official": false,
@@ -9425,14 +9425,14 @@
    "It doesn't say all-way.",
    "It's not about cameras."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Share the road with oncoming traffic (two-way traffic)",
+  "a": "Two-way traffic ahead",
   "d": [
    "Divided highway begins",
    "Passing lane ahead",
@@ -9457,14 +9457,14 @@
    "Passing lanes show an extra lane.",
    "It means two-way, not one-way ending."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Share the road: give cyclists and other vehicles safe space",
+  "a": "Share the road",
   "d": [
    "Bike lane begins",
    "Bicycles must ride beside cars",
@@ -9489,18 +9489,18 @@
    "It means share, not ride beside cars.",
    "You may pass cyclists safely."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Pavement is slippery when wet. Slow down",
+  "a": "Slippery when wet",
   "d": [
-   "Winding road",
+   "Winding road ahead",
    "Car wash ahead",
-   "Road narrows"
+   "Road narrows ahead"
   ],
   "trick": "Squiggly tracks = slippery.",
   "official": false,
@@ -9516,23 +9516,23 @@
   ],
   "set": "T07",
   "why": [
-   "Wavy skid marks mean the road is slippery when wet. Slow down.",
+   "Pavement is slippery when wet. Slow down",
    "Winding roads show a wavy arrow.",
    "It's not a car wash.",
    "Road narrows shows lines stepping in."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Hazard close to the edge of the road. The downward stripes show the side to pass on",
+  "a": "Hazard near the road edge",
   "d": [
-   "Road closed",
-   "Railway crossing",
-   "Do not pass"
+   "Road closed ahead",
+   "Railway crossing ahead",
+   "Do not pass here"
   ],
   "trick": "Stripes slope down toward your safe side.",
   "official": false,
@@ -9548,19 +9548,19 @@
   ],
   "set": "T07",
   "why": [
-   "A hazard near the road edge. The stripes slope down toward the side you pass on.",
+   "Hazard close to the edge of the road. The downward stripes show the side to pass on",
    "It warns of a hazard, not a closed road.",
    "Railway signs are white X shapes.",
    "No passing is a different sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Divided highway begins: keep to the right-hand road",
+  "a": "Divided highway begins",
   "d": [
    "Divided highway ends",
    "Two-way traffic ahead",
@@ -9585,14 +9585,14 @@
    "Two-way traffic shows only two arrows.",
    "You keep right, not left."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Right lane ends ahead. Merge safely left",
+  "a": "Right lane ends ahead",
   "d": [
    "Pavement narrows",
    "Exit lane ahead",
@@ -9612,12 +9612,12 @@
   ],
   "set": "T07",
   "why": [
-   "The right lane ends ahead. Merge left safely.",
+   "Right lane ends ahead. Merge safely left",
    "Pavement narrows shows both sides stepping in.",
    "Exit lanes are shown differently.",
    "A narrow bridge shows lines like )(."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9649,14 +9649,14 @@
    "Railway signals show tracks.",
    "Pedestrian signals show a person."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Steep hill ahead. You may need a lower gear",
+  "a": "Steep hill ahead",
   "d": [
    "Truck route",
    "Falling rock",
@@ -9676,23 +9676,23 @@
   ],
   "set": "T07",
   "why": [
-   "A truck on a slope means a steep hill ahead. You may need a lower gear.",
+   "Steep hill ahead. You may need a lower gear",
    "It's a hill warning, not a truck route.",
    "Falling rock shows rocks.",
    "Runaway lanes have their own sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Two roads are joining into one. Drivers on both roads must merge smoothly",
+  "a": "Roads merge into one",
   "d": [
-   "Road branching off",
-   "Right lane ends",
-   "Road forks"
+   "Road branching off ahead",
+   "Right lane ends ahead",
+   "Road forks ahead"
   ],
   "trick": "Two become one. Both share the duty.",
   "official": false,
@@ -9708,12 +9708,12 @@
   ],
   "set": "T07",
   "why": [
-   "Two roads join into one. Drivers on both must merge smoothly.",
+   "Two roads are joining into one. Drivers on both roads must merge smoothly",
    "A branching road splits, not joins.",
    "Lane ends shows one side bending in.",
    "A fork splits apart."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9745,14 +9745,14 @@
    "It's a crossing warning, not a closure.",
    "No snowmobiles is a red slash."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Divided highway ends: traffic goes both ways on the same road ahead",
+  "a": "Divided highway ends",
   "d": [
    "Divided highway begins",
    "Keep right of island",
@@ -9777,14 +9777,14 @@
    "Keep right shows an arrow around an island.",
    "It's about two-way traffic, not a merge."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Underpass ahead. The sign shows how much height room you have",
+  "a": "Underpass ahead",
   "d": [
    "Road width ahead",
    "Distance to next exit",
@@ -9804,12 +9804,12 @@
   ],
   "set": "T07",
   "why": [
-   "Underpass ahead. The number is the height clearance.",
+   "Underpass ahead. The sign shows how much height room you have",
    "It shows height, not width.",
    "It's a height in metres, not a distance.",
    "It's height, not speed."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -9841,14 +9841,14 @@
    "It's on the road, not only parking lots.",
    "It doesn't say the road ends."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Railway crossing ahead. It also shows the angle the tracks cross",
+  "a": "Railway crossing ahead",
   "d": [
    "Intersection ahead",
    "Bridge ahead",
@@ -9868,19 +9868,19 @@
   ],
   "set": "T08",
   "why": [
-   "A railway crossing ahead, showing the angle of the tracks.",
+   "Railway crossing ahead. It also shows the angle the tracks cross",
    "An intersection has a road crossing, not rails.",
    "Bridges show water.",
    "It shows tracks, not a hospital."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Sharp turn in the direction of the arrow. Checkerboard warns of danger",
+  "a": "Sharp turn ahead",
   "d": [
    "Detour to the right",
    "One-way road",
@@ -9900,19 +9900,19 @@
   ],
   "set": "T08",
   "why": [
-   "A sharp turn in the arrow's direction. The checkerboard warns of danger.",
+   "Sharp turn in the direction of the arrow. Checkerboard warns of danger",
    "Detours are orange.",
    "One-way signs are black and white.",
    "It's a danger warning."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Deer regularly cross this road. Watch for animals",
+  "a": "Deer regularly cross this road",
   "d": [
    "Hunting area",
    "Zoo ahead",
@@ -9932,23 +9932,23 @@
   ],
   "set": "T08",
   "why": [
-   "A deer means deer often cross here. Watch for animals.",
+   "Deer regularly cross this road. Watch for animals",
    "It doesn't mean hunting.",
    "It's a crossing warning.",
    "It's a crossing warning."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Truck entrance on the right side of the road ahead",
+  "a": "Truck entrance on the right",
   "d": [
    "Truck route only",
    "Trucks must exit right",
-   "No trucks"
+   "No trucks allowed"
   ],
   "trick": "Truck side = entrance side.",
   "official": false,
@@ -9964,12 +9964,12 @@
   ],
   "set": "T08",
   "why": [
-   "A truck coming out from the side means a truck entrance on that side ahead.",
+   "Truck entrance on the right side of the road ahead. A truck coming out from the side means a truck entrance on that side ahead.",
    "It's an entrance warning, not a truck route.",
    "It's about trucks entering, not exiting.",
    "No trucks is a red slash."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -10001,16 +10001,16 @@
    "School zone signs are different.",
    "It's for all vehicles."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Watch for pedestrians and be ready to share the road",
+  "a": "Watch for pedestrians, share the road",
   "d": [
-   "No pedestrians",
+   "No pedestrians allowed",
    "Pedestrians have a walk signal",
    "Pedestrian crossover, stop always"
   ],
@@ -10028,12 +10028,12 @@
   ],
   "set": "T08",
   "why": [
-   "A yellow walking person means watch for pedestrians.",
+   "Watch for pedestrians and be ready to share the road. A yellow walking person means watch for pedestrians.",
    "No pedestrians is a red slash.",
    "It's not a signal.",
    "A crossover has its own sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -10065,17 +10065,17 @@
    "Gravel is not what it shows.",
    "Construction signs are orange."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "There may be water flowing over the road",
+  "a": "Water may flow over the road",
   "d": [
-   "Bridge ahead",
-   "Lake view ahead",
+   "Bridge ahead of you",
+   "Scenic lake view ahead",
    "Slippery when wet"
   ],
   "trick": "Waves across the road = water on it.",
@@ -10092,19 +10092,19 @@
   ],
   "set": "T08",
   "why": [
-   "Wavy water across the road means water may flow over the road.",
+   "There may be water flowing over the road. Wavy water across the road means water may flow over the road.",
    "Bridges show a bridge.",
    "It's a warning, not a view.",
    "Slippery shows skid marks."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Hidden school bus stop ahead: slow down and watch for children and a stopped bus",
+  "a": "Hidden school bus stop ahead",
   "d": [
    "School bus loading zone",
    "School zone, 40 km/h",
@@ -10124,23 +10124,23 @@
   ],
   "set": "T08",
   "why": [
-   "A hidden school bus stop ahead. Slow down and watch for children and a stopped bus.",
+   "Hidden school bus stop ahead. slow down and watch for children and a stopped bus",
    "A loading zone sign is white.",
    "School zone signs are five-sided.",
    "It's a school bus, not a station."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Bus entrance on the right ahead. Be ready to yield to buses entering",
+  "a": "Bus entrance on the right",
   "d": [
-   "Bus lane only",
-   "No buses allowed",
-   "Bus stop ahead"
+   "Bus lane only, cars keep out",
+   "No buses allowed here",
+   "Bus stop is ahead"
   ],
   "trick": "Bus coming out = yield to it.",
   "official": false,
@@ -10156,19 +10156,19 @@
   ],
   "set": "T08",
   "why": [
-   "A bus entrance on the right ahead. Be ready to yield to buses coming out.",
+   "Bus entrance on the right ahead. Be ready to yield to buses entering",
    "It's not a bus lane.",
    "No buses is a red slash.",
    "It warns of buses entering."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Fire truck entrance on the right ahead. Be ready to yield",
+  "a": "Fire truck entrance ahead",
   "d": [
    "Fire hydrant ahead",
    "Fire route, no parking",
@@ -10188,19 +10188,19 @@
   ],
   "set": "T08",
   "why": [
-   "A fire truck entrance on the right ahead. Be ready to yield.",
+   "Fire truck entrance on the right ahead. Be ready to yield",
    "It's about fire trucks coming out, not hydrants.",
    "It's a warning, not a parking rule.",
    "It's a warning, not parking."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Warning",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "School crossing: watch for children and follow the crossing guard",
+  "a": "School crossing",
   "d": [
    "Playground ahead",
    "Pedestrians not allowed",
@@ -10220,12 +10220,12 @@
   ],
   "set": "T08",
   "why": [
-   "A school crossing. Watch for children and follow the crossing guard.",
+   "School crossing. watch for children and follow the crossing guard",
    "It's a crossing, not a playground.",
    "It warns of children crossing.",
    "It shows walkers, not a bus."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -10257,7 +10257,7 @@
    "Detour signs show a wavy arrow.",
    "It warns of work, not a closure."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
@@ -10289,7 +10289,7 @@
    "A flagger holds a sign.",
    "Pedestrian signs are yellow."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
@@ -10321,14 +10321,14 @@
    "It's not a radar sign.",
    "A flagger holds a sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Traffic control person ahead. Drive slowly and watch for instructions",
+  "a": "Traffic control person ahead",
   "d": [
    "Road work ahead",
    "School crossing guard ahead",
@@ -10348,19 +10348,19 @@
   ],
   "set": "T09",
   "why": [
-   "A person holding a sign means a traffic control person ahead. Slow down and watch.",
+   "Traffic control person ahead. Drive slowly and watch for instructions",
    "Road work shows digging.",
    "School guards have fluorescent signs.",
    "Survey crews show a tripod."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "You are entering a construction zone. Take extra care and expect a lower speed limit",
+  "a": "Construction zone starts",
   "d": [
    "Construction zone ends",
    "Road closed",
@@ -10380,19 +10380,19 @@
   ],
   "set": "T09",
   "why": [
-   "You're entering a construction zone. Take extra care and expect a lower limit.",
+   "You are entering a construction zone. Take extra care and expect a lower speed limit",
    "It marks the start, not the end.",
    "It doesn't close the road.",
    "Detours show a wavy arrow."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Temporary detour from the normal traffic route",
+  "a": "Temporary detour route",
   "d": [
    "Winding road ahead, permanent",
    "Slippery road",
@@ -10412,19 +10412,19 @@
   ],
   "set": "T09",
   "why": [
-   "An orange wavy arrow means a temporary detour.",
+   "Temporary detour from the normal traffic route. An orange wavy arrow means a temporary detour.",
    "Orange means temporary, not permanent.",
    "Slippery shows skid marks.",
    "Lane ends shows one side bending in."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Follow the direction of the flashing arrow",
+  "a": "Follow the flashing arrow",
   "d": [
    "Road closed ahead, stop",
    "Left lane open only for trucks",
@@ -10449,14 +10449,14 @@
    "It's for all traffic.",
    "It's not an exit sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Pavement has been milled or grooved. Stopping may be affected. Obey the limit and take care",
+  "a": "Grooved pavement ahead",
   "d": [
    "Bumpy railway crossing",
    "Paved surface ends",
@@ -10476,19 +10476,19 @@
   ],
   "set": "T09",
   "why": [
-   "Milled or grooved pavement. Stopping may be affected. Obey the limit and take care.",
+   "Pavement has been milled or grooved. Stopping may be affected. Obey the limit and take care",
    "It's not a railway sign.",
    "Paved surface ends is yellow.",
    "It's not a car wash."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Lane ahead is closed for roadwork. Obey the limit and merge into the open lane",
+  "a": "Lane closed for roadwork",
   "d": [
    "Narrow bridge ahead",
    "Road widens",
@@ -10508,19 +10508,19 @@
   ],
   "set": "T09",
   "why": [
-   "A lane ahead is closed for work. Obey the limit and merge into the open lane.",
+   "Lane ahead is closed for roadwork. Obey the limit and merge into the open lane",
    "A narrow bridge has lines like )(.",
    "The road narrows, not widens.",
    "It's a closure, not an exit."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Closed lane: adjust speed and merge into the lane shown by the arrow",
+  "a": "Closed lane",
   "d": [
    "Sharp turn ahead",
    "Exit to the right",
@@ -10540,19 +10540,19 @@
   ],
   "set": "T09",
   "why": [
-   "A closed lane. Slow down and move into the lane the arrow shows.",
+   "Closed lane. adjust speed and merge into the lane shown by the arrow",
    "A sharp turn shows an L-shaped arrow.",
    "It's a lane shift, not an exit.",
    "It's not the end of a detour."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Do not pass the pilot or pace vehicle carrying this sign",
+  "a": "Do not pass the pilot vehicle",
   "d": [
    "No parking when lights flash",
    "Two-way traffic",
@@ -10572,12 +10572,12 @@
   ],
   "set": "T09",
   "why": [
-   "Don't pass the pilot or pace vehicle showing this sign.",
+   "Do not pass the pilot or pace vehicle carrying this sign. Don't pass the pilot or pace vehicle showing this sign.",
    "It's about passing, not parking.",
    "Two-way traffic shows arrows.",
    "It's not a car pool sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
@@ -10609,18 +10609,18 @@
    "Never speed through a work zone.",
    "They're for all traffic."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Follow the detour marker until you return to your regular route",
+  "a": "Follow the detour markers",
   "d": [
-   "Detour ends here",
-   "Exit D-1 only",
-   "Construction office"
+   "The detour ends at this point",
+   "Exit D-1 only, no other exit",
+   "Road construction office ahead"
   ],
   "trick": "Follow the marker home.",
   "official": false,
@@ -10641,17 +10641,17 @@
    "It's a detour marker, not an exit.",
    "It's a detour, not an office."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Temporary",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Speeding fines are doubled in construction zones when workers are present",
+  "a": "Fines doubled when workers are present",
   "d": [
    "Fines doubled at all times",
-   "Speed limit doubled",
+   "Speed limit doubled in the zone",
    "Fines doubled in school zones"
   ],
   "trick": "Workers present = double fines.",
@@ -10668,19 +10668,19 @@
   ],
   "set": "T09",
   "why": [
-   "Speeding fines double in construction zones when workers are present.",
+   "Speeding fines are doubled in construction zones when workers are present. Speeding fines double in construction zones when workers are present.",
    "Only when workers are present.",
    "The fines double, not the speed limit.",
    "This sign is about construction zones."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Temporary condition signs > Here are some common temporary condition signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Directions to nearby towns and cities",
+  "a": "Directions to nearby towns",
   "d": [
    "Distances to towns",
    "Exits closed",
@@ -10705,14 +10705,14 @@
    "It doesn't close exits.",
    "Detours are orange."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Distances in kilometres to towns and cities on the road",
+  "a": "Distances in km to towns",
   "d": [
    "Directions to towns",
    "Exit numbers",
@@ -10737,18 +10737,18 @@
    "The numbers are distances, not exits.",
    "The numbers are distances, not speeds."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Freeway exit signs that help you pick the right lane to exit or stay on",
+  "a": "Freeway exit lane signs",
   "d": [
-   "Road ends",
+   "Road ends ahead",
    "Two-way left turn lane",
-   "Detour"
+   "Detour ahead"
   ],
   "trick": "Arrows show which lanes exit.",
   "official": false,
@@ -10764,23 +10764,23 @@
   ],
   "set": "T10",
   "why": [
-   "Freeway exit signs help you pick the right lane to exit or stay on.",
+   "Freeway exit signs that help you pick the right lane to exit or stay on. Freeway exit signs help you pick the right lane to exit or stay on.",
    "It doesn't mean the road ends.",
    "Left-turn lanes have their own sign.",
    "Detours are orange."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Lanes under the yellow EXIT box lead off the freeway",
+  "a": "Lanes under EXIT leave the road",
   "d": [
    "Yellow lanes are closed",
-   "Exit is closed",
-   "Toll lanes"
+   "The exit ahead is closed",
+   "Toll lanes ahead"
   ],
   "trick": "Yellow EXIT box = that lane leaves.",
   "official": false,
@@ -10796,19 +10796,19 @@
   ],
   "set": "T10",
   "why": [
-   "Lanes under the yellow EXIT box lead off the freeway.",
+   "Lanes under EXIT leave the freeway. Lanes under the yellow EXIT box lead off the freeway.",
    "The yellow box marks exit lanes, not closed ones.",
    "It shows the exit is open.",
    "It's not about tolls."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Freeway interchange number, based on distance from the start of the freeway",
+  "a": "Freeway interchange number",
   "d": [
    "Highway number",
    "Speed limit",
@@ -10828,23 +10828,23 @@
   ],
   "set": "T10",
   "why": [
-   "The interchange number is based on distance from the start of the freeway.",
+   "Freeway interchange number, based on distance from the start of the freeway. The interchange number is based on distance from the start of the freeway.",
    "The highway number is on the shield.",
    "It's not a speed limit.",
    "It's not a year."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "VIA names the roads you must follow to reach the destination",
+  "a": "VIA lists roads to follow",
   "d": [
-   "Toll highway",
-   "Detour route",
-   "Highways closed"
+   "Toll highway ahead",
+   "Detour route ahead",
+   "Highways closed ahead"
   ],
   "trick": "VIA = by way of.",
   "official": false,
@@ -10860,22 +10860,22 @@
   ],
   "set": "T10",
   "why": [
-   "VIA names the roads you follow to get there.",
+   "VIA names the roads you must follow to reach the destination. VIA names the roads you follow to get there.",
    "It's not a toll sign.",
    "Detours are orange.",
    "It doesn't close roads."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Shows the upcoming roundabout exits and where they go",
+  "a": "Upcoming roundabout exits",
   "d": [
    "Traffic circle closed",
-   "Three-way stop",
+   "Three-way stop ahead",
    "Town map"
   ],
   "trick": "Circle map = roundabout exits.",
@@ -10892,22 +10892,22 @@
   ],
   "set": "T10",
   "why": [
-   "It shows the roundabout's exits and where each goes.",
+   "Shows the upcoming roundabout exits and where they go. It shows the roundabout's exits and where each goes.",
    "It doesn't mean closed.",
    "It's a roundabout, not a stop.",
    "It's a guide for the exits."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Changeable message sign with current delays and lane closures",
+  "a": "Changeable message sign",
   "d": [
    "Advertising sign",
-   "Speed camera",
+   "Speed camera ahead",
    "Radio station ad"
   ],
   "trick": "Lit message = live traffic info.",
@@ -10924,19 +10924,19 @@
   ],
   "set": "T10",
   "why": [
-   "A changeable message sign shows current delays and lane closures.",
+   "Changeable message sign with current delays and lane closures. A changeable message sign shows current delays and lane closures.",
    "It's traffic information, not an ad.",
    "It's not a camera.",
    "It's traffic information."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Shows off-road facilities such as hospitals, airports and carpool lots",
+  "a": "Nearby off-road facilities",
   "d": [
    "Emergency vehicles only",
    "Hospital zone, no horn",
@@ -10956,19 +10956,19 @@
   ],
   "set": "T10",
   "why": [
-   "These boards show nearby facilities like hospitals, airports and carpool lots.",
+   "Shows off-road facilities such as hospitals, airports and carpool lots. These boards show nearby facilities like hospitals, airports and carpool lots.",
    "They are for everyone.",
    "It's a guide, not a no-horn zone.",
    "It doesn't mark city limits."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Route to a passenger railway station",
+  "a": "Passenger train station route",
   "d": [
    "Railway crossing ahead",
    "Train yard, no entry",
@@ -10993,7 +10993,7 @@
    "It points to a station, not a ban.",
    "Bus stations use a bus symbol."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
@@ -11025,14 +11025,14 @@
    "It's a guide sign, not a warning.",
    "It shows an airplane, not a helicopter."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Information",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Facilities accessible by wheelchair",
+  "a": "Wheelchair accessible",
   "d": [
    "Accessible parking only",
    "Hospital ahead",
@@ -11052,12 +11052,12 @@
   ],
   "set": "T10",
   "why": [
-   "A blue wheelchair alone marks facilities you can reach by wheelchair.",
+   "Facilities accessible by wheelchair. A blue wheelchair alone marks facilities you can reach by wheelchair.",
    "Accessible parking signs have a P and permit words.",
    "It marks access, not a hospital.",
    "Crossing warnings are yellow."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
@@ -11089,14 +11089,14 @@
    "Detours are orange.",
    "It's not a driving school sign."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Information and direction signs > Here are some common information and direction signs:"
  },
  {
   "sec": "signs",
   "topic": "Other",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Slow-moving vehicle: travelling at 40 km/h or less",
+  "a": "Slow-moving vehicle",
   "d": [
    "Yield ahead",
    "Construction vehicle",
@@ -11116,19 +11116,19 @@
   ],
   "set": "T10",
   "why": [
-   "The orange triangle with red border marks a slow-moving vehicle, 40 km/h or less.",
+   "Slow-moving vehicle. travelling at 40 km/h or less",
    "Yield signs are upside-down and white with red.",
    "It marks slow vehicles in general.",
    "Emergency vehicles use lights and sirens."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Other signs > Here are some other common signs:"
  },
  {
   "sec": "signs",
   "topic": "Other",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Emergency Detour Route: follow it around an unscheduled highway closure",
+  "a": "Emergency Detour Route",
   "d": [
    "Exit to emergency hospital",
    "Express route",
@@ -11148,23 +11148,23 @@
   ],
   "set": "T10",
   "why": [
-   "EDR is the Emergency Detour Route. Follow it around a sudden highway closure.",
+   "Emergency Detour Route. follow it around an unscheduled highway closure",
    "It's a detour, not a hospital exit.",
    "It's a detour, not an express route.",
    "It's not about tolls."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Other signs > Here are some other common signs:"
  },
  {
   "sec": "signs",
   "topic": "Other",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Long commercial vehicle (LCV): a double trailer up to 40 metres long",
+  "a": "Long commercial vehicle",
   "d": [
    "Wide load ahead",
-   "Truck route",
-   "No trucks"
+   "Truck route only",
+   "No trucks allowed"
   ],
   "trick": "Long truck picture = LCV.",
   "official": false,
@@ -11180,7 +11180,7 @@
   ],
   "set": "T10",
   "why": [
-   "This marks a long commercial vehicle: a double trailer up to 40 metres long.",
+   "Long commercial vehicle (LCV). a double trailer up to 40 metres long",
    "Oversize loads use a D sign.",
    "It marks one vehicle, not a route.",
    "No trucks is a red slash."
@@ -11192,7 +11192,7 @@
   "topic": "Other",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Emergency response numbering to help emergency vehicles find a route",
+  "a": "Emergency route numbers",
   "d": [
    "Address range for mail",
    "Speed limits",
@@ -11212,7 +11212,7 @@
   ],
   "set": "T10",
   "why": [
-   "The small numbers help emergency vehicles find their route.",
+   "Emergency response route numbers. Emergency response numbering to help emergency vehicles find a route. The small numbers help emergency vehicles find their route.",
    "They're for emergency response, not mail.",
    "They aren't speeds.",
    "They aren't bus routes."
@@ -11224,7 +11224,7 @@
   "topic": "Other",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does this sign mean?",
-  "a": "Bilingual signs: read the message in the language you know best",
+  "a": "Bilingual signs",
   "d": [
    "You must obey only the French sign",
    "Two different rules apply",
@@ -11244,7 +11244,7 @@
   ],
   "set": "T10",
   "why": [
-   "Bilingual signs show the same message twice. Read the language you know best.",
+   "Bilingual signs. read the message in the language you know best",
    "Both give the same message.",
    "It's one rule in two languages.",
    "It's not a border sign."
@@ -11256,7 +11256,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "You face this light. What may you do?",
-  "a": "You may go straight or turn, after yielding to vehicles and pedestrians already in the intersection",
+  "a": "Go straight or turn, after yielding",
   "d": [
    "You have the right-of-way over everyone",
    "Go only straight, no turns",
@@ -11288,11 +11288,11 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "You face this light. What should you do?",
-  "a": "Stop if you can do so safely; otherwise go with caution",
+  "a": "Stop if safe, otherwise go with caution",
   "d": [
    "Speed up to beat the red",
    "Stop right away, even if unsafe",
-   "Go, it is the same as green"
+   "Go, since it is the same as green"
   ],
   "trick": "Yellow = stop if you safely can.",
   "official": false,
@@ -11308,7 +11308,7 @@
   ],
   "set": "T11",
   "why": [
-   "On yellow, stop if you safely can. If not, go with caution.",
+   "Stop if you can do so safely; otherwise go with caution. On yellow, stop if you safely can. If not, go with caution.",
    "Never speed up to beat a light.",
    "Stop only if you can do so safely.",
    "Yellow is not green. Stop if you can."
@@ -11320,7 +11320,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "You face this light. What must you do?",
-  "a": "Come to a complete stop and wait for green",
+  "a": "Stop and wait for green",
   "d": [
    "Slow down and go if clear",
    "Stop only if cars are coming",
@@ -11340,7 +11340,7 @@
   ],
   "set": "T11",
   "why": [
-   "On red, come to a full stop and wait for green.",
+   "Come to a complete stop and wait for green. On red, come to a full stop and wait for green.",
    "Red means stop completely.",
    "Red means stop every time.",
    "You may not turn left freely on red."
@@ -11352,7 +11352,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "You see this signal. What does it mean?",
-  "a": "Advance green: you may turn left, go straight or turn right. Oncoming traffic still has a red",
+  "a": "Advance green",
   "d": [
    "Left turns only",
    "Yield to oncoming traffic before any move",
@@ -11372,7 +11372,7 @@
   ],
   "set": "T11",
   "why": [
-   "An advance green: you may turn left, go straight or turn right. Oncoming traffic has a red.",
+   "Advance green. you may turn left, go straight or turn right. Oncoming traffic still has a red",
    "You may also go straight or right.",
    "Oncoming traffic is stopped.",
    "It's for vehicles."
@@ -11384,7 +11384,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "You face a flashing green light. What does it mean?",
-  "a": "Advance green: you may turn left, go straight or turn right from the proper lane",
+  "a": "Advance green",
   "d": [
    "Signal is broken, treat as a stop",
    "Pedestrians may cross now",
@@ -11404,7 +11404,7 @@
   ],
   "set": "T11",
   "why": [
-   "A flashing green is an advance green: turn left, go straight or turn right from the proper lane.",
+   "Advance green. you may turn left, go straight or turn right from the proper lane",
    "It's not broken.",
    "It's for vehicles.",
    "You may turn too."
@@ -11416,7 +11416,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "You see this signal while in the left-turn lane. What does it mean?",
-  "a": "You may turn left from the left-turn lane. Oncoming left-turners may be turning too",
+  "a": "You may turn left from the left-turn lane",
   "d": [
    "Go straight ahead",
    "Wait, oncoming traffic is coming straight",
@@ -11448,7 +11448,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "The left-turn green arrow changes to this. What should you do?",
-  "a": "Do not start your left turn. Stop if you safely can, otherwise finish the turn with caution",
+  "a": "Do not start your left turn",
   "d": [
    "Turn left now, you have priority",
    "The light is broken",
@@ -11468,7 +11468,7 @@
   ],
   "set": "T11",
   "why": [
-   "A yellow arrow means the arrow is ending. Don't start the turn. Stop if you safely can.",
+   "Do not start your left turn. Stop if you safely can, otherwise finish the turn with caution",
    "The turn priority is ending.",
    "It's a normal change.",
    "Red means you can't go straight."
@@ -11480,7 +11480,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "What is the white vertical bar signal for?",
-  "a": "Transit priority signal: yield to public transit vehicles",
+  "a": "Transit priority signal",
   "d": [
    "You may go straight on the white bar",
    "Pedestrians may cross",
@@ -11500,7 +11500,7 @@
   ],
   "set": "T11",
   "why": [
-   "The white bar is a transit signal. Yield to public transit vehicles.",
+   "Transit priority signal. yield to public transit vehicles",
    "It's for transit, not cars.",
    "It's for transit, not pedestrians.",
    "It's not a railway signal."
@@ -11512,7 +11512,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "At this intersection, the left-turn signal shows a green arrow. What does it mean?",
-  "a": "Fully protected left turn: turn left from the left-turn lane; straight traffic has red",
+  "a": "Fully protected left turn",
   "d": [
    "Everyone may go straight",
    "Left turn only after oncoming traffic clears",
@@ -11532,7 +11532,7 @@
   ],
   "set": "T11",
   "why": [
-   "A green arrow on a separate left signal is a fully protected left turn. Straight traffic has red.",
+   "Fully protected left turn. turn left from the left-turn lane; straight traffic has red",
    "Straight traffic has a red.",
    "It's protected, no waiting for oncoming traffic.",
    "It's for left turns."
@@ -11544,7 +11544,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "At a fully protected left turn intersection, the left-turn signal is red and the main light is green. You want to turn left. What do you do?",
-  "a": "Left-turning traffic must stop. Straight and right-turning traffic may go",
+  "a": "Left-turning traffic must stop",
   "d": [
    "Left turns allowed if clear",
    "Everyone must stop",
@@ -11564,7 +11564,7 @@
   ],
   "set": "T11",
   "why": [
-   "Left signal red means left-turning traffic must stop. Straight and right may go.",
+   "Left-turning traffic must stop. Straight and right-turning traffic may go",
    "A red left signal means no left turn.",
    "Straight and right may go.",
    "Everyone may use the green, not just buses."
@@ -11576,7 +11576,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "You face a flashing red light. What must you do?",
-  "a": "Come to a complete stop, then go only when it is safe",
+  "a": "Stop completely, then go when safe",
   "d": [
    "Slow down and go with caution",
    "The light is about to turn green",
@@ -11596,7 +11596,7 @@
   ],
   "set": "T11",
   "why": [
-   "A flashing red means stop completely, then go when safe, like a stop sign.",
+   "Come to a complete stop, then go only when it is safe. A flashing red means stop completely, then go when safe, like a stop sign.",
    "Slowing down isn't enough. Stop.",
    "It doesn't mean green is coming.",
    "Treat it as a stop sign."
@@ -11640,7 +11640,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "The traffic lights are not working during a power failure. What should you do?",
-  "a": "Treat it like an all-way stop: yield to vehicles in the intersection and from your right",
+  "a": "Treat it like an all-way stop",
   "d": [
    "Go through, you have the right-of-way",
    "Main road traffic always goes first",
@@ -11660,7 +11660,7 @@
   ],
   "set": "T11",
   "why": [
-   "If the lights are out, treat it as an all-way stop.",
+   "Treat it like an all-way stop. yield to vehicles in the intersection and from your right",
    "No one has the right-of-way. Treat it as an all-way stop.",
    "Main road traffic does not go first.",
    "Honking gives no right-of-way."
@@ -11672,7 +11672,7 @@
   "topic": "Traffic lights",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
   "q": "A single flashing red beacon hangs above the intersection. What must you do?",
-  "a": "Come to a complete stop. Go only when safe",
+  "a": "Come to a complete stop",
   "d": [
    "Slow down only",
    "Railway crossing ahead",
@@ -11692,7 +11692,7 @@
   ],
   "set": "T11",
   "why": [
-   "A single flashing red beacon means stop completely, then go only when safe.",
+   "Come to a complete stop. Go only when safe",
    "Slowing isn't enough. Stop.",
    "Railway signals are different.",
    "It's an intersection signal, not a siren."
@@ -11736,7 +11736,7 @@
   "topic": "Pedestrian signals",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pedestrian-signals",
   "q": "What do these pedestrian signals mean?",
-  "a": "Walking person: pedestrians may cross. Orange hand: pedestrians must not start to cross",
+  "a": "Walking person",
   "d": [
    "Walking person: cars may turn freely",
    "Orange hand: pedestrians must run",
@@ -11756,7 +11756,7 @@
   ],
   "set": "T11",
   "why": [
-   "Walking person: people may cross. Orange hand: people must not start to cross.",
+   "Walking person. pedestrians may cross. Orange hand: pedestrians must not start to cross",
    "Drivers still yield to people crossing.",
    "The hand means don't start, not run.",
    "They are signals for pedestrians."
@@ -11768,7 +11768,7 @@
   "topic": "Pavement markings",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
   "q": "What do the yellow and white lines mean?",
-  "a": "Yellow lines separate opposite directions. White lines separate the same direction",
+  "a": "Yellow lines separate opposite directions",
   "d": [
    "White lines separate opposite directions",
    "Yellow lines mark bike lanes",
@@ -11788,7 +11788,7 @@
   ],
   "set": "T12",
   "why": [
-   "Yellow lines separate traffic going opposite ways. White lines separate traffic going the same way.",
+   "Yellow lines separate opposite directions. White lines separate the same direction",
    "White is same direction. Yellow is opposite.",
    "Yellow lines separate directions.",
    "Broken lines may allow passing."
@@ -11832,7 +11832,7 @@
   "topic": "Pavement markings",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
   "q": "There is a broken line at the left of your lane. What does it mean?",
-  "a": "A may pass if the way is clear and there are enough broken lines to finish",
+  "a": "A may pass if the way is clear",
   "d": [
    "A must never pass",
    "A must stay in the right lane",
@@ -11852,7 +11852,7 @@
   ],
   "set": "T12",
   "why": [
-   "A broken line on your side means you may pass if the way is clear and there's room to finish.",
+   "A may pass if the way is clear and there are enough broken lines to finish. A broken line on your side means you may pass if the way is clear and there's room to finish.",
    "Broken means passing is allowed when safe.",
    "You may pass when safe.",
    "You may pass any vehicle when safe."
@@ -11864,7 +11864,7 @@
   "topic": "Pavement markings",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
   "q": "What do wider, closer-together broken lines (continuity lines) on your left mean?",
-  "a": "Continuity lines. On your left, your lane is ending or exiting",
+  "a": "Continuity lines",
   "d": [
    "They mark a bike lane",
    "They mean you must stop",
@@ -11884,7 +11884,7 @@
   ],
   "set": "T12",
   "why": [
-   "Continuity lines on your left mean your lane is ending or exiting.",
+   "Continuity lines. On your left, your lane is ending or exiting",
    "They aren't bike lanes.",
    "They don't mean stop.",
    "They aren't parking markings."
@@ -11896,7 +11896,7 @@
   "topic": "Pavement markings",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
   "q": "What is the single white line painted across the road at an intersection?",
-  "a": "A stop line: where you must stop",
+  "a": "A stop line",
   "d": [
    "A crosswalk",
    "A bike lane",
@@ -11916,7 +11916,7 @@
   ],
   "set": "T12",
   "why": [
-   "A single white line across the lane is a stop line. Stop there.",
+   "A stop line. where you must stop",
    "A crosswalk is two parallel lines.",
    "Bike lanes run along the road.",
    "It's paint, not a bump."
@@ -11960,7 +11960,7 @@
   "topic": "Pavement markings",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
   "q": "What does a white arrow painted in your lane mean?",
-  "a": "You may move only in the direction of the arrow in your lane",
+  "a": "Move only in the arrow's direction",
   "d": [
    "Arrows are only suggestions",
    "You may turn from any lane",
@@ -11980,7 +11980,7 @@
   ],
   "set": "T12",
   "why": [
-   "A painted arrow means your lane may only go that way.",
+   "You may move only in the direction of the arrow in your lane. A painted arrow means your lane may only go that way.",
    "They must be followed.",
    "Only from the lane with that arrow.",
    "They are for all vehicles."
@@ -11992,7 +11992,7 @@
   "topic": "Pavement markings",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
   "q": "What is this crossing, and what must you do?",
-  "a": "Pedestrian crossover: stop before the line and yield until pedestrians have fully crossed the road",
+  "a": "Pedestrian crossover",
   "d": [
    "Railway crossing ahead",
    "Two-way stop",
@@ -12012,7 +12012,7 @@
   ],
   "set": "T12",
   "why": [
-   "A pedestrian crossover. Stop before the line and yield until people have fully crossed.",
+   "Pedestrian crossover. stop before the line and yield until pedestrians have fully crossed the road",
    "It's for pedestrians, not trains.",
    "It's a crossover, not a two-way stop.",
    "It's for pedestrians."
@@ -12024,11 +12024,11 @@
   "topic": "Pavement markings",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
   "q": "What do these markings around the bridge pier mean?",
-  "a": "Solid lines guide traffic away from fixed objects. Yellow and black markings warn of the object",
+  "a": "Lines guide you away from the pier",
   "d": [
    "No stopping under bridges",
    "Lane for trucks only",
-   "Parking area"
+   "Parking area for the bridge crew"
   ],
   "trick": "Lines + stripes = obstacle, steer clear.",
   "official": false,
@@ -12044,7 +12044,7 @@
   ],
   "set": "T12",
   "why": [
-   "Solid lines guide you away from fixed objects. Yellow and black stripes warn of the object.",
+   "Solid lines guide traffic away from fixed objects. Yellow and black markings warn of the object",
    "They're about avoiding the object.",
    "They're for all traffic.",
    "They're not parking markings."
@@ -12081,16 +12081,16 @@
    "No Stopping is the never rule.",
    "There's no time allowance."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "Stop, Stand, Park",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "Between two of these signs, when may you stop your vehicle?",
-  "a": "Only to load or unload passengers or merchandise",
+  "a": "Only to load or unload passengers or goods",
   "d": [
-   "Only to load or unload passengers",
+   "Only to load or unload passengers, no goods",
    "Never, not even for a moment",
    "Any time if you stay in the car"
   ],
@@ -12113,7 +12113,7 @@
    "No Stopping is the never rule.",
    "Staying in the car doesn't allow parking."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -12145,7 +12145,7 @@
    "No Parking allows loading.",
    "It applies at all times shown, not only nights."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -12173,7 +12173,7 @@
    "No Standing allows passengers only.",
    "Do Not Enter means you can't drive in at all."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -12201,7 +12201,7 @@
    "Do Not Enter means you can't drive in.",
    "No Pedestrians is about people walking."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -12229,7 +12229,7 @@
    "No Parking lets you load and drop off.",
    "Permit parking lets permit holders park."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
@@ -12261,14 +12261,14 @@
    "The lights decide, not set hours.",
    "The lights decide, not whether you see kids."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "School zones",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "In the zone marked by this sign, will school buses use their red lights and stop arm?",
-  "a": "No. Buses load there without the red lights and stop arm",
+  "a": "No. They load without red lights",
   "d": [
    "Yes, every bus stops with red lights here",
    "Yes, it is a school bus depot entrance",
@@ -12288,19 +12288,19 @@
   ],
   "set": "T05",
   "why": [
-   "No. Buses load in this zone without their red lights and stop arm.",
+   "No. Buses load there without the red lights and stop arm. No. Buses load in this zone without their red lights and stop arm.",
    "Buses don't use the lights here.",
    "It's a loading zone, not a depot.",
    "It's a loading zone, not a lot."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Regulatory signs > Here are some common regulatory signs:"
  },
  {
   "sec": "signs",
   "topic": "School zones",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What should you do when you see this sign?",
-  "a": "Slow down, take extra care, and watch for children and a school bus with red lights flashing",
+  "a": "Slow down and watch for a school bus",
   "d": [
    "Stop and wait for the bus",
    "Bus lane, cars not allowed",
@@ -12320,12 +12320,12 @@
   ],
   "set": "T05",
   "why": [
-   "A hidden school bus stop ahead: slow down and watch for children and a bus with red lights flashing.",
+   "Slow down, take extra care, and watch for children and a school bus with red lights flashing. A hidden school bus stop ahead: slow down and watch for children and a bus with red lights flashing.",
    "Stop only if the bus has its red lights flashing.",
    "It's a warning, not a bus lane.",
    "Never speed up near a school bus stop."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "signs",
@@ -12416,11 +12416,11 @@
   "topic": "Sign shapes and colours",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "Regulatory signs, which give a direction you must obey, are usually:",
-  "a": "Rectangular or square, white or black background, black, white or coloured letters",
+  "a": "Rectangular or square",
   "d": [
-   "Diamond-shaped and yellow",
-   "Triangle with a red border",
-   "Orange diamond"
+   "Diamond-shaped and yellow in colour",
+   "A triangle with a red border",
+   "An orange diamond with black letters"
   ],
   "trick": "Regulatory = rule you must obey.",
   "official": false,
@@ -12432,7 +12432,7 @@
   "sprite": null,
   "set": "T01",
   "why": [
-   "Regulatory signs are usually rectangles or squares, white or black, with black, white or coloured letters.",
+   "Rectangular or square, white or black background, black, white or coloured letters. Regulatory signs are usually rectangles or squares, white or black, with black, white or coloured letters.",
    "Yellow diamonds are warnings.",
    "The yield triangle is one special shape.",
    "Orange diamonds are temporary."
@@ -12556,11 +12556,11 @@
   "topic": "Sign shapes and colours",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
   "q": "What does a yield sign look like?",
-  "a": "A triangle with a white background and a red border",
+  "a": "A white triangle with a red border",
   "d": [
    "An eight-sided red sign",
-   "A yellow diamond",
-   "A green circle"
+   "A yellow diamond with black letters",
+   "A green circle with white letters"
   ],
   "trick": "Point down = back down.",
   "official": false,
@@ -12572,7 +12572,7 @@
   "sprite": null,
   "set": "T01",
   "why": [
-   "A yield sign is a triangle, white with a red border.",
+   "A triangle with a white background and a red border. A yield sign is a triangle, white with a red border.",
    "Eight-sided red is a stop sign.",
    "Yellow diamonds are warnings.",
    "A green circle means allowed."
@@ -12586,9 +12586,9 @@
   "q": "What does the slow-moving vehicle sign look like?",
   "a": "Orange triangle with a red border",
   "d": [
-   "Yellow diamond",
-   "Red octagon",
-   "Green rectangle"
+   "Yellow diamond with black border",
+   "Red octagon with white letters",
+   "Green rectangle with white letters"
   ],
   "trick": "Orange triangle = slow vehicle.",
   "official": false,
@@ -12605,7 +12605,7 @@
    "Red octagons are stop signs.",
    "Green rectangles are information."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Other signs > Here are some other common signs:"
  },
  {
   "sec": "signs",
@@ -12633,7 +12633,7 @@
    "Speed tabs give a safe speed.",
    "Hazard stripes mark objects near the road."
   ],
-  "hs": "Signs"
+  "hs": "Signs > Warning signs > Here are some common warning signs:"
  },
  {
   "sec": "rules",
@@ -12642,9 +12642,9 @@
   "q": "May the windshield or front door windows be coated so people cannot see inside?",
   "a": "No. They must not be coated to block the view in",
   "d": [
-   "Yes, any tint is fine",
-   "Only the windshield",
-   "Yes, if you can still see out"
+   "Yes, any tint at all is fine",
+   "Only the windshield may be coated",
+   "Yes, as long as you can still see out"
   ],
   "trick": "Front glass: see out and see in.",
   "official": false,
@@ -12656,7 +12656,7 @@
   "sprite": null,
   "set": "T16",
   "why": [
-   "The handbook says the windshield and front door windows must not be coated to keep someone from seeing inside.",
+   "Windshield and front door windows must not be coated to block the view in.",
    "Not any tint: coatings that block the view in are not allowed on those windows.",
    "The front door windows count too, not just the windshield.",
    "Seeing out is not enough. Others must be able to see in through those windows."
@@ -12685,7 +12685,7 @@
   "sprite": null,
   "set": "T29",
   "why": [
-   "The handbook says don't stop on the travelled portion of the road in blowing snow. You could be the first link in a chain-reaction collision.",
+   "Don't stop on the travelled road in a whiteout. You could cause a chain-reaction crash.",
    "Stopping in your lane is exactly what the handbook says not to do.",
    "A horn does not stop drivers behind who cannot see you.",
    "It is unsafe on any road, not only freeways."
@@ -12698,11 +12698,11 @@
   "topic": "Roundabouts",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-directions",
   "q": "A large truck is going through a roundabout. You should:",
-  "a": "Give it plenty of room. It may swing wide or use both lanes",
+  "a": "Give it room. It may swing wide",
   "d": [
    "Drive beside it in the other lane",
-   "Pass it inside the roundabout",
-   "Follow close so you exit together"
+   "Pass it inside the roundabout while it turns",
+   "Follow it closely so you exit together"
   ],
   "trick": "Big truck in a roundabout: give it room.",
   "official": false,
@@ -12714,7 +12714,7 @@
   "sprite": null,
   "set": "T21",
   "why": [
-   "Large vehicles may swing wide or need both lanes and the apron. Give them plenty of room.",
+   "Give it plenty of room. It may swing wide or use both lanes. Large vehicles may swing wide or need both lanes and the apron. Give them plenty of room.",
    "Beside a truck in a roundabout is where it may swing into you.",
    "Do not pass large vehicles in a roundabout. Give them room.",
    "Following close cuts your space and view."
@@ -12727,11 +12727,11 @@
   "topic": "Towing",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/towing",
   "q": "Before you tow a trailer on a public road, it must:",
-  "a": "Be registered, with its own licence plate and permit",
+  "a": "Be registered, with its own plate",
   "d": [
-   "Use the plate from your car",
+   "Use the licence plate from your car",
    "Be registered only if it is over 1,360 kg",
-   "Need nothing if it is for camping"
+   "Need nothing at all if it is for camping"
   ],
   "trick": "Trailer = its own vehicle, its own plate.",
   "official": false,
@@ -12743,7 +12743,7 @@
   "sprite": null,
   "set": "T34",
   "why": [
-   "A trailer is a separate vehicle. You register it, get a plate and permit, and carry the permit.",
+   "Be registered, with its own licence plate and permit. A trailer is a separate vehicle. You register it, get a plate and permit, and carry the permit.",
    "The trailer gets its own plate, attached at the back where it is clearly visible.",
    "Every trailer on a public road must be registered, not only heavy ones.",
    "Camping trailers are trailers too. They must be registered."
@@ -12758,9 +12758,9 @@
   "q": "When you tow a trailer, a sudden stop can make the trailer:",
   "a": "Jackknife or slide sideways, so leave more following distance",
   "d": [
-   "Stop faster than your car",
-   "Unhitch safely by itself",
-   "Nothing, trailers have their own brakes"
+   "Stop faster than your own car does",
+   "Unhitch itself safely without any help",
+   "Nothing at all, since trailers have their own brakes"
   ],
   "trick": "Towing? Double the space, no sudden stops.",
   "official": false,
@@ -12772,7 +12772,7 @@
   "sprite": null,
   "set": "T34",
   "why": [
-   "The handbook says a sudden stop can make a trailer jackknife, slide sideways or shift its load. Leave more space ahead.",
+   "A sudden stop can make a trailer jackknife, slide sideways or shift its load. Leave more space ahead.",
    "A trailer adds weight and makes stopping take longer, not shorter.",
    "Coming unhitched is a danger, never a safe outcome.",
    "Even with trailer brakes, sudden stops can still jackknife it."
@@ -12797,7 +12797,7 @@
   "desc": null,
   "id": "R281",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T33",
   "why": [
@@ -12826,11 +12826,11 @@
   "desc": null,
   "id": "R282",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T33",
   "why": [
-   "The handbook says six months are added to your current suspension, plus fines in the thousands and possible jail.",
+   "Six months are added to your current suspension, plus fines in the thousands and possible jail.",
    "Something is added: six months, plus fines.",
    "It is six months, not 30 days.",
    "Five years is for failing to stop for police."
@@ -12855,7 +12855,7 @@
   "desc": null,
   "id": "R283",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T33",
   "why": [
@@ -12872,7 +12872,7 @@
   "topic": "Suspensions",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
   "q": "Does vehicle impoundment apply if the car was borrowed from a friend or rented?",
-  "a": "Yes. It applies no matter who owns it",
+  "a": "Yes, whoever owns the car",
   "d": [
    "No, only if you own it",
    "Only for rental cars",
@@ -12884,11 +12884,11 @@
   "desc": null,
   "id": "R284",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T33",
   "why": [
-   "Impoundment applies whether the vehicle is borrowed, from an employer, or rented. The owner pays towing and storage.",
+   "Yes. It applies no matter who owns it. Impoundment applies to borrowed, employer and rental vehicles too.",
    "Not owning the car does not stop impoundment.",
    "It applies to any vehicle, not only rentals.",
    "It can apply the first time."
@@ -12903,9 +12903,9 @@
   "q": "If you are 21 or under and convicted of driving with alcohol in your system, you face a fine and:",
   "a": "At least a 30-day licence suspension",
   "d": [
-   "A warning only",
-   "A 3-day suspension",
-   "Two demerit points only"
+   "A warning letter only, no suspension",
+   "A 3-day suspension and no fine",
+   "Two demerit points and nothing more"
   ],
   "trick": "21 and under: zero, or 30 days off.",
   "official": false,
@@ -12913,9 +12913,9 @@
   "desc": null,
   "id": "R285",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T32",
+  "set": "T35",
   "why": [
    "On top of the 24-hour roadside suspension, a conviction brings a fine and at least a 30-day suspension.",
    "It is not just a warning.",
@@ -12942,7 +12942,7 @@
   "desc": null,
   "id": "R286",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
   "set": "T33",
   "why": [
@@ -12971,11 +12971,11 @@
   "desc": null,
   "id": "R287",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T32",
+  "set": "T35",
   "why": [
-   "The handbook says Criminal Code convictions remain on your record for a minimum of 10 years.",
+   "Criminal Code convictions remain on your record for a minimum of 10 years.",
    "Two years is how long demerit points stay.",
    "It is at least 10 years.",
    "One year is the first suspension length, not the record time."
@@ -12990,9 +12990,9 @@
   "q": "Which GPS use is allowed while driving?",
   "a": "Viewing a GPS screen that is built in or securely mounted",
   "d": [
-   "Typing an address on a hand-held phone",
-   "Holding the phone to check the map",
-   "Watching a video on the GPS"
+   "Typing an address into a hand-held phone",
+   "Holding your phone in your hand to check the map",
+   "Watching a video on the GPS screen as you go"
   ],
   "trick": "GPS: mounted and look, never hold.",
   "official": false,
@@ -13017,11 +13017,11 @@
   "topic": "Emergency vehicles",
   "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-particular-situations",
   "q": "Slowing for a stopped emergency vehicle in a manual car, you should slow down with:",
-  "a": "Your brakes, so your brake lights warn drivers behind",
+  "a": "Your brakes, so brake lights warn others",
   "d": [
-   "Only by shifting down",
-   "The parking brake",
-   "Only by lifting off the gas"
+   "Only by shifting down to a lower gear",
+   "The parking brake, pulled gently",
+   "Only by lifting your foot off the gas"
   ],
   "trick": "Slow for flashers: brake early, gently.",
   "official": false,
@@ -13033,7 +13033,7 @@
   "sprite": null,
   "set": "T26",
   "why": [
-   "The handbook recommends brakes, not downshifting, so your brake lights show and you keep full control. Brake early and gradually.",
+   "Your brakes, so your brake lights warn drivers behind. Brakes, not downshifting, so your brake lights show and you keep full control. Brake early and gradually.",
    "Shifting down does not light your brake lights.",
    "The parking brake is not how you slow in traffic.",
    "Brake lights tell others you are slowing. Use the brakes."
@@ -13062,7 +13062,7 @@
   "sprite": null,
   "set": "T29",
   "why": [
-   "The handbook says check the forecast and, with a fog warning, delay your trip until it clears.",
+   "Check the forecast and, with a fog warning, delay your trip until it clears.",
    "Speeding into fog is the opposite of safe.",
    "High beams reflect off fog and make it worse.",
    "Following close leaves no time to stop."
@@ -13078,8 +13078,8 @@
   "a": "Pass only when safe and leave as much space as possible",
   "d": [
    "Honk so the horse knows you are there",
-   "Pass close and quickly",
-   "Flash your high beams"
+   "Pass close and quickly to get it over with",
+   "Flash your high beams as you pass"
   ],
   "trick": "Horse ahead: slow, wide, quiet.",
   "official": false,
@@ -13091,7 +13091,7 @@
   "sprite": null,
   "set": "T25",
   "why": [
-   "The handbook says slow down, keep a safe distance and leave as much space as possible when passing so the horse is not startled.",
+   "Slow down, keep a safe distance and leave as much space as possible when passing so the horse is not startled.",
    "A horn can scare the horse.",
    "Passing close can startle the horse into the road.",
    "Bright lights can startle the horse too."
@@ -13149,7 +13149,7 @@
   "sprite": null,
   "set": "T31",
   "why": [
-   "The handbook says street racers run the risk of Criminal Code charges.",
+   "Street racers run the risk of Criminal Code charges.",
    "It is far more than a bylaw matter.",
    "You can be charged even if no one is hurt.",
    "It is not just a warning."
@@ -13178,7 +13178,7 @@
   "sprite": null,
   "set": "T31",
   "why": [
-   "The handbook lists intentionally cutting off another vehicle as aggressive driving.",
+   "Intentionally cutting off another vehicle as aggressive driving.",
    "Driving the limit in the right lane is normal.",
    "Signalling early is good driving.",
    "A bigger gap is safe driving, not aggressive."
@@ -13236,7 +13236,7 @@
   "sprite": null,
   "set": "T11",
   "why": [
-   "With no pedestrian signals, pedestrians may cross on a green light, but not on a flashing green or a left-turn green arrow.",
+   "Walkers may cross on a green light, but not on a flashing green or a green arrow.",
    "Not any green: flashing green and green arrows do not count.",
    "It is about the signal, not traffic.",
    "The rule does not change at night."
@@ -13251,9 +13251,9 @@
   "q": "The orange hand appears while a pedestrian is already crossing. Who has the right-of-way?",
   "a": "The pedestrian, until they finish crossing",
   "d": [
-   "You, once the hand shows",
-   "Whoever is faster",
-   "Turning drivers"
+   "You, once the orange hand appears",
+   "Whoever is moving faster at that moment",
+   "Turning drivers, who are already in the intersection"
   ],
   "trick": "Already crossing? Still their right-of-way.",
   "official": false,
@@ -13290,11 +13290,11 @@
   "desc": null,
   "id": "R295",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T32",
+  "set": "T35",
   "why": [
-   "The handbook says the mandatory Back on Track program is for all drivers convicted of impaired, driving-related Criminal Code offences. The licence stays suspended until it is done.",
+   "The mandatory Back on Track program is for all drivers convicted of impaired, driving-related Criminal Code offences. The licence stays suspended until it is done.",
    "A defensive driving course is not the required program.",
    "A road test is not the remedial program.",
    "The suspension stays until the program is done."
@@ -13319,11 +13319,11 @@
   "desc": null,
   "id": "R296",
   "weak": false,
-  "group": "Demerits, alcohol and suspensions",
+  "group": "Demerits, impaired driving and suspensions",
   "sprite": null,
-  "set": "T32",
+  "set": "T35",
   "why": [
-   "The handbook says one year for a first offence and two years for a later one.",
+   "One year for a first offence and two years for a later one.",
    "30 days is the novice-violation suspension.",
    "Six months is what is added for driving while suspended under the HTA.",
    "Five years is for failing to stop for police."
@@ -13352,7 +13352,7 @@
   "sprite": null,
   "set": "T34",
   "why": [
-   "The handbook says they can examine your vehicle, its equipment and any trailer at any time. An unsafe vehicle can be taken off the road.",
+   "Police can examine your vehicle at any time. Unsafe vehicles come off the road.",
    "It is not only after a crash.",
    "There is no once-a-year limit.",
    "They do not need your permission."
@@ -13367,9 +13367,9 @@
   "q": "For the best traction in winter, the handbook recommends:",
   "a": "Four winter or all-weather tires with the same tread",
   "d": [
-   "Winter tires on the front only",
-   "Summer tires with more air",
-   "Two new tires on the back only"
+   "Winter tires on the front wheels only",
+   "Summer tires with extra air pressure in them",
+   "Two new tires on the back wheels only"
   ],
   "trick": "Winter: four matching tires.",
   "official": false,
@@ -13381,7 +13381,7 @@
   "sprite": null,
   "set": "T34",
   "why": [
-   "The handbook recommends four winter or all-weather tires with the same tread pattern, and similar tires on all four wheels.",
+   "Four winter or all-weather tires with the same tread pattern, and similar tires on all four wheels.",
    "Mixing tires front and back hurts control.",
    "Summer tires do not grip in snow and ice.",
    "Use similar tires on all four wheels."
@@ -13396,9 +13396,9 @@
   "q": "Which belongs in your car as winter emergency supplies?",
   "a": "A shovel, booster cables, flares, a blanket and a towing chain",
   "d": [
-   "Only a phone charger",
-   "Spare summer tires",
-   "Nothing, roadside help is enough"
+   "Only a phone charger and a small flashlight",
+   "A set of spare summer tires in the trunk",
+   "Nothing, since roadside help is always quick"
   ],
   "trick": "Winter kit: shovel, cables, flares, blanket.",
   "official": false,
@@ -13410,12 +13410,273 @@
   "sprite": null,
   "set": "T34",
   "why": [
-   "The handbook lists a shovel, booster cables, emergency flares or warning lights, a blanket and a towing chain. Carry extra washer fluid too.",
+   "A shovel, booster cables, emergency flares or warning lights, a blanket and a towing chain. Carry extra washer fluid too.",
    "A charger helps, but it is not the kit the handbook lists.",
    "Summer tires do not help in a storm.",
    "Help can take hours in a storm."
   ],
   "hs": "Maintaining your vehicle > Winter maintenance",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "You have been drinking and are sitting behind the wheel of a parked car. Can you be charged with impaired driving?",
+  "a": "Yes. The vehicle does not have to be moving",
+  "d": [
+   "No, not unless the car is moving",
+   "No, not if the keys are in your pocket",
+   "Only if you drove there"
+  ],
+  "trick": "Impaired behind the wheel = chargeable.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R300",
+  "weak": false,
+  "group": "Demerits, impaired driving and suspensions",
+  "sprite": null,
+  "set": "T35",
+  "why": [
+   "You can be charged if you are impaired behind the wheel, even if you have not started to drive.",
+   "The car does not need to be moving.",
+   "Keys in your pocket do not matter. Being impaired behind the wheel does.",
+   "It does not depend on how you got there."
+  ],
+  "hs": "Other ways to lose your licence > Impaired driving",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "If you fail or refuse a police demand for a breath, drug test or sample, you will be:",
+  "a": "Charged under the Criminal Code",
+  "d": [
+   "Given a written warning only",
+   "Suspended for 24 hours only",
+   "Asked to come back tomorrow"
+  ],
+  "trick": "Refuse = charged.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R301",
+  "weak": false,
+  "group": "Demerits, impaired driving and suspensions",
+  "sprite": null,
+  "set": "T35",
+  "why": [
+   "Failing or refusing any of these demands means a Criminal Code charge.",
+   "A warning is not the penalty.",
+   "A 24-hour roadside suspension is a different, lesser measure.",
+   "Police do not let you come back later."
+  ],
+  "hs": "Other ways to lose your licence > Alcohol",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "At a roadside spot check, can police stop any driver to see if alcohol or drug testing is needed?",
+  "a": "Yes, they can stop any driver",
+  "d": [
+   "Only drivers who were speeding",
+   "Only drivers who were swerving",
+   "Only drivers leaving a bar"
+  ],
+  "trick": "Spot check: any driver.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R302",
+  "weak": false,
+  "group": "Demerits, impaired driving and suspensions",
+  "sprite": null,
+  "set": "T35",
+  "why": [
+   "The police can stop any driver to decide if alcohol or drug testing is required.",
+   "They do not need to see speeding first.",
+   "They do not need to see swerving first.",
+   "They are not limited to drivers leaving bars."
+  ],
+  "hs": "Other ways to lose your licence > Alcohol",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "You start a new prescription medicine. Before you drive, you should:",
+  "a": "Ask your doctor or pharmacist about side effects like drowsiness",
+  "d": [
+   "Drive as usual, because prescriptions are always safe",
+   "Only worry about illegal drugs and alcohol",
+   "Wait and see if you feel sleepy once on the road"
+  ],
+  "trick": "New medicine? Ask before you drive.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R303",
+  "weak": false,
+  "group": "Demerits, impaired driving and suspensions",
+  "sprite": null,
+  "set": "T35",
+  "why": [
+   "Some prescription and over-the-counter drugs can impair driving. Ask your doctor or pharmacist about side effects.",
+   "Not all prescriptions are safe to drive on.",
+   "Legal medicine can impair you too.",
+   "Find out before you drive, not during."
+  ],
+  "hs": "Other ways to lose your licence > Drugs",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "If you drink and drive and are in a collision, your insurance company:",
+  "a": "Might not pay for medical costs or damage",
+  "d": [
+   "Will always cover everything you claim",
+   "Will cover you if you report the crash",
+   "Must pay only the other driver"
+  ],
+  "trick": "Drink and drive: insurance may not pay.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R304",
+  "weak": false,
+  "group": "Demerits, impaired driving and suspensions",
+  "sprite": null,
+  "set": "T35",
+  "why": [
+   "Might not pay for medical costs or vehicle damage. Your insurance company might not pay for your medical costs or for vehicle damage, and your costs may rise.",
+   "It will not always pay.",
+   "Reporting the crash does not guarantee payment.",
+   "It is not limited to paying the other driver."
+  ],
+  "hs": "Other ways to lose your licence > Consider the consequences of impaired driving",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Impaired driving",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence",
+  "q": "After a Criminal Code conviction that is not alcohol-related, what remedial program applies?",
+  "a": "A Ministry of Transportation driver-improvement interview",
+  "d": [
+   "The Back on Track program for impaired drivers",
+   "Nothing extra, the court fine is enough",
+   "A new knowledge test and nothing more"
+  ],
+  "trick": "No alcohol: interview. Impaired: Back on Track.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R310",
+  "weak": false,
+  "group": "Demerits, impaired driving and suspensions",
+  "sprite": null,
+  "set": "T35",
+  "why": [
+   "Drivers convicted of non-drinking Criminal Code driving offences must complete a Ministry driver-improvement interview.",
+   "Back on Track is for impaired and drinking-related convictions.",
+   "There is a required program.",
+   "A knowledge test is not the program."
+  ],
+  "hs": "Other ways to lose your licence > Driver-improvement interview",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Collisions",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies",
+  "q": "At a minor collision scene, if it is safe, what should you also do?",
+  "a": "Take photos of the scene",
+  "d": [
+   "Move the vehicles back into the lane",
+   "Admit fault right away",
+   "Tell witnesses to leave"
+  ],
+  "trick": "Safe? Take photos.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R306",
+  "weak": false,
+  "group": "Night, weather and emergencies",
+  "sprite": null,
+  "set": "T30",
+  "why": [
+   "If you have a camera or phone and it is safe, take photos of the scene.",
+   "Vehicles belong off the road, not in the lane.",
+   "Do not rush to admit fault. Give police and the other driver the required information.",
+   "Get the names and numbers of witnesses."
+  ],
+  "hs": "Dealing with emergencies > In a collision where no one is injured",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Collisions",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies",
+  "q": "You smell fuel at a collision. What should nobody do near the vehicles?",
+  "a": "Smoke, light a match or put flares near them",
+  "d": [
+   "Call for help from a safe distance",
+   "Turn on their emergency flashers",
+   "Turn off all of the engines"
+  ],
+  "trick": "Fuel leak: no flame, no flares.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R308",
+  "weak": false,
+  "group": "Night, weather and emergencies",
+  "sprite": null,
+  "set": "T30",
+  "why": [
+   "Do not let anyone smoke, light a match or put flares near any vehicle in case of a fuel leak.",
+   "Calling for help is the first step.",
+   "Flashers are recommended.",
+   "Turning off engines is recommended."
+  ],
+  "hs": "Dealing with emergencies > In a collision where someone is injured",
+  "v30": 1
+ },
+ {
+  "sec": "rules",
+  "topic": "Fog",
+  "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather",
+  "q": "Your car has fog lights. In fog, you should use them:",
+  "a": "In addition to your low beams",
+  "d": [
+   "Instead of your headlights",
+   "With high beams only",
+   "Only when parked"
+  ],
+  "trick": "Fog lights plus low beams.",
+  "official": false,
+  "img": null,
+  "desc": null,
+  "id": "R309",
+  "weak": false,
+  "group": "Night, weather and emergencies",
+  "sprite": null,
+  "set": "T28",
+  "why": [
+   "Use fog lights in addition to your low beams.",
+   "They do not replace your headlights.",
+   "High beams reflect off the fog and make it worse.",
+   "Use them while driving in the fog."
+  ],
+  "hs": "Driving at night and in bad weather > Fog",
   "v30": 1
  }
 ]

@@ -585,7 +585,8 @@
    "R185",
    "R186",
    "R187",
-   "R192"
+   "R192",
+   "R309"
   ]
  },
  {
@@ -627,7 +628,9 @@
    "R208",
    "R209",
    "R210",
-   "R211"
+   "R211",
+   "R306",
+   "R308"
   ]
  },
  {
@@ -660,8 +663,8 @@
  {
   "id": "T32",
   "sec": "rules",
-  "group": "Demerits, alcohol and suspensions",
-  "name": "Demerits, alcohol and suspensions 1 of 2",
+  "group": "Demerits, impaired driving and suspensions",
+  "name": "Demerit points",
   "qids": [
    "R220",
    "R221",
@@ -675,22 +678,31 @@
    "R229",
    "R230",
    "R231",
-   "R232",
-   "R285",
-   "R287",
-   "R295",
-   "R296"
+   "R232"
   ]
  },
  {
   "id": "T33",
   "sec": "rules",
-  "group": "Demerits, alcohol and suspensions",
-  "name": "Demerits, alcohol and suspensions 2 of 2",
+  "group": "Demerits, impaired driving and suspensions",
+  "name": "Licence suspensions",
   "qids": [
    "R233",
    "R244",
    "R245",
+   "R281",
+   "R282",
+   "R283",
+   "R284",
+   "R286"
+  ]
+ },
+ {
+  "id": "T35",
+  "sec": "rules",
+  "group": "Demerits, impaired driving and suspensions",
+  "name": "Impaired driving and drugs",
+  "qids": [
    "R234",
    "R235",
    "R236",
@@ -700,11 +712,16 @@
    "R240",
    "R241",
    "R242",
-   "R281",
-   "R282",
-   "R283",
-   "R284",
-   "R286"
+   "R285",
+   "R287",
+   "R295",
+   "R296",
+   "R300",
+   "R301",
+   "R302",
+   "R303",
+   "R304",
+   "R310"
   ]
  },
  {
