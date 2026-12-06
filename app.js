@@ -742,12 +742,12 @@
     else if (view === "mock" && mock) app.innerHTML = mockView();
     else if (view === "progress") app.innerHTML = progressView();
     else if (view === "intro" || (view === "home" && S.g.intro !== 1)) { view = "intro"; app.innerHTML = introView(); wireIntro(); }
-    else { view = "home"; app.innerHTML = homeView(); centerCurrent(); }
+    else { view = "home"; app.innerHTML = homeView(); document.documentElement.style.setProperty("--hb", ((document.querySelector(".top") || { offsetHeight: 52 }).offsetHeight) + "px"); centerCurrent(); }
     if (window.G1_ANIM && view === "sit") G1_ANIM.mount(app);
   }
   function centerCurrent() {
     var el = document.querySelector(".node.cur"); if (!el) return;
-    var r = el.getBoundingClientRect(), hb = (document.querySelector(".top") || { offsetHeight: 0 }).offsetHeight;
+    var r = el.getBoundingClientRect(), hb = (document.querySelector(".top") || { offsetHeight: 0 }).offsetHeight + (document.querySelector(".hrow") || { offsetHeight: 0 }).offsetHeight;
     window.scrollTo(0, Math.max(0, window.pageYOffset + r.top - hb - (window.innerHeight - hb) / 2 + r.height / 2));
   }
   function go(v) { view = v; location.hash = "#" + v; if (v !== "home") window.scrollTo(0, 0); render(); }
