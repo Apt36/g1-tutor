@@ -202,3 +202,40 @@ body.inround .foot{display:none}
 .sbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);font:inherit;text-align:left;cursor:pointer}
 .sbtn span{color:var(--starOn);font-size:14px;letter-spacing:1px}
 .sbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* v31: Ready to book meter, weak spots chip, strength bars, intro cards */
+.hstrip{margin:8px 12px 0;display:flex;flex-direction:column;gap:8px}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rdy{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.rdy .dots{display:inline-flex;gap:5px}
+.rdy .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:transparent;display:inline-block}
+.rdy .dot.on{background:var(--accent);border-color:#b38f00}
+.rdy.green{border-color:var(--okLine);background:var(--okBg);color:var(--ok)}
+.rdy.green .dot,.rdy.green .dot.on{background:var(--fill);border-color:var(--okLine)}
+.rdy.big{display:flex;width:100%;justify-content:center;font-size:17px;min-height:48px}
+.wchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--missLine);background:var(--missBg);color:var(--miss);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.wchip.off{border-color:var(--line);background:var(--card);color:var(--muted);cursor:default;font-weight:600}
+.wchip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.strs{display:flex;flex-direction:column;gap:5px}
+.srow2{display:flex;align-items:center;gap:8px;font-size:13px}
+.srow2 .sl{width:44px;color:var(--muted)}
+.srow2 b{width:38px;text-align:right}
+.sbar{position:relative;flex:1;height:10px;border-radius:6px;background:var(--lockBg);overflow:hidden}
+.sbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.sbar .se{background:var(--muted);opacity:.35}
+.sbar .st{background:var(--fill)}
+.hist{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}
+.hd{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;border:2px solid var(--line)}
+.hd.g{background:var(--fill);color:var(--onFill);border-color:var(--okLine)}
+.hd.p{background:var(--card);color:var(--text);border-color:#b38f00}
+.hd.f{background:var(--missBg);color:var(--miss);border-color:var(--missLine)}
+.intro{display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 120px);padding:6px 0}
+.irow{display:flex;justify-content:space-between;align-items:center}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:1}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.slide .ic{font-size:64px;line-height:1.1}
+.slide h1{margin:4px 0 10px;font-size:26px}
+.slide ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:18px;font-weight:600}
+.idots{display:flex;gap:8px;justify-content:center}
+.idots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.idots i.on{background:var(--text)}
