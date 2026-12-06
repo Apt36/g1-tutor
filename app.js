@@ -2,8 +2,7 @@
 (function () {
   "use strict";
   var KEY = "g1tutor.v1";
-  var GOAL = "2026-12-31";
-  var PER_SECTION = 20, PASS_EACH = 16, READY_SCORE = 18, READY_RUN = 5;
+  var PER_SECTION = 20, PASS_EACH = 16, READY_SCORE = 18, READY_RUN = 3;
   var LEVELS = {
     1: { short: "L1", name: "Learn", what: "A short teaching card first, then the question. You see the answer and why right away." },
     2: { short: "L2", name: "Practice", what: "Question first. Then the right answer, why it is right, why each wrong answer is wrong, and the trick." },
@@ -13,7 +12,7 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {}, SMART = [];
   var app = document.getElementById("app");
   var level = 0; /* 0 = auto (the app picks the level per topic) */
-  var VER = window.G1_VERSION || "v30";
+  var VER = window.G1_VERSION || "v31";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -51,6 +50,14 @@
     for (var k in d) if (s.g[k] === undefined || s.g[k] === null && k !== "goalDone") s.g[k] = d[k];
     if (s.g.ui27 !== 1) { s.g.quick = true; s.g.ui27 = 1; }
     s.g.recent = s.g.recent || {};
+    if (s.g.ui31 !== 1) {
+      var had = (s.sittings && s.sittings.length) || (s.mocks && s.mocks.length) || s.g.xp > 0 || (s.topics && Object.keys(s.topics).length) || (s.q && Object.keys(s.q).length);
+      if (s.g.intro === undefined) s.g.intro = had ? 1 : 0;
+      if (s.g.target === undefined) s.g.target = had ? "2026-12-31" : null;
+      /* seed "right in separate rounds" from the old answer history so past progress is not lost */
+      Object.keys(s.q || {}).forEach(function (id) { var r = s.q[id]; if (r && r.wr === undefined) { var h = r.hist || [], k = 0; while (k < h.length && h[h.length - 1 - k][2]) k++; r.wr = Math.min(2, k); } });
+      s.g.ui31 = 1;
+    }
     s.mastered = s.mastered || { 1: {}, 2: {}, 3: {} }; [1, 2, 3].forEach(function (l) { s.mastered[l] = s.mastered[l] || {}; });
     s.topics = s.topics || {}; s.mocks = s.mocks || []; s.sittings = s.sittings || [];
     if (s.g.ui30 !== 1) {
@@ -81,12 +88,17 @@
     return Object.keys(S.q).filter(function (id) { return BY[id] && S.q[id].due && S.q[id].due <= t; })
       .sort(function (a, b) { return S.q[a].due < S.q[b].due ? -1 : S.q[a].due > S.q[b].due ? 1 : S.q[b].bad - S.q[a].bad; });
   }
-  function weakIds() {
-    var scored = BANK.map(function (q) { var r = S.q[q.id]; var s = (r ? r.bad * 2 - r.ok : 0) + (q.weak ? 1 : 0); return { id: q.id, s: s, missed: r ? r.bad : 0, weak: q.weak }; })
-      .filter(function (x) { return x.missed > 0 || x.weak; });
-    scored.sort(function (a, b) { return b.s - a.s; });
-    return scored.slice(0, 15).map(function (x) { return x.id; });
+  function weakIds() { return weakList(); }
+  /* a question counts as a "round hit" when it was right on the first try in a round; two hits in separate rounds clears a weak spot */
+  function roundResult(id, hit) { var r = S.q[id]; if (!r) return; r.wr = hit ? Math.min(2, (r.wr || 0) + 1) : 0; }
+  function weakList() {
+    var list = BANK.filter(function (q) { var r = S.q[q.id]; return r && r.bad > 0 && (r.wr || 0) < 2; });
+    list.sort(function (a, b) { var ra = S.q[a.id], rb = S.q[b.id]; return (rb.bad * 2 - (rb.wr || 0) * 2 + (rb.ok === 0 ? 2 : 0)) - (ra.bad * 2 - (ra.wr || 0) * 2 + (ra.ok === 0 ? 2 : 0)); });
+    return list.map(function (q) { return q.id; });
   }
+  function answeredCount() { var n = 0; BANK.forEach(function (q) { if (S.q[q.id] && S.q[q.id].n) n++; }); return n; }
+  function isStrong(id) { var r = S.q[id], h = r && r.hist; return !!h && h.length >= 2 && h[h.length - 1][2] === 1 && h[h.length - 2][2] === 1; }
+  function strength(ids) { var seen = 0, strong = 0; ids.forEach(function (id) { var r = S.q[id]; if (r && r.n) seen++; if (isStrong(id)) strong++; }); var n = ids.length; return { n: n, seen: seen, strong: strong, pct: n ? Math.round(strong / n * 100) : 0, seenPct: n ? Math.round(seen / n * 100) : 0 }; }
   function readyRun() { var n = 0; for (var i = S.mocks.length - 1; i >= 0; i--) { if (S.mocks[i].signs >= READY_SCORE && S.mocks[i].rules >= READY_SCORE) n++; else break; } return n; }
   function topicDone(setId, lvl) { return !!(S.topics[setId] && S.topics[setId][lvl]); }
 
@@ -258,7 +270,7 @@
     var x = xq(q), o = "", ph = x.ph && (window.G1_PHOTO || {})[x.ph];
     if (ph) o += '<p class="small">Photo: ' + esc(ph.by) + ", " + esc(ph.lic) + ', <a href="' + esc(ph.url) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>';
     if (x.p && (x.p.indexOf("f:") === 0 || (x.fp || "").indexOf("f:") === 0)) o += '<p class="small">Diagram: Official MTO Driver\'s Handbook, Ontario</p>';
-    if (x.ex || x.sq) o += '<p class="small">Ottawa scenes are written for this app, not taken from the handbook.</p>';
+    if (x.ex || x.sq) o += '<p class="small">Street scenes are written for this app, not taken from the handbook. Rules are the same across Ontario.</p>';
     return o;
   }
   function srcLink(q, label) { return '<a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + esc(label || (q.hs ? "Handbook: " + q.hs : "Handbook section")) + "</a>"; }
@@ -268,7 +280,7 @@
     if (!ids.length) { toast("Nothing in this set right now"); return; }
     var order = lvl === 1 ? ids.slice() : shuffle(ids);
     extra = extra || {};
-    sit = { level: lvl, name: name, setId: setId || null, ids: ids.slice(), queue: order, items: {}, cur: null, done: false, steps: 0, combo: 0, best: 0, xp: 0, quick: !!extra.quick, parent: extra.parent || null, newBadges: [], starNew: false };
+    sit = { level: lvl, name: name, setId: setId || null, ids: ids.slice(), queue: order, items: {}, cur: null, done: false, steps: 0, combo: 0, best: 0, xp: 0, quick: !!extra.quick, weak: !!extra.weak, parent: extra.parent || null, newBadges: [], starNew: false };
     ids.forEach(function (id) { sit.items[id] = { status: "new", streak: 0, attempts: 0, missedFirst: false, taught: false }; });
     view = "sit"; location.hash = "#sit"; nextItem();
   }
@@ -277,7 +289,7 @@
   function nextItem() {
     if (!sit.queue.length) { finishSitting(); return; }
     var id = sit.queue.shift(); var it = sit.items[id];
-    sit.cur = { id: id, opts: optionsFor(BY[id]), pick: -1, phase: (sit.level === 1 && !it.taught) ? "teach" : "ask" };
+    sit.cur = { id: id, opts: optionsFor(BY[id]), pick: -1, phase: (!it.taught && (sit.level === 1 || (sit.level <= 3 && !(S.q[id] && S.q[id].n)))) ? "teach" : "ask" };
     render();
   }
   function requeue(id, gap) { var pos = Math.min(gap, sit.queue.length); sit.queue.splice(pos, 0, id); }
@@ -329,6 +341,8 @@
     if (sit.setId) { S.topics[sit.setId] = S.topics[sit.setId] || {}; if (!S.topics[sit.setId][lvl]) sit.starNew = true; S.topics[sit.setId][lvl] = today(); }
     else if (sit.parent) { S.topics[sit.parent] = S.topics[sit.parent] || {}; if (!S.topics[sit.parent][lvl]) sit.starNew = true; S.topics[sit.parent][lvl] = today(); }
     if (target) S.g.recent[target] = sit.ids.slice();
+    sit.ids.forEach(function (id) { roundResult(id, !sit.items[id].missedFirst); });
+    sit.weakLeft = weakList().length;
     var bonus = 10 + (flawless ? 15 : 0) + (sit.starNew ? 30 : 0);
     sit.bonus = bonus; sit.flawless = flawless;
     addXP(bonus, sit);
@@ -347,14 +361,20 @@
     flushFx();
   }
   /* ---------- mock (Level 4) ---------- */
+  /* mock draw: spread across topic groups (every group at least once, in proportion to its size) so no area dominates */
   function drawSection(sec) {
-    var pool = shuffle(BANK.filter(function (q) { return q.sec === sec; })), out = [], seen = {};
-    for (var i = 0; i < pool.length && out.length < PER_SECTION; i++) {
-      var q = pool[i];
-      if (q.img) { if (seen[q.img]) continue; seen[q.img] = 1; }
-      out.push(q.id);
-    }
-    return out;
+    var pool = BANK.filter(function (q) { return q.sec === sec; }), groups = {}, keys, alloc = {}, rem = {}, used = 0, out = [], seen = {}, i;
+    pool.forEach(function (q) { (groups[q.group] = groups[q.group] || []).push(q); });
+    keys = Object.keys(groups);
+    keys.forEach(function (k) { var x = PER_SECTION * groups[k].length / pool.length; alloc[k] = Math.max(1, Math.floor(x)); rem[k] = x - alloc[k] + Math.random() * 0.5; used += alloc[k]; });
+    keys.sort(function (a, b) { return rem[b] - rem[a]; });
+    for (i = 0; used < PER_SECTION; i++, used++) alloc[keys[i % keys.length]]++;
+    while (used > PER_SECTION) { var big = keys.slice().sort(function (a, b) { return alloc[b] - alloc[a]; })[0]; alloc[big]--; used--; }
+    function take(q) { if (q.img) { if (seen[q.img]) return false; seen[q.img] = 1; } out.push(q.id); return true; }
+    var left = [];
+    keys.forEach(function (k) { var g = shuffle(groups[k]), got = 0; g.forEach(function (q) { if (got < alloc[k] && take(q)) got++; else left.push(q); }); });
+    shuffle(left).forEach(function (q) { if (out.length < PER_SECTION) take(q); });
+    return shuffle(out);
   }
   function startMock() {
     var ids = drawSection("signs").concat(drawSection("rules"));
@@ -366,9 +386,10 @@
     mock.items.forEach(function (it) {
       var ok = it.pick >= 0 && it.opts[it.pick].ok;
       if (ok) { if (BY[it.id].sec === "signs") signs++; else rules++; }
-      record(it.id, 4, ok, true);
+      record(it.id, 4, ok, true); roundResult(it.id, ok);
     });
     mock.done = true; mock.signs = signs; mock.rules = rules; mock.pass = signs >= PASS_EACH && rules >= PASS_EACH;
+    mock.hadRun = readyRun();
     S.mocks.push({ date: today(), signs: signs, rules: rules, pass: mock.pass });
     /* rewards on the results screen only: no effects, no sound */
     var rankBefore = rankIdx(S.g.xp);
@@ -380,11 +401,69 @@
   }
   /* ---------- views ---------- */
   function progressBar(n, total, cls) { var pct = total ? Math.round(n / total * 100) : 0; return '<div class="bar ' + (cls || "") + '" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + n + '"><i style="width:' + pct + '%"></i></div>'; }
-  function goalLine() { var left = daysBetween(today(), GOAL); return left >= 0 ? "Goal: done by December 31, 2026. " + left + (left === 1 ? " day" : " days") + " left." : "Goal date (December 31, 2026) has passed. Keep going until the readiness bar is full."; }
+  var INTRO = [
+    { ic: "📝", h: "The G1 test", l: ["Multiple choice", "Signs and rules of the road", "Not timed. Marked on the spot", "Pass mark: 80%"], src: ["drivetest.ca/tests/knowledge-tests", "https://drivetest.ca/tests/knowledge-tests/"] },
+    { ic: "🪪", h: "Bring and pay", l: ["2 pieces of ID", "Money for fees. Cash, debit or credit", "Glasses if you drive with them", "G1 package $159.75. Retest $16"], src: ["Ontario handbook, drivetest.ca/tests/fees", "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-your-drivers-licence"], note: "Fees checked Dec 2026. Confirm before you go." },
+    { ic: "🛣️", h: "How this works", l: ["Follow the path. Finish a level to open the next", "Take mocks: 20 signs + 20 rules", "3 mocks at 18+ in both: Ready to book"], flow: true },
+    { ic: "✅", h: "Good to know", l: ["Practice questions are written for this app from the official handbook", "8 are official samples", "Your progress stays on this phone"], src: ["Official MTO Driver's Handbook", "https://www.ontario.ca/document/official-mto-drivers-handbook"] }
+  ];
+  function introView() {
+    var h = '<div class="intro"><div class="irow"><span class="muted small">Welcome</span><button type="button" class="linkbtn" data-act="introskip">Skip</button></div><div class="slides" id="slides" tabindex="0" aria-label="Intro cards, swipe">';
+    INTRO.forEach(function (c, i) {
+      h += '<section class="slide" aria-label="Card ' + (i + 1) + " of " + INTRO.length + '"><div class="ic" aria-hidden="true">' + c.ic + "</div><h1>" + esc(c.h) + "</h1><ul>" + c.l.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        (c.note ? '<p class="small muted">' + esc(c.note) + "</p>" : "") + (c.src ? '<p class="small"><a href="' + esc(c.src[1]) + '" target="_blank" rel="noopener">Source: ' + esc(c.src[0]) + "</a></p>" : "") + "</section>";
+    });
+    h += '</div><div class="idots" aria-hidden="true">' + INTRO.map(function (c, i) { return '<i class="' + (i === 0 ? "on" : "") + '"></i>'; }).join("") + '</div><button type="button" class="btn primary block big" data-act="intronext" id="introBtn">Next</button></div>';
+    return h;
+  }
+  function wireIntro() {
+    var sl = document.getElementById("slides"); if (!sl) return;
+    sl.addEventListener("scroll", function () {
+      var ix = Math.round(sl.scrollLeft / sl.clientWidth), ds = document.querySelectorAll(".idots i"), b = document.getElementById("introBtn");
+      for (var k = 0; k < ds.length; k++) ds[k].className = k === ix ? "on" : "";
+      if (b) b.textContent = ix >= INTRO.length - 1 ? "Let's go" : "Next";
+    });
+  }
+  function goalLine() { if (!S.g.target) return ""; var left = daysBetween(today(), S.g.target); return left >= 0 ? "Goal: done by " + niceDate(S.g.target) + ". " + left + (left === 1 ? " day" : " days") + " left." : "Goal date has passed. Keep going until the Ready to book meter is green."; }
+  /* Ready to book meter: green only after READY_RUN mocks in a row with READY_SCORE or more out of 20 in BOTH sections. The real pass is 16. */
+  function meterHtml(cls) {
+    var run = Math.min(readyRun(), READY_RUN), ready = run >= READY_RUN, need = READY_RUN - run, d = "", k;
+    for (k = 0; k < READY_RUN; k++) d += '<i class="dot' + (k < run ? " on" : "") + '"></i>';
+    var label = ready ? "Ready to book" : need + " more mock" + (need === 1 ? "" : "s") + " at " + READY_SCORE + "+";
+    return '<div class="rdy' + (ready ? " green" : "") + (cls ? " " + cls : "") + '" role="img" aria-label="' + (ready ? "Ready to book. " + READY_RUN + " mocks in a row with " + READY_SCORE + " or more out of 20 in both sections." : need + " more mocks in a row with " + READY_SCORE + " or more out of 20 in both sections needed. Pass mark is 16.") + '"><span class="dots">' + d + '</span><span class="rl">' + label + "</span></div>";
+  }
+  function histDots() {
+    if (!S.mocks.length) return "";
+    var h = '<div class="hist" aria-label="Last mocks, lowest section score">';
+    S.mocks.slice(-6).forEach(function (m) { var lo = Math.min(m.signs, m.rules), c = lo >= READY_SCORE ? "g" : lo >= PASS_EACH ? "p" : "f"; h += '<span class="hd ' + c + '" aria-label="Mock: signs ' + m.signs + ", rules " + m.rules + '">' + lo + "</span>"; });
+    return h + "</div>";
+  }
   function readinessHtml() {
-    var run = readyRun();
-    return '<p><b>Readiness: ' + run + " of " + READY_RUN + "</b></p>" + progressBar(run, READY_RUN, "y") +
-      '<p class="muted small">Voiture\'s recommendation, not an official rule: book the real test after ' + READY_RUN + " mocks in a row with " + READY_SCORE + " or more out of 20 in both sections.</p>";
+    return meterHtml("big") + histDots() + '<p class="muted small">Green after ' + READY_RUN + " mocks in a row with " + READY_SCORE + " or more out of 20 in both signs and rules. The pass mark is 80%, so 18 gives you a safety margin. This is a study guide, not an official rule.</p>";
+  }
+  function strBars() {
+    var sg = strength(BANK.filter(function (q) { return q.sec === "signs"; }).map(function (q) { return q.id; })), ru = strength(BANK.filter(function (q) { return q.sec === "rules"; }).map(function (q) { return q.id; }));
+    function row(n, x) { return '<div class="srow2"><span class="sl">' + n + '</span><div class="sbar" role="img" aria-label="' + n + ": " + x.strong + " of " + x.n + ' questions strong, ' + x.seen + ' seen"><i class="se" style="width:' + x.seenPct + '%"></i><i class="st" style="width:' + x.pct + '%"></i></div><b>' + x.pct + "%</b></div>"; }
+    return '<div class="strs">' + row("Signs", sg) + row("Rules", ru) + "</div>";
+  }
+  function weakChip() {
+    var n = weakList().length;
+    if (n) return '<button type="button" class="wchip" data-act="weak" aria-label="Weak spots: ' + n + ' questions to fix">🎯 Weak spots <b>' + n + "</b></button>";
+    return answeredCount() >= 10 ? '<span class="wchip off">✓ No weak spots</span>' : "";
+  }
+  function homeStrip() { return '<div class="hstrip"><div class="hrow">' + meterHtml() + weakChip() + "</div>" + strBars() + "</div>"; }
+  function strengthNote() {
+    var a = strength(BANK.map(function (q) { return q.id; }));
+    if (!a.seen) return "Start at node 1. Bars fill as you get questions right twice in a row.";
+    if (a.pct < 30) return "Building. The bars show questions you got right twice in a row.";
+    if (a.pct < 70) return "Getting solid. Keep going, and use Weak spots for the rest.";
+    if (readyRun() >= READY_RUN) return "Strong, and your mocks agree.";
+    return "Strong. Now prove it with mocks.";
+  }
+  function startWeak() {
+    var ids = weakList().slice(0, 8);
+    if (!ids.length) { toast("No weak spots"); return; }
+    startSitting(2, ids, "Weak spots", null, { weak: true }); window.scrollTo(0, 0);
   }
   function setTags(id) { var h = ""; [1, 2, 3].forEach(function (l) { h += '<span class="tag' + (topicDone(id, l) ? " done" : "") + '">' + LEVELS[l].short + (topicDone(id, l) ? " done" : "") + "</span>"; }); return h; }
 
@@ -434,7 +513,7 @@
   function autoStart() {
     var id = nextTopicId();
     if (id) { playSet(id, 0); return; }
-    var ids = weakIds().slice(0, 5); if (ids.length < 5) ids = ids.concat(shuffle(BANK.map(function (q) { return q.id; })).filter(function (x) { return ids.indexOf(x) < 0; })).slice(0, 5);
+    var ids = weakList().slice(0, 5); if (ids.length < 5) ids = ids.concat(shuffle(BANK.map(function (q) { return q.id; })).filter(function (x) { return ids.indexOf(x) < 0; })).slice(0, 5);
     startSitting(3, ids, "Mixed", null); window.scrollTo(0, 0);
   }
   function shortName(n) { return String(n).replace(/\s(\d+) of \d+$/, " $1"); }
@@ -474,7 +553,7 @@
       '<span class="ring" style="--p:' + pct + '" role="img" aria-label="Today: ' + Math.min(done, goal) + ' of ' + goal + ' answers"><b>' + (done >= goal ? "✓" : Math.min(done, goal)) + "</b></span>" +
       (due ? '<button type="button" class="chip rv" data-act="review" aria-label="Review ' + due + ' missed questions">↻ ' + due + "</button>" : "");
   }
-  function homeView() { return pathHtml(); }
+  function homeView() { return homeStrip() + pathHtml(); }
   function comboMeter() {
     var c = sit.combo, nx = c < 3 ? 3 : c < 5 ? 5 : c < 10 ? 10 : (Math.floor(c / 10) + 1) * 10, prev = c < 3 ? 0 : c < 5 ? 3 : c < 10 ? 5 : Math.floor(c / 10) * 10;
     var pct = Math.round((c - prev) / (nx - prev) * 100);
@@ -539,11 +618,13 @@
     var rate = missed.length === 0 ? 3 : missed.length <= Math.max(1, Math.floor(n / 4)) ? 2 : 1;
     var big = ""; for (var k = 1; k <= 3; k++) big += '<span class="bs ' + (k <= rate ? "on" : "off") + '" style="animation-delay:' + (k * 0.18) + 's">★</span>';
     var h = '<div class="card cele clear"><div class="bigstars" role="img" aria-label="' + rate + ' of 3 stars">' + big + '</div><p class="xpbig">+' + sit.xp + ' XP</p><p class="rline">' + right + "/" + n + " · 🔥 " + streakNow() + "</p>";
-    var nx = nextTopicId(), nk = nx ? SETS.indexOf(SETBY[nx]) : -1, again = sit.parent || sit.setId, opened = sit.starNew && nx && again !== nx && SETS.indexOf(SETBY[again]) >= 0;
+    var nx = nextTopicId(), nk = nx ? SETS.indexOf(SETBY[nx]) : -1, again = sit.weak ? null : sit.parent || sit.setId, opened = sit.starNew && nx && again !== nx && SETS.indexOf(SETBY[again]) >= 0;
     if (sit.starNew) h += '<p class="fb ok newstar">★ New star' + (opened ? ' · <span class="unl">🔓 Level ' + (nk + 1) + " unlocked</span>" : "") + "</p>";
     var mv = sit.newBadges.length ? "" : motiveLine(); if (mv) h += '<p class="motive">' + esc(mv) + "</p>";
     sit.newBadges.forEach(function (b) { h += '<p class="fb ok">' + b.icon + " " + esc(b.name) + "</p>"; });
-    h += '<button type="button" class="btn primary block big" data-act="keep">' + (nx ? "Next level" : "Mock test") + "</button>" +
+    if (sit.weak) h += '<p class="fb ok">' + (sit.weakLeft ? "🎯 " + sit.weakLeft + " weak spot" + (sit.weakLeft === 1 ? "" : "s") + " left" : "🎯 No weak spots left") + "</p>";
+    if (sit.weak && sit.weakLeft) h += '<button type="button" class="btn primary block big" data-act="weak">More weak spots</button><div class="row two"><button type="button" class="btn" data-act="keep">Next level</button><button type="button" class="btn" data-act="home">Done</button></div></div>';
+    else h += '<button type="button" class="btn primary block big" data-act="keep">' + (nx ? "Next level" : "Mock test") + "</button>" +
       '<div class="row two">' + (again ? '<button type="button" class="btn" data-act="replay">Replay</button>' : "") + '<button type="button" class="btn" data-act="home">Done</button></div></div>';
     h += '<details class="card more"><summary>More</summary>';
     if (missed.length) {
@@ -556,7 +637,7 @@
     return h;
   }
   /* small, occasional motivation on a new star only */
-  var MOTIVE = ["One step closer to the passenger seat being taken.", "Every rule you know makes the ride safer for her.", "Keep going. Soon you're the one picking her up.", "Licence first. Then the drives together.", "Another star. The keys are getting closer.", "Date nights behind the wheel are getting closer."];
+  var MOTIVE = ["One step closer to your G1.", "Every rule you know makes the road safer.", "Keep going. You are building real skill.", "Another star. The test is getting closer.", "Small steps add up.", "You are getting ready, one level at a time."];
   function motiveLine() { if (!sit || !sit.starNew) return ""; var n = totalStars(); return n % 2 === 1 || n === SETS.length * 3 ? MOTIVE[Math.floor(n / 2) % MOTIVE.length] : ""; }
   function stars3(n) { var o = ""; for (var k = 1; k <= 3; k++) o += k <= n ? "★" : "☆"; return o; }
   function mockView() {
@@ -575,12 +656,13 @@
   function mockResults() {
     var h = "<h1>" + (mock.pass ? "Pass" : "Not a pass yet") + "</h1><p>" + (mock.pass ? "80% or more in both sections." : "You need 16 of 20 in each section.") + "</p>";
     h += '<div class="grid2"><div class="stat"><span class="muted small">Signs</span><b>' + mock.signs + '/20</b><span class="small">' + (mock.signs >= PASS_EACH ? "Pass" : "Below 16") + '</span></div><div class="stat"><span class="muted small">Rules</span><b>' + mock.rules + '/20</b><span class="small">' + (mock.rules >= PASS_EACH ? "Pass" : "Below 16") + "</span></div></div>";
-    h += '<div class="card">' + readinessHtml() + "</div>";
+    var lo = Math.min(mock.signs, mock.rules), note = readyRun() >= READY_RUN ? "" : lo >= READY_SCORE ? "" : mock.hadRun > 0 ? "Streak reset. Needs " + READY_SCORE + "+ in both." : mock.pass ? "Passed. Needs " + READY_SCORE + "+ in both for the meter." : "";
+    h += '<div class="card">' + meterHtml("big") + histDots() + (note ? '<p class="small">' + note + "</p>" : "") + "</div>";
     h += '<div class="card"><h3>Rewards</h3><p><b>+' + mock.xp + " XP</b>. Total " + S.g.xp + " XP, " + esc(rankInfo().name) + ".</p>" + (mock.rankUp ? "<p>New rank: <b>" + esc(mock.rankUp) + "</b></p>" : "") +
       (mock.newBadges && mock.newBadges.length ? mock.newBadges.map(function (b) { return "<p>Badge earned: <b>" + esc(b.name) + "</b></p>"; }).join("") : "") +
       '<p class="muted small">XP for a mock: 2 per right answer, +50 for a pass, +100 for 18 or more in both sections.</p></div>';
     var line = "Mock " + S.mocks.length + " (" + today() + "): signs " + mock.signs + ", rules " + mock.rules + ", " + (mock.pass ? "pass" : "fail") + ", ready streak " + readyRun() + "/" + READY_RUN;
-    h += '<textarea class="copy" readonly>' + esc(line) + '</textarea><div class="row"><button class="btn primary" data-act="copymock" data-line="' + esc(line) + '">Copy for Voiture</button><button class="btn" data-act="mock">Retake</button><button class="btn" data-act="home">Home</button></div>';
+    h += '<textarea class="copy" readonly>' + esc(line) + '</textarea><div class="row"><button class="btn primary" data-act="copymock" data-line="' + esc(line) + '">Copy result</button><button class="btn" data-act="mock">Retake</button><button class="btn" data-act="home">Home</button></div>';
     var miss = mock.items.filter(function (it) { return !(it.pick >= 0 && it.opts[it.pick].ok); });
     if (miss.length) {
       h += "<h2>Review your misses (" + miss.length + ")</h2><p class=\"muted small\">These go into your Review queue for the next visit.</p>";
@@ -610,34 +692,36 @@
     return lines.join("\n");
   }
   function progressView() {
-    var h = "<h1>Progress</h1><p>" + esc(goalLine()) + '</p><p class="muted small">Saved on this phone only, since ' + esc(niceDate(S.started)) + ".</p>";
+    var h = "<h1>Progress</h1>" + (goalLine() ? "<p>" + esc(goalLine()) + "</p>" : "") + '<p class="muted small">Saved on this phone only, since ' + esc(niceDate(S.started)) + ".</p>";
     var n = SETS.length;
     h += heroHtml();
+    h += '<div class="card"><h3>How strong you are</h3>' + strBars() + '<p class="small muted">' + strengthNote() + "</p></div>";
     h += '<div class="grid2">';
     [1, 2, 3].forEach(function (l) { var d = SETS.filter(function (s) { return topicDone(s.id, l); }).length; h += '<div class="stat"><span class="muted small">' + LEVELS[l].short + " " + LEVELS[l].name + "</span><b>" + d + "/" + n + "</b>" + progressBar(d, n) + "</div>"; });
     h += '<div class="stat"><span class="muted small">Reviews due</span><b>' + dueIds().length + "</b></div></div>";
     h += '<div class="card">' + readinessHtml() + "</div>";
     h += '<div class="card"><h3>Mock test</h3><p class="muted small">20 signs and 20 rules. No help until the end.</p><button class="btn primary block" data-act="mock">Start a mock</button></div>';
-    h += '<div class="row"><button class="btn" data-act="reviewall">Review (' + dueIds().length + ' due)</button><button class="btn" data-act="weak">Weak spots (' + weakIds().length + ')</button></div>';
+    h += '<div class="row"><button class="btn" data-act="reviewall">Review (' + dueIds().length + ' due)</button><button class="btn" data-act="weak">Weak spots (' + weakList().length + ')</button></div>';
     h += '<details class="card"><summary>Play options</summary><h3>Level</h3><div class="seg" role="group" aria-label="Level">' + [[0, "Auto"], [1, "Learn"], [2, "Practice"], [3, "Check"]].map(function (l) { return '<button type="button" data-level="' + l[0] + '" class="' + (l[0] === level ? "on" : "") + '">' + l[1] + "</button>"; }).join("") + "</div>" +
       '<h3>Round size</h3><div class="seg" role="group" aria-label="Round size"><button type="button" data-round="quick" class="' + (S.g.quick ? "on" : "") + '">Quick (5 to 7)</button><button type="button" data-round="full" class="' + (S.g.quick ? "" : "on") + '">Full set</button></div>' +
       '<h3>Daily goal (answers)</h3><div class="seg" role="group" aria-label="Daily goal">' + [5, 10, 20].map(function (g) { return '<button type="button" data-goal="' + g + '" class="' + (S.g.goal === g ? "on" : "") + '">' + g + "</button>"; }).join("") + "</div>" +
       '<div class="row settings"><button type="button" class="btn" data-act="tsfx" aria-pressed="' + !!S.g.sfx + '">Sound: ' + (S.g.sfx ? "on" : "off") + '</button><button type="button" class="btn" data-act="tvib" aria-pressed="' + !!S.g.vib + '">Vibration: ' + (S.g.vib ? "on" : "off") + "</button></div>" +
       '<p class="muted small">Start takes you through every topic at Learn, then all again at Practice, then Check, then the mock. Each finished round opens the next topic. Stars: 1 Learn, 2 Practice, 3 Check. Sound and vibration are off in the mock. iPhones do not vibrate in web apps.</p></details>';
-    h += '<details class="card"><summary>About the real test</summary><p class="small">From drivetest.ca: multiple choice, at least 80% to pass, not timed. This mock uses 20 + 20 questions and needs 16 in each section, which is stricter than 80% total.</p><p class="small">8 questions are the official MTO sample questions word for word. The rest were written by Voiture in the handbook\'s wording, so they are practice, not real test questions. Sign pictures are from the official handbook.</p></details>';
-    h += '<details class="card"><summary>Picture credits</summary><p class="small">Sign pictures and road diagrams: Official MTO Driver\'s Handbook, © King\'s Printer for Ontario, used for personal study. Simple road scenes and icons are drawn for this app. The Ottawa scenario lines are written for this app to match the handbook rule; they are not official. In Learn and Practice, many rules questions use a scenario line; Check and the mock keep the test wording.</p>' +
+    h += '<button type="button" class="btn block" data-act="intro">Show the intro cards again</button>';
+    h += '<details class="card"><summary>About the real test</summary><p class="small">From drivetest.ca: multiple choice, at least 80% to pass, not timed. This mock uses 20 + 20 questions and needs 16 in each section, which is stricter than 80% total.</p><p class="small">8 questions are the official MTO sample questions word for word. The rest were written for this app in the handbook\'s wording, so they are practice, not real test questions. Official sources: drivetest.ca/tests/knowledge-tests and the handbook page Getting Your Driver\'s Licence. Sign pictures are from the official handbook.</p></details>';
+    h += '<details class="card"><summary>Picture credits</summary><p class="small">Sign pictures and road diagrams: Official MTO Driver\'s Handbook, © King\'s Printer for Ontario, used for personal study. Simple road scenes and icons are drawn for this app. The scenario lines use Ottawa street names as local flavour. They are written for this app to match the handbook rule; they are not official. In Learn and Practice, many rules questions use a scenario line; Check and the mock keep the test wording.</p>' +
       Object.keys(window.G1_PHOTO || {}).map(function (k) { var ph = G1_PHOTO[k]; return '<p class="small">Street photo: ' + esc(ph.by) + ", " + esc(ph.lic) + ', <a href="' + esc(ph.url) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>'; }).join("") + "</details>";
     h += "<h2>Badges: " + badgeCount() + " of " + BADGES.length + "</h2>" + badgesHtml(true);
-    h += '<div class="card"><h3>Copy summary for Voiture</h3><textarea class="copy" readonly>' + esc(summaryText()) + '</textarea><button class="btn primary block" data-act="copysum">Copy summary for Voiture</button></div>';
-    h += "<h2>Topics by level</h2><table><thead><tr><th>Topic</th><th class=\"n\">L1</th><th class=\"n\">L2</th><th class=\"n\">L3</th></tr></thead><tbody>";
-    SETS.forEach(function (st) { h += "<tr><td>" + esc(st.name) + "</td>"; [1, 2, 3].forEach(function (l) { h += '<td class="n">' + (topicDone(st.id, l) ? "✓" : "·") + "</td>"; }); h += "</tr>"; });
+    h += '<div class="card"><h3>Copy my summary</h3><textarea class="copy" readonly>' + esc(summaryText()) + '</textarea><button class="btn primary block" data-act="copysum">Copy my summary</button></div>';
+    h += "<h2>Topics by level</h2><table><thead><tr><th>Topic</th><th class=\"n\">Strong</th><th class=\"n\">L1</th><th class=\"n\">L2</th><th class=\"n\">L3</th></tr></thead><tbody>";
+    SETS.forEach(function (st) { h += "<tr><td>" + esc(st.name) + '</td><td class="n">' + strength(st.qids).pct + "%</td>"; [1, 2, 3].forEach(function (l) { h += '<td class="n">' + (topicDone(st.id, l) ? "✓" : "·") + "</td>"; }); h += "</tr>"; });
     h += "</tbody></table>";
     if (S.mocks.length) {
       h += "<h2>Mock history</h2><table><thead><tr><th>Date</th><th class=\"n\">Signs</th><th class=\"n\">Rules</th><th class=\"n\">Result</th></tr></thead><tbody>";
       S.mocks.slice().reverse().forEach(function (m) { h += "<tr><td>" + esc(niceDate(m.date)) + '</td><td class="n">' + m.signs + '/20</td><td class="n">' + m.rules + '/20</td><td class="n">' + (m.pass ? "Pass" : "Fail") + "</td></tr>"; });
       h += "</tbody></table>";
     }
-    h += '<h2>Backup</h2><p class="muted small">Progress lives in this app on this phone. To move it or keep a copy, copy the backup and keep it somewhere safe (or send it to Voiture). Paste a backup below to restore it.</p>' +
+    h += '<h2>Backup</h2><p class="muted small">Progress lives in this app on this phone. To move it or keep a copy, copy the backup and keep it somewhere safe. Paste a backup below to restore it.</p>' +
       '<div class="row"><button class="btn" data-act="backup">Copy backup</button></div><textarea class="copy" id="restoreBox" placeholder="Paste a backup here to restore"></textarea>' +
       '<div class="row"><button class="btn" data-act="restore">Restore backup</button><button class="btn" data-act="reset">Erase all progress</button></div>';
     return h;
@@ -657,6 +741,7 @@
     if (view === "sit" && sit) app.innerHTML = sitView();
     else if (view === "mock" && mock) app.innerHTML = mockView();
     else if (view === "progress") app.innerHTML = progressView();
+    else if (view === "intro" || (view === "home" && S.g.intro !== 1)) { view = "intro"; app.innerHTML = introView(); wireIntro(); }
     else { view = "home"; app.innerHTML = homeView(); centerCurrent(); }
     if (window.G1_ANIM && view === "sit") G1_ANIM.mount(app);
   }
@@ -682,7 +767,10 @@
     if (el.hasAttribute("data-mopt")) { mock.items[mock.i].pick = +el.getAttribute("data-mopt"); render(); return; }
     switch (a) {
       case "review": case "reviewall": startSitting(level || 2, dueIds().slice(0, S.g.quick ? 5 : 15), "Review", null); window.scrollTo(0, 0); break;
-      case "weak": startSitting(level || 2, weakIds().slice(0, S.g.quick ? 5 : 15), "Weak spots", null); window.scrollTo(0, 0); break;
+      case "weak": startWeak(); break;
+      case "intro": view = "intro"; render(); window.scrollTo(0, 0); break;
+      case "introskip": case "introdone": S.g.intro = 1; save(); view = "home"; location.hash = "#home"; render(); window.scrollTo(0, 0); break;
+      case "intronext": var sl = document.getElementById("slides"); if (sl) { var w = sl.clientWidth, ix = Math.round(sl.scrollLeft / w); if (ix >= INTRO.length - 1) { S.g.intro = 1; save(); view = "home"; render(); window.scrollTo(0, 0); } else sl.scrollTo({ left: (ix + 1) * w, behavior: REDUCED ? "auto" : "smooth" }); } break;
       case "keep": if (nextTopicId()) autoStart(); else { startMock(); window.scrollTo(0, 0); } break;
       case "replay": var rid = sit && (sit.parent || sit.setId), rl = sit && sit.level; if (rid) { if (sit.setId) { startSitting(rl, SETBY[rid].qids, SETBY[rid].name, rid); window.scrollTo(0, 0); } else playSet(rid, rl); } break;
       case "tsfx": S.g.sfx = !S.g.sfx; save(); render(); if (S.g.sfx) sfx("tap"); break;
@@ -716,8 +804,8 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=30").then(function (r) { return r.json(); }), fetch("sets.json?v=30").then(function (r) { return r.json(); }),
-    fetch("smart.json?v=30").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; })])
+  Promise.all([fetch("bank.json?v=31").then(function (r) { return r.json(); }), fetch("sets.json?v=31").then(function (r) { return r.json(); }),
+    fetch("smart.json?v=31").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1]; SMART = res[2].sets || [];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
