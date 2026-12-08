@@ -244,3 +244,40 @@ body.inround .foot{display:none}
 .idots{display:flex;gap:8px;justify-content:center}
 .idots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .idots i.on{background:var(--text)}
+
+/* v32 plain-words glossary chips and cards, stopping/standing/parking ladder */
+.gwrap{margin:10px 0 2px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}
+.gchip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:5px 12px;border-radius:999px;border:2px solid var(--focus);background:var(--card);color:var(--focus);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.gchip.on{background:var(--focus);color:var(--bg)}
+.gcard{margin-top:8px;padding:10px 12px;border:2px solid var(--focus);border-radius:14px;background:var(--card)}
+.gcard .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}
+.gcard .gx{min-width:36px;min-height:36px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.gl{margin:6px 0 0;padding-left:18px}
+.gl li{margin:3px 0;font-size:15px;line-height:1.35}
+.gsrc{margin:6px 0 0}
+.gsrc a{color:var(--muted)}
+.ladder{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.lrow{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:12px}
+.lrow .ln{flex:0 0 24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accentInk);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.lrow .lim{flex:0 0 54px}
+.lrow .lim img{width:54px;height:54px;object-fit:contain;display:block}
+.lrow .lt{display:flex;flex-direction:column;font-size:15px;line-height:1.3}
+.lex{margin:4px 0 0;font-size:14px}
+
+/* v32 ladder: sign images stay small (undo .sign box) */
+.lrow .lim.sign{background:none;border:0;padding:0;margin:0}
+.lrow .lim.sign img{width:54px;height:54px;max-height:54px}
+/* v32: keep glossary chips compact so teach cards still fit on a small phone */
+.gwrap{margin:6px 0 0}
+.gchip{min-height:32px;padding:3px 10px;font-size:13px}
+.gcard{margin:0 0 6px;padding:8px 10px}
+/* v32: the glossary card floats over the screen, so it never pushes the question down or adds scrolling */
+.gcard{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:20;margin:0;max-height:calc(100vh - 150px);overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.sticky-foot{margin-top:8px}
+@media (max-height:720px){.gwrap{margin-top:4px}.gchip{min-height:30px;padding:2px 9px}.sticky-foot{margin-top:6px}}
+/* v32: on the question screen the chip sits right under the question text, compact */
+.qwrap .gwrap{margin:2px 0 0;text-align:center}
+.qwrap .gchips{justify-content:center}
+.card.learn .gwrap{margin-top:6px}
+@media (max-height:720px){.card.learn:has(.gchip),.qwrap:has(.gchip){padding-bottom:6px}.card.learn:has(.gchip) .trick{margin-top:4px}}
