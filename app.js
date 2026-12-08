@@ -12,7 +12,7 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {}, SMART = [];
   var app = document.getElementById("app");
   var level = 0; /* 0 = auto (the app picks the level per topic) */
-  var VER = window.G1_VERSION || "v31";
+  var VER = window.G1_VERSION || "v32";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -225,10 +225,41 @@
   }
   /* display-time short form: first sentence, trimmed at a clause break when it is still long. The bank text is never changed; the full text sits behind "More". */
   function wc(t) { return t.split(/\s+/).filter(Boolean).length; }
+  /* text of `full` that is not already visible in `shown` (sentence-aware). Also drops a later sentence that repeats an earlier one. */
+  function normTxt(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+  function overlapRatio(a, b) { var A = a.split(" ").filter(Boolean), Bs = {}; b.split(" ").filter(Boolean).forEach(function (w) { Bs[w] = 1; }); if (!A.length) return 0; var n = 0; A.forEach(function (w) { if (Bs[w]) n++; }); return n / A.length; }
+  /* the part of `full` that is not already visible in `shown`. A sentence is dropped when it repeats what is shown or an earlier sentence. */
+  function whyRest(full, shown) {
+    var shownN = normTxt(shown), fullN = normTxt(full);
+    if (shownN && (shownN === fullN || shownN.indexOf(fullN) >= 0)) return "";
+    var seen = shownN ? [shownN] : [], out = [];
+    splitSentences(full).forEach(function (p) {
+      var np = normTxt(p); if (!np) return;
+      var isDup = seen.some(function (s) {
+        if (s === np) return true;
+        if ((" " + s + " ").indexOf(" " + np + " ") >= 0 && np.split(" ").length >= 3) return true;
+        return np.split(" ").length >= 4 && overlapRatio(np, s) >= 0.85 && overlapRatio(s, np) >= 0.6;
+      });
+      if (!isDup) out.push(p);
+      seen.push(np);
+    });
+    return out.join(" ");
+  }
+  /* why[0] minus sentences that just repeat the answer text */
+  function whyNoAnswer(q) { return whyRest(q.why[0], q.a); }
+  /* split into sentences. A sentence ends at . ! ? followed by a space and a capital letter, digit or quote, or at the end.
+     So "a.m.", "p.m." and decimals do not split it. */
+  function splitSentences(s) {
+    s = String(s || "").trim();
+    var out = [], re = /[.!?]+(?=\s+["“(]?[A-Z0-9])/g, last = 0, m;
+    while ((m = re.exec(s))) { out.push(s.slice(last, m.index + m[0].length).trim()); last = m.index + m[0].length; }
+    if (s.slice(last).trim()) out.push(s.slice(last).trim());
+    return out.length ? out : [s];
+  }
   function shortLine(str, max) {
     max = max || 12; var s = String(str == null ? "" : str).trim();
     if (wc(s) <= max) return s;
-    var parts = s.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) || [s], out = parts[0].trim();
+    var parts = splitSentences(s), out = parts[0].trim();
     for (var i = 1; i < parts.length; i++) { var nx = out + " " + parts[i].trim(); if (wc(out) < 3 || wc(nx) <= max) out = nx; else break; }
     return out;
   }
@@ -289,7 +320,12 @@
   function nextItem() {
     if (!sit.queue.length) { finishSitting(); return; }
     var id = sit.queue.shift(); var it = sit.items[id];
-    sit.cur = { id: id, opts: optionsFor(BY[id]), pick: -1, phase: (!it.taught && (sit.level === 1 || (sit.level <= 3 && !(S.q[id] && S.q[id].n)))) ? "teach" : "ask" };
+    var ph = (!it.taught && (sit.level === 1 || (sit.level <= 3 && !(S.q[id] && S.q[id].n)))) ? "teach" : "ask";
+    /* v32: one short ladder card (stopping / standing / parking) before the first of those sign questions in a round */
+    if (SSP_IDS[id] && !sit.ladderDone) { sit.ladderDone = true; sit.ladderNext = ph; ph = "ladder"; }
+    sit.cur = { id: id, opts: optionsFor(BY[id]), pick: -1, phase: ph };
+    sit.cur.teachAfter = ph === "ladder" && sit.ladderNext === "teach";
+    if (ph === "teach") { var ak = autoGlossKey(BY[id]); if (ak) sit.cur.gloss = ak; }
     render();
   }
   function requeue(id, gap) { var pos = Math.min(gap, sit.queue.length); sit.queue.splice(pos, 0, id); }
@@ -559,6 +595,62 @@
     var pct = Math.round((c - prev) / (nx - prev) * 100);
     return '<div class="gbar"><span class="combo' + (c >= 3 ? " hot" : "") + '">🔥 <b>' + c + '</b> in a row</span><div class="meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div><span class="xpchip">+' + sit.xp + " XP</span></div>";
   }
+
+  /* v32 plain-words glossary: short literal explanations of driving words, from the Official MTO Driver's Handbook and the Highway Traffic Act s. 1 */
+  var GLOSS = [{"k": "ssp", "l": "Stopping, standing, parking", "t": ["Stopping: the car halts, even for a moment.", "Standing: the car halts, except while you pick up or drop off passengers.", "Parking: the car halts, except while you load or unload passengers or goods.", "It counts whether or not anyone is in the car."], "s": "Highway Traffic Act, s. 1", "u": "https://www.ontario.ca/laws/statute/90h08", "re": "no[ -]?(stopping|standing|parking)\\b", "m": "Ladder, strictest to loosest: No stopping = nothing. No standing = people only. No parking = people or stuff.", "lad": 1}, {"k": "yield", "l": "Yield", "t": ["Yield = let the other road user go first.", "Slow down or stop if you need to."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "\\byield"}, {"k": "row", "l": "Right-of-way", "t": ["Right-of-way = who may go first.", "To yield the right-of-way is to let the other one go first.", "Signalling does not give you the right-of-way."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "right.of.way"}, {"k": "merge", "l": "Merge", "t": ["Merge = two lines of traffic join into one.", "Match the speed of the traffic, signal, and move in when there is a gap."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "\\bmerg"}, {"k": "demerit", "l": "Demerit point", "t": ["A demerit point is a mark on your driving record for a driving offence.", "It stays for two years from the offence.", "Too many points can suspend your licence."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/keeping-your-drivers-licence", "re": "demerit"}, {"k": "ctrl", "l": "Controlled intersection", "t": ["Controlled: traffic lights, a yield sign or a stop sign control the traffic.", "Uncontrolled: no signs or traffic lights.", "Uncontrolled, same time: the driver on the left lets the driver on the right go first."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "uncontrolled|controlled intersection"}, {"k": "stoparm", "l": "Stop arm", "t": ["The stop arm is a stop sign on an arm on the driver's side of a school bus.", "It swings out when the bus stops for children.", "Stay stopped until it folds away and the red lights stop flashing."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping", "re": "stop arm|stop sign arm"}, {"k": "hov", "l": "HOV lane", "t": ["HOV = High-Occupancy Vehicle.", "A lane for certain vehicles with a set minimum number of people, such as carpools and buses.", "Open 24 hours a day, 7 days a week."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "\\bHOV\\b|high.occupancy"}, {"k": "pxo", "l": "Pedestrian crossover", "t": ["A marked place where people walking can cross the road.", "Stop and wait until they have completely crossed the road."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "crossover"}, {"k": "blind", "l": "Blind spot", "t": ["A blind spot is the area on each side of your car that your mirrors do not show.", "Turn your head (shoulder check) to see it."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-ready-drive", "re": "blind spot"}, {"k": "median", "l": "Median", "t": ["A median is a barrier or strip that separates traffic going opposite ways.", "Vehicles cannot cross it."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping", "re": "\\bmedian"}, {"k": "sharrow", "l": "Sharrow", "t": ["Two chevrons painted above a bicycle symbol in a lane.", "It means the lane is shared by cars and bicycles."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "sharrow"}, {"k": "follow", "l": "Two-second rule", "t": ["A safe following distance is at least two seconds behind the car ahead.", "Pick a marker. When the car ahead passes it, count two seconds."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along", "re": "two.second|following distance"}, {"k": "hydro", "l": "Hydroplaning", "t": ["Your tires ride on top of water, like water skis.", "Control becomes very difficult. Slow down on wet roads."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "hydroplan"}, {"k": "abs", "l": "ABS", "t": ["Anti-lock brakes. They sense when a wheel is about to lock and ease the brake force.", "Do not expect them to shorten your stopping distance."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "\\bABS\\b|anti.lock"}, {"k": "novice", "l": "Novice driver", "t": ["A new driver in the graduated licensing system: G1, G2, M1 or M2."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/keeping-your-drivers-licence", "re": "novice"}, {"k": "busbay", "l": "Bus bay", "t": ["An indented stopping area at the side of the road where city buses stop.", "A bus leaving the bay flashes its left signal. Let it back in."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "bus bay"}, {"k": "twlt", "l": "Two-way left-turn lane", "t": ["The centre lane of some roads.", "Left-turning cars from both directions wait there for a chance to turn."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-directions", "re": "two.way left"}, {"k": "jack", "l": "Jackknife", "t": ["A trailer swings sideways and folds toward the car, like a folding knife.", "A sudden stop can cause it. Leave more following distance."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/towing", "re": "jackknif"}, {"k": "dutch", "l": "Dutch reach", "t": ["Open the driver's door with your right hand.", "This makes you turn and shoulder check for cyclists."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways", "re": "dutch reach"}, {"k": "cont", "l": "Continuity lines", "t": ["Broken lines that are wider and closer together than normal.", "On your left: your lane is ending or exiting."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings", "re": "continuity"}, {"k": "accel", "l": "Acceleration lane", "t": ["The lane at a freeway entrance where you speed up to match freeway traffic before you merge."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "acceleration lane"}, {"k": "thresh", "l": "Threshold braking", "t": ["For cars without ABS. Brake as hard as you can until a wheel starts to lock.", "Then ease off slightly and press again."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "threshold"}, {"k": "transit", "l": "Transit priority signal", "t": ["A white vertical bar on a signal above a regular traffic light.", "Traffic and pedestrians yield to public transit vehicles."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights", "re": "transit priority"}, {"k": "csz", "l": "Community safety zone", "t": ["An area signed where the community says there is a special risk to pedestrians.", "Fines are increased there."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "community safety zone"}, {"k": "steer", "l": "Steer it, Clear it", "t": ["After a minor collision with no injuries, if the cars can be driven, move them off the road."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies", "re": "steer it"}, {"k": "pilot", "l": "Pilot vehicle", "t": ["A vehicle that leads traffic through a construction area.", "Do not pass the pilot or pace vehicle."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs", "re": "pilot|pace vehicle"}, {"k": "bac", "l": "BAC", "t": ["BAC = blood-alcohol concentration.", "Drivers 21 and under must have zero."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence", "re": "\\bBAC\\b|blood.alcohol"}, {"k": "impound", "l": "Impound", "t": ["The police take the vehicle away and keep it for a set time."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence", "re": "impound"}, {"k": "smv", "l": "Slow-moving vehicle", "t": ["An orange triangle with a red border, on the back of a vehicle.", "It means the vehicle ahead goes 40 km/h or less, like farm tractors and street sweepers.", "Slow down as needed."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs", "re": "slow[- ]moving"}];
+  var SSP_IDS = { S284: 1, S285: 1, S286: 1, S412: 1, S413: 1, S414: 1, S415: 1, S416: 1, S417: 1 };
+  function glossByKey(k) { for (var i = 0; i < GLOSS.length; i++) if (GLOSS[i].k === k) return GLOSS[i]; return null; }
+  /* terms found in what is on screen: question + options, plus the explanation once the answer is shown */
+  function glossHits(q, withFb) {
+    /* v32: only the question, the right answer and the main explanation count (a wrong option can mention an unrelated term, e.g. "Yield ahead" on the slow-moving vehicle question) */
+    var t = [q.q, q.a].join(" ") + (withFb ? " " + q.why[0] : "");
+    var out = [];
+    GLOSS.forEach(function (g) {
+      if (g.lad) { if (SSP_IDS[q.id] || new RegExp(g.re, "i").test(t)) out.push(g); return; }
+      if (new RegExp(g.re, "i").test(t)) out.push(g);
+    });
+    /* the ladder covers stopping/standing/parking, so drop nothing; put it first */
+    out.sort(function (a, b) { return (b.lad ? 1 : 0) - (a.lad ? 1 : 0); });
+    return out;
+  }
+  function topicOf(id) { var q = BY[id]; return q ? q.set : null; }
+  function glossSeenTopic(k, setId) { var g = S.g.gx || {}; return !!(g[k] && g[k][setId]); }
+  function markGlossSeen(k, setId) { S.g.gx = S.g.gx || {}; S.g.gx[k] = S.g.gx[k] || {}; S.g.gx[k][setId] = 1; }
+  function glossCard(g) {
+    var h = '<div class="gcard" role="region" aria-label="' + esc(g.l) + '"><div class="gh"><b>' + esc(g.l) + '</b><button type="button" class="gx" data-gloss="' + g.k + '" aria-label="Close">✕</button></div>';
+    if (g.lad) h += ladderHtml();
+    /* v32: the ladder already says stopping/standing/parking in plain words, so the card keeps only the "occupied" line */
+    var lines = g.lad ? g.t.slice(3) : g.t;
+    if (lines.length) h += '<ul class="gl">' + lines.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    if (g.m && !g.lad) h += '<div class="trick">' + esc(g.m) + "</div>";
+    h += '<p class="gsrc small muted">Source: <a href="' + g.u + '" target="_blank" rel="noopener">' + esc(g.s) + "</a></p></div>";
+    return h;
+  }
+  function imgOf(k) { return '<img src="' + esc((window.G1_IMG || {})[k] || "") + '" alt="">'; }
+  function ladderHtml() {
+    var rows = [["3-1-9", "No stopping", "Nothing. Not even a moment."], ["3-1-10", "No standing", "People hop in or out only."], ["3-1-11", "No parking", "People or stuff, but no waiting."]];
+    return '<div class="ladder" aria-label="Strictest to loosest">' + rows.map(function (r, i) {
+      return '<div class="lrow"><span class="ln">' + (i + 1) + '</span><span class="lim sign">' + imgOf(r[0]) + '</span><span class="lt"><b>' + r[1] + "</b><span>" + r[2] + "</span></span></div>";
+    }).join("") + '<p class="lex">🚗 Picking someone up on Bank St: OK under No standing. Not under No stopping.</p></div>';
+  }
+  /* first teaching card in a topic that uses a glossary term: open that term's card automatically, once per topic */
+  function autoGlossKey(q) {
+    var hits = glossHits(q, false).filter(function (g) { return !(g.lad && sit.ladderDone); }), setId = q.set || "x";
+    for (var i = 0; i < hits.length; i++) if (!glossSeenTopic(hits[i].k, setId)) { markGlossSeen(hits[i].k, setId); save(); return hits[i].k; }
+    return null;
+  }
+  /* chips + open card. autoKey: term to open automatically (first teaching card for the topic) */
+  function glossBlock(q, withFb, autoKey) {
+    var hits = glossHits(q, withFb);
+    if (!hits.length) return "";
+    var open = sit.cur && sit.cur.gloss;
+    var chips = hits.slice(0, 3).map(function (g) {
+      return '<button type="button" class="gchip' + (open === g.k ? " on" : "") + '" data-gloss="' + g.k + '" aria-expanded="' + (open === g.k) + '">💬 What does ' + esc(g.lad ? "standing" : g.l.toLowerCase()) + " mean?</button>";
+    }).join("");
+    var card = open ? glossByKey(open) : null;
+    return '<div class="gwrap">' + (card ? glossCard(card) : "") + '<div class="gchips">' + chips + "</div></div>";
+  }
+
   function sitView() {
     var total = sit.ids.length, m = masteredCount();
     if (sit.done) return endSitView();
@@ -571,17 +663,23 @@
       '<button type="button" class="x" id="sndBtn2" data-act="tsfx" aria-label="Sound">' + (S.g.sfx ? "🔊" : "🔇") + "</button></div>" +
       '<p class="rsub">' + (!sit.setId && !sit.parent ? esc(sit.name) + " · " : "") + LEVELS[sit.level].name + " · " + m + "/" + total + "</p>";
     if (it.status === "learning" && (c.phase !== "feedback" || it.attempts > 1)) h += '<p class="tag">Again · ' + it.streak + "/2</p>";
+    if (c.phase === "ladder") {
+      h += '<div class="card learn laddercard" data-qid="' + esc(q.id) + '"><p class="muted small">Stopping, standing, parking</p>' + ladderHtml() +
+        '<p class="gsrc small muted">Source: <a href="' + glossByKey("ssp").u + '" target="_blank" rel="noopener">Highway Traffic Act, s. 1</a></p></div>' +
+        '<div class="sticky-foot"><button class="btn primary block big" data-act="ladderok">Got it</button></div>';
+      return h;
+    }
     if (c.phase === "teach") {
       var generic = q.img && q.q === "What does this sign mean?", line = shortLine(generic ? q.a : q.why[0]);
       var tx = xq(q), an = sit.level < 3 ? animPic(q, false) : "", vis = an ? an : q.img ? signHtml(q, true) : tx.po ? '<div class="sign">' + picSrc(tx.po[q.a], tx, true) + "</div>" : picHtml(q, true), ph = photoHtml(q);
       h += '<div class="card learn" data-qid="' + esc(q.id) + '"><p class="muted small">' + esc(q.topic) + "</p>" + (ph ? '<div class="duo">' + vis + ph + "</div>" : vis) +
         '<p class="tline">' + esc(line) + "</p>" + (tx.ex ? '<p class="ex"><span aria-hidden="true">🚗</span> ' + esc(tx.ex) + "</p>" : "") + '<div class="trick">Trick: ' + esc(q.trick) + "</div>" +
-        '<details class="more"><summary>More</summary>' + (generic ? "" : "<p><b>" + esc(q.q) + "</b></p>") + "<p>Answer: " + esc(q.a) + "</p><p>" + esc(q.why[0]) + "</p>" + creditHtml(q) + '<p class="small">' + srcLink(q) + "</p></details></div>" +
+        '<details class="more"><summary>More</summary>' + (generic ? "" : "<p><b>" + esc(q.q) + "</b></p>") + "<p>Answer: " + esc(q.a) + "</p>" + (whyRest(q.why[0], generic ? q.a : line) ? "<p>" + esc(whyRest(q.why[0], generic ? q.a : line)) + "</p>" : "") + creditHtml(q) + '<p class="small">' + srcLink(q) + "</p></details>" + glossBlock(q, false, null) + "</div>" +
         '<div class="sticky-foot"><button class="btn primary block big" data-act="taught">Got it</button></div>';
       return h;
     }
     var X = xq(q), lv = sit.level, pgrid = lv < 3 && X.po;
-    h += '<div class="qwrap' + (fb ? " answered" : "") + '" data-qid="' + esc(q.id) + '">' + ((lv < 3 && animPic(q, !fb)) || (q.img ? signHtml(q) : lv < 3 ? picHtml(q, fb) : X.pi ? picHtml(q) : "")) + '<p class="q">' + emph(qText(q, lv)) + "</p></div>";
+    h += '<div class="qwrap' + (fb ? " answered" : "") + '" data-qid="' + esc(q.id) + '">' + ((lv < 3 && animPic(q, !fb)) || (q.img ? signHtml(q) : lv < 3 ? picHtml(q, fb) : X.pi ? picHtml(q) : "")) + '<p class="q">' + emph(qText(q, lv)) + "</p>" + (fb ? "" : glossBlock(q, false, null)) + "</div>";
     var ok = fb && c.opts[c.pick].ok; if (fb) c.fbSeen = true;
     h += '<div class="opts' + (pgrid ? " pgrid" : "") + '">';
     c.opts.forEach(function (o, i) {
@@ -601,7 +699,12 @@
       else h += '<div class="trick">Trick: ' + esc(q.trick) + "</div>";
       h += '<button type="button" class="linkbtn" data-act="others" aria-expanded="' + !!c.more + '">' + (c.more ? "Less" : "More") + "</button>";
       if (c.more) {
-        h += '<div class="moreBox">' + (sit.level === 3 ? '<p>' + esc(q.why[0]) + "</p>" : "") + (ok ? '<p class="small">Right: ' + esc(q.why[0]) + "</p>" : "");
+        /* v32: never repeat the main explanation line. L3 already shows shortLine(why[0]) above; the option rows (L1/L2) already show "Right: why" when answered right. */
+        var shownTop = sit.level === 3 ? shortLine(q.why[0]) : "", restW = whyRest(q.why[0], shownTop);
+        var moreMain = "";
+        if (sit.level === 3 && restW) moreMain = '<p>' + esc(restW) + "</p>";
+        else if (ok && sit.level === 3) moreMain = "";
+        h += '<div class="moreBox">' + moreMain;
         if (sit.level === 3) q.d.forEach(function (t, i) { h += '<p class="small">' + esc(t) + ": " + esc(q.why[i + 1]) + "</p>"; });
         if (c.notes && c.notes.length) h += '<p class="small">' + esc(c.notes.join(" · ")) + "</p>";
         if (X.ex) h += '<p class="small ex">🚗 ' + esc(X.ex) + "</p>";
@@ -609,6 +712,7 @@
         h += creditHtml(q);
         h += '<p class="small">' + srcLink(q) + "</p></div>";
       }
+      h += glossBlock(q, true, null);
       h += '</div><div class="nextbar"><button class="btn primary block big go" data-act="next">Next</button></div>';
     }
     return h;
@@ -630,7 +734,7 @@
     if (missed.length) {
       missed.forEach(function (id) {
         var q = BY[id];
-        h += '<div class="mrow">' + (q.img ? signHtml(q, true) : picHtml(q, true, "sm")) + "<p><b>" + esc(q.q) + "</b></p><p>Answer: " + esc(q.a) + "</p><p class=\"small\">" + esc(q.why[0]) + '</p><div class="trick">Trick: ' + esc(q.trick) + '</div><p class="small">' + srcLink(q) + "</p></div>";
+        h += '<div class="mrow">' + (q.img ? signHtml(q, true) : picHtml(q, true, "sm")) + "<p><b>" + esc(q.q) + "</b></p><p>Answer: " + esc(q.a) + "</p>" + '<p class="small">' + esc(q.why[0]) + "</p>" + '<div class="trick">Trick: ' + esc(q.trick) + '</div><p class="small">' + srcLink(q) + "</p></div>";
       });
     } else h += "<p>No misses.</p>";
     h += '<textarea class="copy" readonly>' + esc(sit.summary) + '</textarea><button type="button" class="btn" data-act="copysit">Copy summary</button></details>';
@@ -670,7 +774,7 @@
         var q = BY[it.id], picked = it.pick >= 0 ? it.opts[it.pick] : null;
         h += '<div class="card">' + signHtml(q) + "<p><b>" + esc(q.q) + "</b></p>" +
           (picked ? '<p class="small">You picked: ' + esc(picked.t) + "<br>" + esc(picked.w) + "</p>" : '<p class="small">Left blank.</p>') +
-          "<p>Answer: <b>" + esc(q.a) + "</b></p><p>" + esc(q.why[0]) + '</p><div class="trick">Trick: ' + esc(q.trick) + '</div><p class="small">' + srcLink(q) + "</p></div>";
+          "<p>Answer: <b>" + esc(q.a) + "</b></p>" + "<p>" + esc(q.why[0]) + "</p>" + '<div class="trick">Trick: ' + esc(q.trick) + '</div><p class="small">' + srcLink(q) + "</p></div>";
       });
     }
     return h;
@@ -764,6 +868,7 @@
     if (el.hasAttribute("data-goal")) { S.g.goal = +el.getAttribute("data-goal"); save(); render(); return; }
     if (el.id === "sndBtn") { S.g.sfx = !S.g.sfx; save(); render(); if (S.g.sfx) sfx("tap"); return; }
     if (el.hasAttribute("data-opt")) { answerSit(+el.getAttribute("data-opt")); return; }
+    if (el.hasAttribute("data-gloss")) { var gk = el.getAttribute("data-gloss"); if (sit && sit.cur) { sit.cur.gloss = sit.cur.gloss === gk ? null : gk; if (el.classList.contains("gx")) sit.cur.gloss = null; render(); } return; }
     if (el.hasAttribute("data-mopt")) { mock.items[mock.i].pick = +el.getAttribute("data-mopt"); render(); return; }
     switch (a) {
       case "review": case "reviewall": startSitting(level || 2, dueIds().slice(0, S.g.quick ? 5 : 15), "Review", null); window.scrollTo(0, 0); break;
@@ -775,6 +880,7 @@
       case "replay": var rid = sit && (sit.parent || sit.setId), rl = sit && sit.level; if (rid) { if (sit.setId) { startSitting(rl, SETBY[rid].qids, SETBY[rid].name, rid); window.scrollTo(0, 0); } else playSet(rid, rl); } break;
       case "tsfx": S.g.sfx = !S.g.sfx; save(); render(); if (S.g.sfx) sfx("tap"); break;
       case "tvib": S.g.vib = !S.g.vib; save(); render(); if (S.g.vib) buzz(20); break;
+      case "ladderok": sit.cur.phase = sit.ladderNext || "ask"; if (sit.cur.phase === "teach") { var ak2 = autoGlossKey(BY[sit.cur.id]); if (ak2) sit.cur.gloss = ak2; } render(); window.scrollTo(0, 0); break;
       case "taught": sit.items[sit.cur.id].taught = true; addXP(2, sit); save(); sfx("tap"); sit.cur.phase = "ask"; render(); window.scrollTo(0, 0); flushFx(); break;
       case "next": nextItem(); window.scrollTo(0, 0); break;
       case "others": sit.cur.more = !sit.cur.more; render(); showAnswer(); break;
@@ -804,8 +910,8 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=31").then(function (r) { return r.json(); }), fetch("sets.json?v=31").then(function (r) { return r.json(); }),
-    fetch("smart.json?v=31").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; })])
+  Promise.all([fetch("bank.json?v=32").then(function (r) { return r.json(); }), fetch("sets.json?v=32").then(function (r) { return r.json(); }),
+    fetch("smart.json?v=32").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1]; SMART = res[2].sets || [];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });

@@ -17,7 +17,7 @@
 <script>
 /* Version check: if this page is older than the site, reload once from the network with a new URL (skips every cache). */
 (function () {
-  window.G1_VERSION = "v31";
+  window.G1_VERSION = "v32";
   try {
     if (navigator.onLine === false || !window.fetch) return;
     var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
@@ -31,7 +31,7 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="app.css?v=31">
+<link rel="stylesheet" href="app.css?v=32">
 </head>
 <body class="game">
 <header class="top">
@@ -43,15 +43,15 @@
 <footer class="foot">G1 Tutor <span id="ver">v31</span></footer>
 <div id="toast" role="status"></div>
 <div id="fx" role="status" aria-live="polite"></div>
-<script src="img-1.js?v=31"></script>
-<script src="img-2.js?v=31"></script>
-<script src="img-3.js?v=31"></script>
-<script src="img-4.js?v=31"></script>
-<script src="scenes.js?v=31"></script>
-<script src="extra.js?v=31"></script>
-<script src="fig.js?v=31"></script>
-<script src="photo.js?v=31"></script>
-<script src="anim.js?v=31"></script>
-<script src="app.js?v=31"></script>
+<script src="img-1.js?v=32"></script>
+<script src="img-2.js?v=32"></script>
+<script src="img-3.js?v=32"></script>
+<script src="img-4.js?v=32"></script>
+<script src="scenes.js?v=32"></script>
+<script src="extra.js?v=32"></script>
+<script src="fig.js?v=32"></script>
+<script src="photo.js?v=32"></script>
+<script src="anim.js?v=32"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
