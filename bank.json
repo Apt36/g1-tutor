@@ -468,7 +468,7 @@
   "sprite": null,
   "set": "T15",
   "why": [
-   "Yes. Airbags do not replace seatbelts. Yes. Airbags work with seatbelts, they don't replace them.",
+   "Yes. Airbags work with seatbelts, they do not replace them.",
    "An airbag alone does not keep you in your seat.",
    "You wear it on every road.",
    "You wear it at all times."
@@ -11102,7 +11102,7 @@
    "Construction vehicle",
    "Emergency vehicle"
   ],
-  "trick": "Orange triangle = 40 or less.",
+  "trick": "Orange triangle = slow, 40 or less.",
   "official": false,
   "img": "3-1-100",
   "desc": "Orange triangle with a red border",
@@ -11116,7 +11116,7 @@
   ],
   "set": "T10",
   "why": [
-   "Slow-moving vehicle. travelling at 40 km/h or less",
+   "Slow-moving vehicle, travelling at 40 km/h or less.",
    "Yield signs are upside-down and white with red.",
    "It marks slow vehicles in general.",
    "Emergency vehicles use lights and sirens."
