@@ -1,0 +1,1157 @@
+{
+ "v": 1,
+ "src2": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+ "srcLic": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-your-drivers-licence",
+ "timeline": [
+  {
+   "t": "G1 written test",
+   "d": "Knowledge of rules and signs. Pass it to get G1.",
+   "pic": "ic;test;G1 test"
+  },
+  {
+   "t": "Level One road test",
+   "d": "For G2. Basic driving skills.",
+   "pic": "ic;gplate;G2"
+  },
+  {
+   "t": "Level Two road test",
+   "d": "For full G. Advanced skills.",
+   "pic": "ic;lic;Full G"
+  }
+ ],
+ "facts": [
+  "Level One lasts 12 months, or 8 with an approved course.",
+  "Level Two lasts at least 12 months.",
+  "Graduated licensing takes at least 20 months."
+ ],
+ "decl": [
+  "Before the test, sign the Declaration of Highway Driving Experience.",
+  "It asks how often in the last 3 months you drove on a freeway or a road of 80 km/h or more.",
+  "And the usual trip length: under 5 km, 5 to 15 km, or over 15 km.",
+  "Not enough experience: the test is out-of-order. You lose 50% of the prepaid fee."
+ ],
+ "freeways": "400, 401, 402, 403, 404, 405, 406, 407, 409, 410, 416, 417, 420, 427, Queen Elizabeth Way, Don Valley Parkway, Gardiner Expressway, E. C. Row Expressway, Conestoga Parkway",
+ "skipNote": "Until further notice, the G test skips: parallel parking, roadside stops, the 3-point turn, and driving in residential neighbourhoods.",
+ "l2": [
+  {
+   "k": "turns",
+   "n": 1,
+   "name": "Left and right turns",
+   "ex": "Turning left at Bank and Fifth.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Left and right turns",
+   "phases": [
+    {
+     "p": "Approach",
+     "pic": "inter;you@178,140,-90;arrow@178,118,178,95,#ffd400;t@60,25,Approach,12",
+     "w": [
+      "Look all around before you slow down. Check mirrors.",
+      "Move to the far left or far right lane when clear.",
+      "Signal before slowing down.",
+      "Slow down steadily. Keep 2 to 3 seconds behind."
+     ]
+    },
+    {
+     "p": "If stopped",
+     "pic": "inter;you@178,140,-90;stop@214,128;car@178,95,-90",
+     "w": [
+      "Come to a complete stop. No rolling.",
+      "Stop behind the stop line. No stop line? Stop at the crosswalk.",
+      "Leave space behind the car ahead.",
+      "Left turn wait: keep front wheels straight."
+     ]
+    },
+    {
+     "p": "Making the turn",
+     "pic": "inter;you@160,95,0;arrow@170,110,150,80,#ffd400,130,70",
+     "w": [
+      "Look left, ahead and right before you enter.",
+      "Both hands on the wheel.",
+      "Start within 4 to 5 seconds once it is safe.",
+      "Turn into the matching lane. No lane lines or curbs."
+     ]
+    },
+    {
+     "p": "Completing the turn",
+     "pic": "inter;you@60,63,180",
+     "w": [
+      "End in the lane that matches the one you came from.",
+      "Check mirrors as you speed up.",
+      "Speed up smoothly to normal traffic speed."
+     ]
+    }
+   ],
+   "check": [
+    "Looked all around and checked mirrors before slowing",
+    "Got into the correct lane",
+    "Signalled before slowing down",
+    "Stopped fully behind the stop line",
+    "Looked left, ahead, right before turning",
+    "Both hands on the wheel in the turn",
+    "Ended in the matching lane"
+   ],
+   "quiz": [
+    {
+     "q": "Before slowing down for a turn, you should:",
+     "a": "Look all around and check your mirrors",
+     "d": [
+      "Only look ahead",
+      "Honk",
+      "Speed up"
+     ]
+    },
+    {
+     "q": "Waiting to turn left, your front wheels should be:",
+     "a": "Straight",
+     "d": [
+      "Turned left",
+      "Turned right",
+      "It does not matter"
+     ]
+    },
+    {
+     "q": "Once it is safe to start the turn, move ahead within:",
+     "a": "4 to 5 seconds",
+     "d": [
+      "10 seconds",
+      "1 second",
+      "20 seconds"
+     ]
+    },
+    {
+     "q": "You finish a turn in:",
+     "a": "The lane that matches the one you turned from",
+     "d": [
+      "Any lane",
+      "The shoulder",
+      "The middle of the road"
+     ]
+    },
+    {
+     "q": "In a turn, your hands on the wheel:",
+     "a": "Both hands",
+     "d": [
+      "One hand",
+      "No hands",
+      "Knees"
+     ]
+    }
+   ],
+   "skip": false
+  },
+  {
+   "k": "stopint",
+   "n": 2,
+   "name": "Stop intersection",
+   "ex": "A stop sign on a Glebe side street.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Stop intersection",
+   "phases": [
+    {
+     "p": "Approach",
+     "pic": "inter;you@178,140,-90;stop@214,128",
+     "w": [
+      "Look all around before slowing. Check mirrors.",
+      "Slow down steadily.",
+      "Keep 2 to 3 seconds behind."
+     ]
+    },
+    {
+     "p": "The stop",
+     "pic": "interx;you@178,140,-90;stop@214,128;ln@150,128,195,128,#ffffff,3",
+     "w": [
+      "Come to a complete stop. No rolling.",
+      "Stop behind the stop line. No line? At the crosswalk.",
+      "Stopped past the line? Do not back up.",
+      "Leave space behind the car ahead."
+     ]
+    },
+    {
+     "p": "Driving through",
+     "pic": "interx;you@178,80,-90",
+     "w": [
+      "Look left, ahead and right before entering.",
+      "Both hands on the wheel.",
+      "Start within 4 to 5 seconds once safe.",
+      "Check mirrors as you speed up."
+     ]
+    }
+   ],
+   "check": [
+    "Looked all around and checked mirrors",
+    "Slowed down steadily",
+    "Stopped fully, behind the stop line",
+    "Left space behind the car ahead",
+    "Looked left, ahead, right before going",
+    "Both hands on the wheel",
+    "Sped up smoothly"
+   ],
+   "quiz": [
+    {
+     "q": "At a stop sign with a marked stop line, stop:",
+     "a": "Behind the stop line",
+     "d": [
+      "Past the stop line",
+      "In the crosswalk",
+      "In the intersection"
+     ]
+    },
+    {
+     "q": "No stop line. Stop at:",
+     "a": "The crosswalk, marked or not",
+     "d": [
+      "Anywhere",
+      "The middle of the road",
+      "The far side"
+     ]
+    },
+    {
+     "q": "You stopped past the stop line. You should:",
+     "a": "Not back up",
+     "d": [
+      "Back up",
+      "Honk",
+      "Turn around"
+     ]
+    },
+    {
+     "q": "Just before entering, look:",
+     "a": "Left, ahead and right",
+     "d": [
+      "Only right",
+      "Only left",
+      "At the radio"
+     ]
+    },
+    {
+     "q": "Hands while driving through:",
+     "a": "Both hands on the wheel",
+     "d": [
+      "One hand",
+      "No hands",
+      "Phone in hand"
+     ]
+    }
+   ],
+   "skip": false
+  },
+  {
+   "k": "through",
+   "n": 3,
+   "name": "Through intersection",
+   "ex": "Driving straight on Bank St through a green light.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Through intersection",
+   "phases": [
+    {
+     "p": "Approach",
+     "pic": "inter;you@178,140,-90;light@205,30,g",
+     "w": [
+      "Look left and right for traffic on the other road.",
+      "Slowing down? Check mirrors behind you.",
+      "Keep 2 to 3 seconds behind."
+     ]
+    },
+    {
+     "p": "Driving through",
+     "pic": "inter;you@178,80,-90;light@205,30,g",
+     "w": [
+      "Keep the same speed unless traffic may cross in front.",
+      "If so, slow down or hold your foot over the brake.",
+      "Stay in your lane. Do not change lanes.",
+      "Blocked lane? Slow or stop. Do not go around.",
+      "Both hands on the wheel."
+     ]
+    }
+   ],
+   "check": [
+    "Looked left and right on approach",
+    "Kept a steady speed when safe",
+    "Covered the brake when traffic might cross",
+    "Stayed in the lane",
+    "Both hands on the wheel"
+   ],
+   "quiz": [
+    {
+     "q": "Approaching a through intersection, look:",
+     "a": "Left and right for traffic on the other road",
+     "d": [
+      "Only at the car ahead",
+      "Down",
+      "Behind only"
+     ]
+    },
+    {
+     "q": "Traffic may cross in front of you. You should:",
+     "a": "Slow down or hold your foot over the brake",
+     "d": [
+      "Speed up",
+      "Honk and keep going",
+      "Change lanes"
+     ]
+    },
+    {
+     "q": "Your lane is blocked by a car turning left. You should:",
+     "a": "Slow down or stop",
+     "d": [
+      "Pull out and go around",
+      "Honk",
+      "Reverse"
+     ]
+    },
+    {
+     "q": "Changing lanes in the intersection is:",
+     "a": "Not allowed",
+     "d": [
+      "Fine",
+      "Good practice",
+      "Required"
+     ]
+    },
+    {
+     "q": "Following distance:",
+     "a": "At least 2 to 3 seconds",
+     "d": [
+      "1 second",
+      "Half a second",
+      "None"
+     ]
+    }
+   ],
+   "skip": false
+  },
+  {
+   "k": "freeway",
+   "n": 4,
+   "name": "Freeway",
+   "ex": "Getting on the 417.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Freeway",
+   "phases": [
+    {
+     "p": "Entering",
+     "pic": "ramp;you@90,125,-8;car@200,60,0;arrow@110,120,170,90,#ffd400",
+     "w": [
+      "On the ramp, check mirrors and blind spot for a gap.",
+      "Signal when freeway traffic can see you.",
+      "Speed up in the acceleration lane to match traffic.",
+      "Merge smoothly into the centre of the nearest lane.",
+      "Turn off your signal."
+     ]
+    },
+    {
+     "p": "Driving along",
+     "pic": "freeway;you@80,70,0;car@230,70,0",
+     "w": [
+      "Check all around. Mirrors every 5 to 10 seconds.",
+      "Steady speed. Not over the limit, not too slow.",
+      "Look 12 to 15 seconds ahead.",
+      "Keep 2 to 3 seconds behind. Leave space on both sides."
+     ]
+    },
+    {
+     "p": "Exiting",
+     "pic": "ramp;you@200,45,0;arrow@220,60,250,105,#ffd400",
+     "w": [
+      "Check mirrors. Check right blind spot if a lane is on your right.",
+      "Signal before the exit lane.",
+      "Enter the exit lane at its start.",
+      "Slow down only once you are in the exit lane.",
+      "Turn off your signal on the exit ramp."
+     ]
+    }
+   ],
+   "check": [
+    "Checked mirrors and blind spot on the ramp",
+    "Signalled to merge",
+    "Sped up to match freeway traffic",
+    "Merged smoothly",
+    "Checked mirrors every 5 to 10 seconds",
+    "Signalled before the exit lane",
+    "Slowed only in the exit lane"
+   ],
+   "quiz": [
+    {
+     "q": "In the acceleration lane you should:",
+     "a": "Speed up to match freeway traffic",
+     "d": [
+      "Slow down",
+      "Stop",
+      "Drive 40 km/h"
+     ]
+    },
+    {
+     "q": "Driving along the freeway, check mirrors every:",
+     "a": "5 to 10 seconds",
+     "d": [
+      "Minute",
+      "Never",
+      "30 seconds"
+     ]
+    },
+    {
+     "q": "Slow down for an exit:",
+     "a": "Only once you are in the exit lane",
+     "d": [
+      "Before the exit lane",
+      "On the freeway lane",
+      "Never"
+     ]
+    },
+    {
+     "q": "After merging, your signal:",
+     "a": "Turn it off",
+     "d": [
+      "Leave it on",
+      "Flash hazards",
+      "Not used"
+     ]
+    },
+    {
+     "q": "Merge into the nearest lane:",
+     "a": "Smoothly, into the centre of the lane",
+     "d": [
+      "Fast and sharp",
+      "Onto the shoulder",
+      "Across two lanes"
+     ]
+    }
+   ],
+   "skip": false
+  },
+  {
+   "k": "lane",
+   "n": 5,
+   "name": "Lane change",
+   "ex": "Changing lanes on the 417.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Lane change",
+   "phases": [
+    {
+     "p": "Check and signal",
+     "pic": "road4;you@200,124,0;car@120,95,0;arrow@200,116,200,100,#ffd400",
+     "w": [
+      "Look ahead, in mirrors, and check your blind spot.",
+      "Signal when there is enough space.",
+      "After signalling, check your blind spot once more."
+     ]
+    },
+    {
+     "p": "Change",
+     "pic": "road4;you@200,95,0",
+     "w": [
+      "Match the speed of traffic in the new lane.",
+      "Move smoothly into the centre of the new lane.",
+      "Both hands on the wheel.",
+      "Do not move in beside another car or into its blind spot.",
+      "Turn off your signal."
+     ]
+    }
+   ],
+   "check": [
+    "Checked ahead, mirrors and blind spot",
+    "Signalled",
+    "Checked blind spot again after signalling",
+    "Matched speed",
+    "Moved smoothly to the centre of the lane",
+    "Turned off the signal"
+   ],
+   "quiz": [
+    {
+     "q": "After signalling a lane change, you should:",
+     "a": "Check your blind spot one more time",
+     "d": [
+      "Speed up",
+      "Honk",
+      "Close your eyes"
+     ]
+    },
+    {
+     "q": "Your speed in the new lane should:",
+     "a": "Match the traffic there",
+     "d": [
+      "Be much slower",
+      "Be much faster",
+      "Be zero"
+     ]
+    },
+    {
+     "q": "Change lanes with:",
+     "a": "A smooth, gradual movement",
+     "d": [
+      "A sharp swerve",
+      "Brakes on",
+      "No signal"
+     ]
+    },
+    {
+     "q": "Hands during a lane change:",
+     "a": "Both hands on the wheel",
+     "d": [
+      "One hand",
+      "None",
+      "One on the radio"
+     ]
+    },
+    {
+     "q": "After the lane change, your signal:",
+     "a": "Turn it off",
+     "d": [
+      "Leave it on",
+      "Hazards on",
+      "Not needed at all"
+     ]
+    }
+   ],
+   "skip": false
+  },
+  {
+   "k": "roadside",
+   "n": 6,
+   "name": "Roadside stop",
+   "ex": "Pulling over on a Glebe street.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Roadside stop",
+   "phases": [
+    {
+     "p": "Approach",
+     "pic": "curb;you@150,112,0;arrow@170,112,220,118,#ffd400",
+     "w": [
+      "Check mirrors. Look for signs: is stopping legal?",
+      "Need a 150-metre gap in both directions.",
+      "Signal before slowing.",
+      "Slow steadily."
+     ]
+    },
+    {
+     "p": "The stop",
+     "pic": "curb;you@150,112,0",
+     "w": [
+      "Stop parallel to the curb, not more than about 30 cm away.",
+      "Signal off. Hazard lights on.",
+      "Park gear and parking brake."
+     ]
+    },
+    {
+     "p": "Resume",
+     "pic": "curb;you@150,112,0;arrow@150,100,110,92,#ffd400",
+     "w": [
+      "Hazards off. Left signal on.",
+      "Check mirrors and left blind spot.",
+      "Pull away and speed up smoothly.",
+      "Turn off your signal."
+     ]
+    }
+   ],
+   "check": [
+    "Checked it was legal to stop",
+    "Found a 150 m gap both ways",
+    "Signalled before slowing",
+    "Stopped within about 30 cm of the curb",
+    "Hazards on while stopped",
+    "Checked left blind spot before pulling away",
+    "Turned off the signal"
+   ],
+   "quiz": [
+    {
+     "q": "A safe roadside stop needs a gap of:",
+     "a": "150 metres in both directions",
+     "d": [
+      "10 metres",
+      "5 metres",
+      "No gap"
+     ]
+    },
+    {
+     "q": "Stop beside the curb no more than about:",
+     "a": "30 cm away",
+     "d": [
+      "1 metre",
+      "2 metres",
+      "3 metres"
+     ]
+    },
+    {
+     "q": "While stopped at the roadside:",
+     "a": "Hazard lights on",
+     "d": [
+      "Left signal on",
+      "No lights",
+      "High beams"
+     ]
+    },
+    {
+     "q": "Before pulling away, check:",
+     "a": "Mirrors and left blind spot",
+     "d": [
+      "Only ahead",
+      "The radio",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Pulling away from the curb, signal:",
+     "a": "Left",
+     "d": [
+      "Right",
+      "Hazards",
+      "None"
+     ]
+    }
+   ],
+   "skip": true
+  },
+  {
+   "k": "curve",
+   "n": 7,
+   "name": "Curve",
+   "ex": "A curving road.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Curve",
+   "phases": [
+    {
+     "p": "Curve",
+     "pic": "road2;you@80,97,0;arrow@100,97,220,70,#ffd400,230,60;t@250,40,Curve,12",
+     "w": [
+      "Find the safe speed: sign, shape of curve, type of road.",
+      "Slow down before the curve. Do not brake in it.",
+      "Reach the safe speed by 30 metres into the curve.",
+      "Blind curve? Go slower.",
+      "Look across or around the curve. Stay centred in the lane."
+     ]
+    }
+   ],
+   "check": [
+    "Found the safe speed",
+    "Slowed before the curve",
+    "Kept a steady speed in the curve",
+    "Looked around the curve",
+    "Stayed centred in the lane",
+    "Sped up near the end"
+   ],
+   "quiz": [
+    {
+     "q": "Slow down for a curve:",
+     "a": "Before the start of the curve",
+     "d": [
+      "In the middle",
+      "After it",
+      "Never"
+     ]
+    },
+    {
+     "q": "Reach the safe speed by:",
+     "a": "30 metres into the curve",
+     "d": [
+      "The end of the curve",
+      "1 km later",
+      "Never"
+     ]
+    },
+    {
+     "q": "A blind curve means:",
+     "a": "You cannot see all the way around it",
+     "d": [
+      "A curve at night only",
+      "A curve with a sign",
+      "A straight road"
+     ]
+    },
+    {
+     "q": "In a blind curve, drive:",
+     "a": "More slowly",
+     "d": [
+      "Faster",
+      "The same",
+      "On the shoulder"
+     ]
+    },
+    {
+     "q": "To stay centred in the lane, look:",
+     "a": "Across or as far around the curve as possible",
+     "d": [
+      "At the road right in front",
+      "At the mirror",
+      "Down"
+     ]
+    }
+   ],
+   "skip": false
+  },
+  {
+   "k": "business",
+   "n": 8,
+   "name": "Business section",
+   "ex": "Driving along Bank St past shops.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Business section",
+   "phases": [
+    {
+     "p": "Business section",
+     "pic": "curb;you@80,100,0;car@230,112,0;ped@280,140;rect@20,0,60,18,#b5651d;rect@240,0,60,18,#b5651d",
+     "w": [
+      "Watch entrances, crossings and railways. Look left and right.",
+      "Mirrors every 5 to 10 seconds.",
+      "Safest through lane is usually the curb lane.",
+      "Stay centred in the lane.",
+      "Steady speed. Keep 2 to 3 seconds behind."
+     ]
+    }
+   ],
+   "check": [
+    "Looked left and right at entrances and crossings",
+    "Checked mirrors every 5 to 10 seconds",
+    "Picked the safest lane",
+    "Stayed centred in the lane",
+    "Kept a steady speed",
+    "Kept 2 to 3 seconds behind"
+   ],
+   "quiz": [
+    {
+     "q": "In a business area, watch for traffic at:",
+     "a": "Entrances to businesses and crossings",
+     "d": [
+      "Only intersections",
+      "Only traffic lights",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Check mirrors every:",
+     "a": "5 to 10 seconds",
+     "d": [
+      "Minute",
+      "Never",
+      "Hour"
+     ]
+    },
+    {
+     "q": "The safest lane for through traffic is usually:",
+     "a": "The curb lane",
+     "d": [
+      "The oncoming lane",
+      "The shoulder",
+      "Any lane"
+     ]
+    },
+    {
+     "q": "Look ahead to where you will be in the next:",
+     "a": "12 to 15 seconds",
+     "d": [
+      "1 second",
+      "2 minutes",
+      "1 hour"
+     ]
+    },
+    {
+     "q": "Stopped behind a car, leave enough space to:",
+     "a": "See its rear wheels",
+     "d": [
+      "Touch it",
+      "Hide it",
+      "Pass it"
+     ]
+    }
+   ],
+   "skip": false
+  },
+  {
+   "k": "residential",
+   "n": 9,
+   "name": "Residential section",
+   "ex": "A quiet street in the Glebe.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Residential section",
+   "phases": [
+    {
+     "p": "Residential section",
+     "pic": "curb;you@80,100,0;car@250,112,0;rect@30,4,40,14,#8d6e63;rect@150,4,40,14,#8d6e63",
+     "w": [
+      "Watch schools, crossings, driveways and sidewalks.",
+      "Mirrors every 5 to 10 seconds.",
+      "Stay centred in the lane.",
+      "Cannot see far ahead? Move right.",
+      "Steady speed. Keep 2 to 3 seconds behind."
+     ]
+    }
+   ],
+   "check": [
+    "Watched schools, crossings and driveways",
+    "Checked mirrors every 5 to 10 seconds",
+    "Stayed centred in the lane",
+    "Moved right when I could not see far ahead",
+    "Kept a steady speed",
+    "Kept 2 to 3 seconds behind"
+   ],
+   "quiz": [
+    {
+     "q": "On a residential road, watch for:",
+     "a": "Schools, crossings, driveways and sidewalks",
+     "d": [
+      "Only stop signs",
+      "Only other cars",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "You cannot see far ahead because of a hill. Move:",
+     "a": "Right",
+     "d": [
+      "Left",
+      "To the centre line",
+      "Onto the sidewalk"
+     ]
+    },
+    {
+     "q": "No lane markings. Keep to:",
+     "a": "The centre of the travelled part of the road",
+     "d": [
+      "The left side",
+      "The shoulder",
+      "The curb"
+     ]
+    },
+    {
+     "q": "Check mirrors every:",
+     "a": "5 to 10 seconds",
+     "d": [
+      "Never",
+      "Minute",
+      "Hour"
+     ]
+    },
+    {
+     "q": "Following distance:",
+     "a": "At least 2 to 3 seconds",
+     "d": [
+      "1 second",
+      "None",
+      "10 minutes"
+     ]
+    }
+   ],
+   "skip": true
+  },
+  {
+   "k": "parallel",
+   "n": 10,
+   "name": "Parallel park",
+   "ex": "Parking along a Glebe street.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Parallel park",
+   "phases": [
+    {
+     "p": "Approach",
+     "pic": "curb;you@90,95,0;car@230,112,0;arrow@110,95,170,100,#ffd400",
+     "w": [
+      "Check mirrors behind you before slowing.",
+      "Signal before slowing.",
+      "Stop beside the parked car in front of the space.",
+      "Leave at least 60 cm from that car."
+     ]
+    },
+    {
+     "p": "Park",
+     "pic": "curb;you@190,115,-20;car@280,112,0;car@90,112,0",
+     "w": [
+      "Look all around, mirrors and both blind spots.",
+      "Reverse, turning toward the curb.",
+      "Halfway in, steer to line up with the curb.",
+      "Do not hit the curb or touch another car.",
+      "Park gear and parking brake."
+     ]
+    },
+    {
+     "p": "Resume",
+     "pic": "curb;you@190,112,0;arrow@210,105,250,90,#ffd400",
+     "w": [
+      "Signal on.",
+      "Check mirrors and blind spot before pulling out.",
+      "Speed up smoothly.",
+      "Turn off your signal."
+     ]
+    }
+   ],
+   "check": [
+    "Checked mirrors before slowing",
+    "Signalled",
+    "Stopped beside the car ahead, at least 60 cm away",
+    "Looked all around before reversing",
+    "Did not hit the curb or another car",
+    "Parked in the space",
+    "Checked before pulling out"
+   ],
+   "quiz": [
+    {
+     "q": "Stop before backing in, beside the parked car, leaving at least:",
+     "a": "60 cm",
+     "d": [
+      "5 cm",
+      "3 metres",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Before backing up, check:",
+     "a": "All around, mirrors and both blind spots",
+     "d": [
+      "Only ahead",
+      "The radio",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Reversing in, first turn the wheel:",
+     "a": "Toward the curb",
+     "d": [
+      "Away from the curb",
+      "Straight",
+      "Either way"
+     ]
+    },
+    {
+     "q": "While parking, you must not:",
+     "a": "Hit the curb or touch another car",
+     "d": [
+      "Use mirrors",
+      "Signal",
+      "Go slowly"
+     ]
+    },
+    {
+     "q": "Before pulling out, check:",
+     "a": "Mirrors and blind spot",
+     "d": [
+      "Only ahead",
+      "Nothing",
+      "The glove box"
+     ]
+    }
+   ],
+   "skip": true
+  },
+  {
+   "k": "three",
+   "n": 11,
+   "name": "Three-point turn",
+   "ex": "Turning around on a quiet street.",
+   "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test",
+   "src": "Handbook: The Level Two Road Test > Three-point turn",
+   "phases": [
+    {
+     "p": "Approach",
+     "pic": "curb;you@150,112,0",
+     "w": [
+      "Check traffic in front and behind.",
+      "Signal before slowing.",
+      "Slow steadily.",
+      "Stop parallel to the curb, not more than 30 cm away."
+     ]
+    },
+    {
+     "p": "Turn around",
+     "pic": "road2;you@150,80,-60;arrow@120,100,170,60,#ffd400",
+     "w": [
+      "Check mirrors and blind spot. Left signal on.",
+      "Wheel sharply left. Move slowly across the road.",
+      "Stop. Reverse with the wheel sharply right.",
+      "Reverse only once. Stay off the edge or shoulder."
+     ]
+    },
+    {
+     "p": "Resume",
+     "pic": "road2;you@150,63,180",
+     "w": [
+      "Check mirrors before speeding up.",
+      "Speed up smoothly to normal traffic speed."
+     ]
+    }
+   ],
+   "check": [
+    "Checked traffic front and behind",
+    "Signalled before slowing",
+    "Stopped within 30 cm of the curb",
+    "Checked mirrors and blind spot before turning",
+    "Left signal on",
+    "Reversed only once",
+    "Sped up smoothly"
+   ],
+   "quiz": [
+    {
+     "q": "Start a three-point turn with the wheel turned:",
+     "a": "Sharply left",
+     "d": [
+      "Sharply right",
+      "Straight",
+      "Either way"
+     ]
+    },
+    {
+     "q": "How many times do you reverse?",
+     "a": "Once",
+     "d": [
+      "Twice",
+      "Three times",
+      "Never"
+     ]
+    },
+    {
+     "q": "Before starting the turn, signal:",
+     "a": "Left",
+     "d": [
+      "Right",
+      "Hazards",
+      "None"
+     ]
+    },
+    {
+     "q": "While turning, do not reverse:",
+     "a": "Over the edge or shoulder of the road",
+     "d": [
+      "Slowly",
+      "Straight",
+      "At all ever"
+     ]
+    },
+    {
+     "q": "Stop before the turn, parallel to the curb, no more than:",
+     "a": "30 cm away",
+     "d": [
+      "1 metre",
+      "2 metres",
+      "Any distance"
+     ]
+    }
+   ],
+   "skip": true
+  }
+ ],
+ "l1": [
+  {
+   "k": "start",
+   "name": "Starting, stopping and turning",
+   "pic": "road2;you@80,97,0;stop@250,120",
+   "w": [
+    "Practise smooth starts and stops.",
+    "Practise left and right turns."
+   ],
+   "check": [
+    "Practise smooth starts and stops.",
+    "Practise left and right turns."
+   ]
+  },
+  {
+   "k": "signs",
+   "name": "Traffic signs and lights",
+   "pic": "inter;you@178,140,-90;light@205,30,r",
+   "w": [
+    "Obey every sign and light on the route."
+   ],
+   "check": [
+    "Obey every sign and light on the route."
+   ]
+  },
+  {
+   "k": "passing",
+   "name": "Passing vehicles, including bicycles",
+   "pic": "road2;you@80,97,0;bike@200,105,0",
+   "w": [
+    "Pass safely, including bicycles."
+   ],
+   "check": [
+    "Pass safely, including bicycles."
+   ]
+  },
+  {
+   "k": "inters",
+   "name": "Controlled and uncontrolled intersections",
+   "pic": "interx;you@178,140,-90;stop@214,128",
+   "w": [
+    "Know who goes first at each kind of intersection."
+   ],
+   "check": [
+    "Know who goes first at each kind of intersection."
+   ]
+  },
+  {
+   "k": "park",
+   "name": "Parallel parking and reversing",
+   "pic": "curb;you@190,112,0;car@280,112,0;car@90,112,0",
+   "w": [
+    "Practise parallel parking and reversing."
+   ],
+   "check": [
+    "Practise parallel parking and reversing."
+   ]
+  },
+  {
+   "k": "hazard",
+   "name": "Foreseeing hazards",
+   "pic": "road2;you@80,97,0;ped@250,100",
+   "w": [
+    "Look ahead for hazards and be ready."
+   ],
+   "check": [
+    "Look ahead for hazards and be ready."
+   ]
+  },
+  {
+   "k": "safe",
+   "name": "Other safe driving practices",
+   "pic": "road2;you@120,97,0;car@230,97,0",
+   "w": [
+    "Show safe habits, like mirrors and space."
+   ],
+   "check": [
+    "Show safe habits, like mirrors and space."
+   ]
+  }
+ ],
+ "l1quiz": [
+  {
+   "q": "The first road test moves you to:",
+   "a": "Level Two (G2)",
+   "d": [
+    "Full G",
+    "M1",
+    "No licence"
+   ]
+  },
+  {
+   "q": "At G1, you must drive with:",
+   "a": "An accompanying driver in the front seat",
+   "d": [
+    "Nobody",
+    "Any friend",
+    "A passenger in the back only"
+   ]
+  },
+  {
+   "q": "Level One lasts:",
+   "a": "12 months, or 8 with an approved course",
+   "d": [
+    "1 month",
+    "3 years",
+    "6 months"
+   ]
+  },
+  {
+   "q": "Road tests check:",
+   "a": "Your driving skills in the vehicle and in traffic",
+   "d": [
+    "Only written rules",
+    "Only parking",
+    "Only night driving"
+   ]
+  },
+  {
+   "q": "Passing the Level Two road test gives you:",
+   "a": "Full Class G",
+   "d": [
+    "G1",
+    "G2",
+    "M2"
+   ]
+  }
+ ]
+}
