@@ -12,7 +12,7 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {}, SMART = [];
   var app = document.getElementById("app");
   var level = 0; /* 0 = auto (the app picks the level per topic) */
-  var VER = window.G1_VERSION || "v32";
+  var VER = window.G1_VERSION || "v33";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -572,7 +572,7 @@
     });
     var all = !cur;
     h += '<button type="button" class="node trophy ' + (all ? "cur" : "new") + '" data-act="mock" style="left:' + pts[rows - 1].x.toFixed(1) + '%;top:' + (pts[rows - 1].y - 32) + 'px" aria-label="Mock test">' + (all ? '<span class="bubble">Mock</span>' : "") + '<span class="disc"><span class="dn">🏆</span></span><span class="nlab">Mock</span></button>';
-    h += "</div>" + smartCard();
+    h += "</div>" + smartCard() + roadHomeCard();
     return h;
   }
   /* bonus track: not on the test path, not in the mock */
@@ -597,7 +597,7 @@
   }
 
   /* v32 plain-words glossary: short literal explanations of driving words, from the Official MTO Driver's Handbook and the Highway Traffic Act s. 1 */
-  var GLOSS = [{"k": "ssp", "l": "Stopping, standing, parking", "t": ["Stopping: the car halts, even for a moment.", "Standing: the car halts, except while you pick up or drop off passengers.", "Parking: the car halts, except while you load or unload passengers or goods.", "It counts whether or not anyone is in the car."], "s": "Highway Traffic Act, s. 1", "u": "https://www.ontario.ca/laws/statute/90h08", "re": "no[ -]?(stopping|standing|parking)\\b", "m": "Ladder, strictest to loosest: No stopping = nothing. No standing = people only. No parking = people or stuff.", "lad": 1}, {"k": "yield", "l": "Yield", "t": ["Yield = let the other road user go first.", "Slow down or stop if you need to."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "\\byield"}, {"k": "row", "l": "Right-of-way", "t": ["Right-of-way = who may go first.", "To yield the right-of-way is to let the other one go first.", "Signalling does not give you the right-of-way."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "right.of.way"}, {"k": "merge", "l": "Merge", "t": ["Merge = two lines of traffic join into one.", "Match the speed of the traffic, signal, and move in when there is a gap."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "\\bmerg"}, {"k": "demerit", "l": "Demerit point", "t": ["A demerit point is a mark on your driving record for a driving offence.", "It stays for two years from the offence.", "Too many points can suspend your licence."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/keeping-your-drivers-licence", "re": "demerit"}, {"k": "ctrl", "l": "Controlled intersection", "t": ["Controlled: traffic lights, a yield sign or a stop sign control the traffic.", "Uncontrolled: no signs or traffic lights.", "Uncontrolled, same time: the driver on the left lets the driver on the right go first."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "uncontrolled|controlled intersection"}, {"k": "stoparm", "l": "Stop arm", "t": ["The stop arm is a stop sign on an arm on the driver's side of a school bus.", "It swings out when the bus stops for children.", "Stay stopped until it folds away and the red lights stop flashing."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping", "re": "stop arm|stop sign arm"}, {"k": "hov", "l": "HOV lane", "t": ["HOV = High-Occupancy Vehicle.", "A lane for certain vehicles with a set minimum number of people, such as carpools and buses.", "Open 24 hours a day, 7 days a week."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "\\bHOV\\b|high.occupancy"}, {"k": "pxo", "l": "Pedestrian crossover", "t": ["A marked place where people walking can cross the road.", "Stop and wait until they have completely crossed the road."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "crossover"}, {"k": "blind", "l": "Blind spot", "t": ["A blind spot is the area on each side of your car that your mirrors do not show.", "Turn your head (shoulder check) to see it."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-ready-drive", "re": "blind spot"}, {"k": "median", "l": "Median", "t": ["A median is a barrier or strip that separates traffic going opposite ways.", "Vehicles cannot cross it."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping", "re": "\\bmedian"}, {"k": "sharrow", "l": "Sharrow", "t": ["Two chevrons painted above a bicycle symbol in a lane.", "It means the lane is shared by cars and bicycles."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "sharrow"}, {"k": "follow", "l": "Two-second rule", "t": ["A safe following distance is at least two seconds behind the car ahead.", "Pick a marker. When the car ahead passes it, count two seconds."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along", "re": "two.second|following distance"}, {"k": "hydro", "l": "Hydroplaning", "t": ["Your tires ride on top of water, like water skis.", "Control becomes very difficult. Slow down on wet roads."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "hydroplan"}, {"k": "abs", "l": "ABS", "t": ["Anti-lock brakes. They sense when a wheel is about to lock and ease the brake force.", "Do not expect them to shorten your stopping distance."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "\\bABS\\b|anti.lock"}, {"k": "novice", "l": "Novice driver", "t": ["A new driver in the graduated licensing system: G1, G2, M1 or M2."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/keeping-your-drivers-licence", "re": "novice"}, {"k": "busbay", "l": "Bus bay", "t": ["An indented stopping area at the side of the road where city buses stop.", "A bus leaving the bay flashes its left signal. Let it back in."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "bus bay"}, {"k": "twlt", "l": "Two-way left-turn lane", "t": ["The centre lane of some roads.", "Left-turning cars from both directions wait there for a chance to turn."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-directions", "re": "two.way left"}, {"k": "jack", "l": "Jackknife", "t": ["A trailer swings sideways and folds toward the car, like a folding knife.", "A sudden stop can cause it. Leave more following distance."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/towing", "re": "jackknif"}, {"k": "dutch", "l": "Dutch reach", "t": ["Open the driver's door with your right hand.", "This makes you turn and shoulder check for cyclists."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways", "re": "dutch reach"}, {"k": "cont", "l": "Continuity lines", "t": ["Broken lines that are wider and closer together than normal.", "On your left: your lane is ending or exiting."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings", "re": "continuity"}, {"k": "accel", "l": "Acceleration lane", "t": ["The lane at a freeway entrance where you speed up to match freeway traffic before you merge."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "acceleration lane"}, {"k": "thresh", "l": "Threshold braking", "t": ["For cars without ABS. Brake as hard as you can until a wheel starts to lock.", "Then ease off slightly and press again."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "threshold"}, {"k": "transit", "l": "Transit priority signal", "t": ["A white vertical bar on a signal above a regular traffic light.", "Traffic and pedestrians yield to public transit vehicles."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights", "re": "transit priority"}, {"k": "csz", "l": "Community safety zone", "t": ["An area signed where the community says there is a special risk to pedestrians.", "Fines are increased there."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "community safety zone"}, {"k": "steer", "l": "Steer it, Clear it", "t": ["After a minor collision with no injuries, if the cars can be driven, move them off the road."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies", "re": "steer it"}, {"k": "pilot", "l": "Pilot vehicle", "t": ["A vehicle that leads traffic through a construction area.", "Do not pass the pilot or pace vehicle."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs", "re": "pilot|pace vehicle"}, {"k": "bac", "l": "BAC", "t": ["BAC = blood-alcohol concentration.", "Drivers 21 and under must have zero."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence", "re": "\\bBAC\\b|blood.alcohol"}, {"k": "impound", "l": "Impound", "t": ["The police take the vehicle away and keep it for a set time."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence", "re": "impound"}, {"k": "smv", "l": "Slow-moving vehicle", "t": ["An orange triangle with a red border, on the back of a vehicle.", "It means the vehicle ahead goes 40 km/h or less, like farm tractors and street sweepers.", "Slow down as needed."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs", "re": "slow[- ]moving"}];
+  var GLOSS = [{"k": "ssp", "l": "Stopping, standing, parking", "t": ["Stopping: the car halts, even for a moment.", "Standing: the car halts, except while you pick up or drop off passengers.", "Parking: the car halts, except while you load or unload passengers or goods.", "It counts whether or not anyone is in the car."], "s": "Highway Traffic Act, s. 1", "u": "https://www.ontario.ca/laws/statute/90h08", "re": "no[ -]?(stopping|standing|parking)\\b", "m": "Ladder, strictest to loosest: No stopping = nothing. No standing = people only. No parking = people or stuff.", "lad": 1}, {"k": "yield", "l": "Yield", "t": ["Yield = let the other road user go first.", "Slow down or stop if you need to."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "\\byield"}, {"k": "row", "l": "Right-of-way", "t": ["Right-of-way = who may go first.", "To yield the right-of-way is to let the other one go first.", "Signalling does not give you the right-of-way."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "right.of.way"}, {"k": "merge", "l": "Merge", "t": ["Merge = two lines of traffic join into one.", "Match the speed of the traffic, signal, and move in when there is a gap."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "\\bmerg"}, {"k": "demerit", "l": "Demerit point", "t": ["A demerit point is a mark on your driving record for a driving offence.", "It stays for two years from the offence.", "Too many points can suspend your licence."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/keeping-your-drivers-licence", "re": "demerit"}, {"k": "ctrl", "l": "Controlled intersection", "t": ["Controlled: traffic lights, a yield sign or a stop sign control the traffic.", "Uncontrolled: no signs or traffic lights.", "Uncontrolled, same time: the driver on the left lets the driver on the right go first."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "uncontrolled|controlled intersection"}, {"k": "stoparm", "l": "Stop arm", "t": ["The stop arm is a stop sign on an arm on the driver's side of a school bus.", "It swings out when the bus stops for children.", "Stay stopped until it folds away and the red lights stop flashing."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping", "re": "stop arm|stop sign arm"}, {"k": "hov", "l": "HOV lane", "t": ["HOV = High-Occupancy Vehicle.", "A lane for certain vehicles with a set minimum number of people, such as carpools and buses.", "Open 24 hours a day, 7 days a week."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "\\bHOV\\b|high.occupancy"}, {"k": "pxo", "l": "Pedestrian crossover", "t": ["A marked place where people walking can cross the road.", "Stop and wait until they have completely crossed the road."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-through-intersections", "re": "crossover"}, {"k": "blind", "l": "Blind spot", "t": ["A blind spot is the area on each side of your car that your mirrors do not show.", "Turn your head (shoulder check) to see it."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-ready-drive", "re": "blind spot"}, {"k": "median", "l": "Median", "t": ["A median is a barrier or strip that separates traffic going opposite ways.", "Vehicles cannot cross it."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping", "re": "\\bmedian"}, {"k": "sharrow", "l": "Sharrow", "t": ["Two chevrons painted above a bicycle symbol in a lane.", "It means the lane is shared by cars and bicycles."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "sharrow"}, {"k": "follow", "l": "Two-second rule", "t": ["A safe following distance is at least two seconds behind the car ahead.", "Pick a marker. When the car ahead passes it, count two seconds."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along", "re": "two.second|following distance"}, {"k": "hydro", "l": "Hydroplaning", "t": ["Your tires ride on top of water, like water skis.", "Control becomes very difficult. Slow down on wet roads."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "hydroplan"}, {"k": "abs", "l": "ABS", "t": ["Anti-lock brakes. They sense when a wheel is about to lock and ease the brake force.", "Do not expect them to shorten your stopping distance."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "\\bABS\\b|anti.lock"}, {"k": "novice", "l": "Novice driver", "t": ["A new driver in the graduated licensing system: G1, G2, M1 or M2."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/keeping-your-drivers-licence", "re": "novice"}, {"k": "busbay", "l": "Bus bay", "t": ["An indented stopping area at the side of the road where city buses stop.", "A bus leaving the bay flashes its left signal. Let it back in."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "bus bay"}, {"k": "twlt", "l": "Two-way left-turn lane", "t": ["The centre lane of some roads.", "Left-turning cars from both directions wait there for a chance to turn."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/changing-directions", "re": "two.way left"}, {"k": "jack", "l": "Jackknife", "t": ["A trailer swings sideways and folds toward the car, like a folding knife.", "A sudden stop can cause it. Leave more following distance."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/towing", "re": "jackknif"}, {"k": "dutch", "l": "Dutch reach", "t": ["Open the driver's door with your right hand.", "This makes you turn and shoulder check for cyclists."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways", "re": "dutch reach"}, {"k": "cont", "l": "Continuity lines", "t": ["Broken lines that are wider and closer together than normal.", "On your left: your lane is ending or exiting."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings", "re": "continuity"}, {"k": "accel", "l": "Acceleration lane", "t": ["The lane at a freeway entrance where you speed up to match freeway traffic before you merge."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/freeway-driving", "re": "acceleration lane"}, {"k": "thresh", "l": "Threshold braking", "t": ["For cars without ABS. Brake as hard as you can until a wheel starts to lock.", "Then ease off slightly and press again."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-night-and-bad-weather", "re": "threshold"}, {"k": "transit", "l": "Transit priority signal", "t": ["A white vertical bar on a signal above a regular traffic light.", "Traffic and pedestrians yield to public transit vehicles."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights", "re": "transit priority"}, {"k": "csz", "l": "Community safety zone", "t": ["An area signed where the community says there is a special risk to pedestrians.", "Fines are increased there."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/sharing-road-other-road-users", "re": "community safety zone"}, {"k": "steer", "l": "Steer it, Clear it", "t": ["After a minor collision with no injuries, if the cars can be driven, move them off the road."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies", "re": "steer it"}, {"k": "pilot", "l": "Pilot vehicle", "t": ["A vehicle that leads traffic through a construction area.", "Do not pass the pilot or pace vehicle."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs", "re": "pilot|pace vehicle"}, {"k": "bac", "l": "BAC", "t": ["BAC = blood-alcohol concentration.", "Drivers 21 and under must have zero."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence", "re": "\\bBAC\\b|blood.alcohol"}, {"k": "impound", "l": "Impound", "t": ["The police take the vehicle away and keep it for a set time."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/other-ways-lose-your-licence", "re": "impound"}, {"k": "smv", "l": "Slow-moving vehicle", "t": ["An orange triangle with a red border, on the back of a vehicle.", "It means the vehicle ahead goes 40 km/h or less, like farm tractors and street sweepers.", "Slow down as needed."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs", "re": "slow[- ]moving"}, {"k": "shoulder", "l": "Shoulder check", "t": ["Turn your head and look over your shoulder.", "It lets you see your blind spot, the area your mirrors do not show."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test", "re": "shoulder"}, {"k": "stopline", "l": "Stop line", "t": ["A white line across your lane at an intersection.", "Stop behind it. No stop line? Stop at the crosswalk."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping", "re": "stop line"}, {"k": "hazardl", "l": "Hazard lights", "t": ["Both turn signals flash together.", "They warn others that your car is stopped or in trouble."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/dealing-emergencies", "re": "hazard"}, {"k": "pbrake", "l": "Parking brake", "t": ["A brake that holds the car still when it is parked.", "Set it when you park."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways", "re": "parking brake"}, {"k": "decl", "l": "Highway driving declaration", "t": ["A form you sign before the Level Two road test.", "It says how often you drove on fast roads (80 km/h or more) in the last 3 months."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/level-two-road-test", "re": "declaration of highway"}, {"k": "ooo", "l": "Out-of-order", "t": ["The examiner cancels the road test.", "For example, not enough highway driving experience, or a vehicle that does not meet standards."], "s": "Official MTO Driver's Handbook", "u": "https://www.ontario.ca/document/official-mto-drivers-handbook/getting-your-drivers-licence", "re": "out-of-order"}];
   var SSP_IDS = { S284: 1, S285: 1, S286: 1, S412: 1, S413: 1, S414: 1, S415: 1, S416: 1, S417: 1 };
   function glossByKey(k) { for (var i = 0; i < GLOSS.length; i++) if (GLOSS[i].k === k) return GLOSS[i]; return null; }
   /* terms found in what is on screen: question + options, plus the explanation once the answer is shown */
@@ -831,6 +831,131 @@
     return h;
   }
 
+
+  /* v33 Road tests: after your G1, not on the G1 test. Separate from the path, stars, meter, weak spots and mock. */
+  var ROAD = null, roadSt = { scr: "home", task: null, qi: 0, qpick: null, score: 0, gloss: null, showFree: false };
+  function rtState() { S.g.rt = S.g.rt || { tick: {}, best: {} }; S.g.rt.tick = S.g.rt.tick || {}; S.g.rt.best = S.g.rt.best || {}; return S.g.rt; }
+  function rtPic(spec) { return '<div class="pic rtpic">' + picSrc(spec, {}, true) + "</div>"; }
+  function rtGloss(text) {
+    var hits = [];
+    GLOSS.forEach(function (g) { if (new RegExp(g.re, "i").test(text)) hits.push(g); });
+    if (!hits.length) return "";
+    var chips = hits.slice(0, 3).map(function (g) {
+      return '<button type="button" class="gchip' + (roadSt.gloss === g.k ? " on" : "") + '" data-rgloss="' + g.k + '" aria-expanded="' + (roadSt.gloss === g.k) + '">💬 What does ' + esc(g.lad ? "standing" : g.l.toLowerCase()) + " mean?</button>";
+    }).join("");
+    var card = roadSt.gloss ? glossCard(glossByKey(roadSt.gloss)) : "";
+    if (card) card = card.replace(/data-gloss=/g, "data-rgloss=");
+    return (card ? '<div class="gwrap">' + card + "</div>" : "") + '<div class="gwrap"><div class="gchips">' + chips + "</div></div>";
+  }
+  function roadHomeCard() {
+    if (!ROAD) return "";
+    return '<section class="card smart roadcard" aria-label="Road tests"><h2>Road tests</h2><p class="small muted">After your G1, not on the G1 test.</p><button type="button" class="btn primary block" data-road="home">Open road tests</button></section>';
+  }
+  function rtBar(title) {
+    return '<div class="rtbar"><button type="button" class="btn" data-road="back" aria-label="Back">‹ Back</button><b>' + esc(title) + "</b></div>";
+  }
+  function rtSrc(url, label) { return '<p class="small muted rtsrc">Source: <a href="' + url + '" target="_blank" rel="noopener">' + esc(label) + "</a></p>"; }
+  function roadView() {
+    if (!ROAD) return "<p>Loading…</p>";
+    var h = "", rs = rtState();
+    if (roadSt.scr === "home") {
+      h += rtBar("Road tests") + '<p class="rtlabel">After your G1, not on the G1 test.</p>';
+      h += '<div class="rttime">';
+      ROAD.timeline.forEach(function (s, i) {
+        h += '<div class="rtstep"><span class="rtn">' + (i + 1) + '</span>' + rtPic(s.pic) + '<div><b>' + esc(s.t) + '</b><span>' + esc(s.d) + "</span></div></div>" + (i < 2 ? '<div class="rtarrow" aria-hidden="true">↓</div>' : "");
+      });
+      h += "</div><ul class=\"rtfacts\">" + ROAD.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
+      h += rtSrc(ROAD.srcLic, "Handbook: Getting your driver's licence");
+      h += '<h3 class="rth">Level One road test (for G2)</h3><p class="small muted">Basic driving skills. The handbook lists what road tests check:</p><div class="sgrid">';
+      ROAD.l1.forEach(function (t, i) { h += '<button type="button" class="sbtn" data-road="l1" data-i="' + i + '"><b>' + esc(t.name) + "</b></button>"; });
+      h += '</div><button type="button" class="btn block rtquizbtn" data-road="quiz1">Quick quiz: 5 questions</button>';
+      h += '<h3 class="rth">Level Two road test (for full G)</h3><div class="sgrid">';
+      ROAD.l2.forEach(function (t) {
+        var done = t.check.filter(function (_, k) { return rs.tick[t.k + ":" + k]; }).length;
+        h += '<button type="button" class="sbtn rttask" data-road="task" data-k="' + t.k + '"><b>' + t.n + ". " + esc(t.name) + '</b><span class="small muted">' + done + "/" + t.check.length + " practised" + (t.skip ? " · skipped on G test for now" : "") + "</span></button>";
+      });
+      h += "</div>";
+      h += '<details class="card rtnotes"><summary><b>Before the Level Two test</b></summary><ul class="rtfacts">' + ROAD.decl.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" +
+        '<button type="button" class="btn" data-road="free">' + (roadSt.showFree ? "Hide" : "Show") + ' the freeway list</button>' + (roadSt.showFree ? '<p class="small">' + esc(ROAD.freeways) + ". The 417 is on the list.</p>" : "") +
+        '<p class="small">' + esc(ROAD.skipNote) + "</p>" + rtGloss("Declaration of Highway Driving Experience out-of-order") + rtSrc(ROAD.src2, "Handbook: The Level Two Road Test") + "</details>";
+      h += '<p class="small muted">Self-quizzes are bot-written from the handbook, not real test questions. Practice checklist: tick with your supervising driver.</p>';
+      return h;
+    }
+    if (roadSt.scr === "l1") {
+      var a = ROAD.l1[roadSt.i];
+      h += rtBar("Level One") + '<p class="rtlabel">After your G1, not on the G1 test.</p><div class="card rtc">' + rtPic(a.pic) + "<h3>" + esc(a.name) + "</h3><ul class=\"rtw\">" + a.w.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" + rtSrc(ROAD.srcLic, "Handbook: Getting your driver's licence > Could You Pass?") + "</div>";
+      return h;
+    }
+    if (roadSt.scr === "task") {
+      var t = ROAD.l2.filter(function (x) { return x.k === roadSt.task; })[0];
+      h += rtBar("Level Two") + '<p class="rtlabel">After your G1, not on the G1 test.</p><h3 class="rth">' + t.n + ". " + esc(t.name) + "</h3>";
+      if (t.skip) h += '<p class="small muted">Skipped on the G test for now.</p>';
+      h += '<p class="ex"><span aria-hidden="true">🚗</span> ' + esc(t.ex) + "</p>";
+      t.phases.forEach(function (ph, pi) {
+        h += '<div class="card rtc"><p class="muted small">Step ' + (pi + 1) + " of " + t.phases.length + ": " + esc(ph.p) + "</p>" + rtPic(ph.pic) + '<ul class="rtw">' + ph.w.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" + rtGloss(ph.w.join(" ") + " " + ph.p) + "</div>";
+      });
+      h += rtSrc(t.url, t.src);
+      h += '<div class="card rtc"><h3>Practice checklist</h3><p class="small muted">Tick each one with your supervising driver.</p>';
+      t.check.forEach(function (c, k) {
+        var on = !!rs.tick[t.k + ":" + k];
+        h += '<button type="button" class="rtck' + (on ? " on" : "") + '" data-road="tick" data-k="' + t.k + ":" + k + '" aria-pressed="' + on + '"><span class="box">' + (on ? "☑" : "☐") + "</span> " + esc(c) + "</button>";
+      });
+      h += '</div><button type="button" class="btn primary block rtquizbtn" data-road="quiz" data-k="' + t.k + '">Quick quiz: 5 questions</button>';
+      var b = rs.best[t.k]; if (b != null) h += '<p class="small muted">Best quiz score: ' + b + "/5</p>";
+      return h;
+    }
+    if (roadSt.scr === "quiz" || roadSt.scr === "quiz1") {
+      var qs = roadSt.scr === "quiz1" ? ROAD.l1quiz : ROAD.l2.filter(function (x) { return x.k === roadSt.task; })[0].quiz;
+      h += rtBar("Quick quiz") + '<p class="rtlabel">Bot-written. After your G1, not on the G1 test.</p>';
+      if (roadSt.qi >= qs.length) {
+        h += '<div class="card rtc rtres"><h3>Score: ' + roadSt.score + " / 5</h3><button type=\"button\" class=\"btn primary block\" data-road=\"back\">Done</button></div>";
+        return h;
+      }
+      var q = qs[roadSt.qi];
+      var opts = roadSt.opts || (roadSt.opts = shuffleOpts(q));
+      var qpic = roadSt.scr === "quiz1" ? (ROAD.l1[Math.min(roadSt.qi, ROAD.l1.length - 1)].pic) : ROAD.l2.filter(function (x) { return x.k === roadSt.task; })[0].phases[0].pic;
+      h += '<p class="muted small">Question ' + (roadSt.qi + 1) + " of 5</p>" + rtPic(qpic) + '<p class="q">' + esc(q.q) + '</p><div class="opts">';
+      opts.forEach(function (o, i) {
+        var cls = "opt";
+        if (roadSt.qpick != null) { if (o === q.a) cls += " right"; else if (i === roadSt.qpick) cls += " wrong"; else cls += " dim"; }
+        h += '<button type="button" class="' + cls + '" data-road="ans" data-i="' + i + '"' + (roadSt.qpick != null ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o) + "</span></button>";
+      });
+      h += "</div>";
+      if (roadSt.qpick != null) {
+        var ok = opts[roadSt.qpick] === q.a;
+        h += '<div class="fbk" id="fbk"><div class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "Right" : "Not quite") + "</div>" + (ok ? "" : '<p class="swhy">Answer: ' + esc(q.a) + "</p>") + '</div><div class="nextbar"><button type="button" class="btn primary block big" data-road="nextq">Next</button></div>';
+      }
+      return h;
+    }
+    return h;
+  }
+  function shuffleOpts(q) {
+    var a = [q.a].concat(q.d);
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  function roadGo(scr) { roadSt.scr = scr; roadSt.gloss = null; render(); window.scrollTo(0, 0); }
+  function roadClick(el) {
+    var r = el.getAttribute("data-road"), rs = rtState();
+    if (r === "home") { view = "road"; location.hash = "#road"; roadGo("home"); return; }
+    if (r === "back") {
+      if (roadSt.scr === "home") { go("home"); return; }
+      if (roadSt.scr === "quiz") { roadGo("task"); return; }
+      roadGo("home"); return;
+    }
+    if (r === "l1") { roadSt.i = +el.getAttribute("data-i"); roadGo("l1"); return; }
+    if (r === "task") { roadSt.task = el.getAttribute("data-k"); roadGo("task"); return; }
+    if (r === "free") { roadSt.showFree = !roadSt.showFree; render(); return; }
+    if (r === "tick") { var k = el.getAttribute("data-k"); if (rs.tick[k]) delete rs.tick[k]; else rs.tick[k] = 1; save(); render(); return; }
+    if (r === "quiz" || r === "quiz1") { if (r === "quiz") roadSt.task = el.getAttribute("data-k"); roadSt.qi = 0; roadSt.qpick = null; roadSt.score = 0; roadSt.opts = null; roadSt.from = r; roadGo(r); return; }
+    if (r === "ans") { if (roadSt.qpick != null) return; roadSt.qpick = +el.getAttribute("data-i"); var qs = roadSt.scr === "quiz1" ? ROAD.l1quiz : ROAD.l2.filter(function (x) { return x.k === roadSt.task; })[0].quiz; if (roadSt.opts[roadSt.qpick] === qs[roadSt.qi].a) roadSt.score++; render(); return; }
+    if (r === "nextq") {
+      roadSt.qi++; roadSt.qpick = null; roadSt.opts = null;
+      if (roadSt.qi >= 5 && roadSt.scr === "quiz") { var b = rs.best[roadSt.task]; if (b == null || roadSt.score > b) rs.best[roadSt.task] = roadSt.score; save(); }
+      render(); window.scrollTo(0, 0); return;
+    }
+  }
+
   function render() {
     var nav = view === "progress" ? "progress" : "home";
     document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-nav") === nav); });
@@ -845,6 +970,7 @@
     if (view === "sit" && sit) app.innerHTML = sitView();
     else if (view === "mock" && mock) app.innerHTML = mockView();
     else if (view === "progress") app.innerHTML = progressView();
+    else if (view === "road") app.innerHTML = roadView();
     else if (view === "intro" || (view === "home" && S.g.intro !== 1)) { view = "intro"; app.innerHTML = introView(); wireIntro(); }
     else { view = "home"; app.innerHTML = homeView(); document.documentElement.style.setProperty("--hb", ((document.querySelector(".top") || { offsetHeight: 52 }).offsetHeight) + "px"); centerCurrent(); }
     if (window.G1_ANIM && view === "sit") G1_ANIM.mount(app);
@@ -861,6 +987,8 @@
     var el = e.target.closest("button"); if (!el) return;
     var a = el.getAttribute("data-act");
     if (el.hasAttribute("data-nav")) { go(el.getAttribute("data-nav")); return; }
+    if (el.hasAttribute("data-road")) { roadClick(el); return; }
+    if (el.hasAttribute("data-rgloss")) { var rg = el.getAttribute("data-rgloss"); roadSt.gloss = (roadSt.gloss === rg || el.classList.contains("gx")) ? null : rg; render(); return; }
     if (el.id === "homeBtn") { go("home"); return; }
     if (el.hasAttribute("data-level")) { level = +el.getAttribute("data-level"); render(); return; }
     if (el.hasAttribute("data-set")) { playSet(el.getAttribute("data-set"), level); return; }
@@ -904,19 +1032,22 @@
   window.addEventListener("hashchange", function () {
     var h = location.hash.replace("#", "");
     if (h === "progress") { view = "progress"; render(); }
+    else if (h === "road") { view = "road"; render(); }
     else if (h === "sit" && sit) { view = "sit"; render(); }
     else if (h === "mock" && mock) { view = "mock"; render(); }
     else if (h === "home" || h === "") { view = "home"; render(); }
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=32").then(function (r) { return r.json(); }), fetch("sets.json?v=32").then(function (r) { return r.json(); }),
-    fetch("smart.json?v=32").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; })])
+  Promise.all([fetch("bank.json?v=33").then(function (r) { return r.json(); }), fetch("sets.json?v=33").then(function (r) { return r.json(); }),
+    fetch("smart.json?v=33").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; }),
+    fetch("road.json?v=33").then(function (r) { return r.json(); }).catch(function () { return null; })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1]; SMART = res[2].sets || [];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
       (res[2].questions || []).forEach(function (q) { BY[q.id] = q; }); SMART.forEach(function (s) { SETBY[s.id] = s; });
-      var h = location.hash.replace("#", ""); view = h === "progress" ? "progress" : "home";
+      ROAD = res[3] || null;
+      var h = location.hash.replace("#", ""); view = h === "progress" ? "progress" : h === "road" ? "road" : "home";
       checkBadges(true); FX = []; save();
       render(); window.G1_READY = true;
     })
