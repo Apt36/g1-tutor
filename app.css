@@ -281,3 +281,32 @@ body.inround .foot{display:none}
 .qwrap .gchips{justify-content:center}
 .card.learn .gwrap{margin-top:6px}
 @media (max-height:720px){.card.learn:has(.gchip),.qwrap:has(.gchip){padding-bottom:6px}.card.learn:has(.gchip) .trick{margin-top:4px}}
+
+/* v33 road tests (after your G1, not on the G1 test) */
+.roadcard .btn{margin-top:4px}
+.rtbar{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.rtbar b{font-size:18px}
+.rtlabel{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
+.rttime{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.rtstep{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rtstep .rtn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accentInk);font-weight:800;display:flex;align-items:center;justify-content:center}
+.rtstep .rtpic{flex:0 0 84px;margin:0}
+.rtstep .rtpic svg{width:84px;height:44px}
+.rtstep div b{display:block}
+.rtstep div span{display:block;font-size:14px;color:var(--muted)}
+.rtarrow{text-align:center;font-size:18px;line-height:1}
+.rtfacts{margin:8px 0;padding-left:18px}
+.rtfacts li{margin:3px 0}
+.rth{margin:14px 0 6px;font-size:17px}
+.rtc{margin:8px 0;padding:10px 12px}
+.rtc h3{margin:4px 0}
+.rtpic{margin:4px 0}
+.rtw{margin:4px 0;padding-left:18px}
+.rtw li{margin:3px 0}
+.rtck{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;padding:8px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.rtck.on{border-color:var(--focus)}
+.rtck .box{font-size:18px;line-height:1}
+.rtquizbtn{margin:10px 0}
+.rtnotes{margin:12px 0;padding:10px 12px}
+.rtnotes summary{cursor:pointer}
+.rttask span{color:var(--muted);letter-spacing:0}
