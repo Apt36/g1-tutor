@@ -98,7 +98,7 @@
     "Once a minute",
     "Only at red lights"
    ],
-   "trick": "Mirrors: every 5 seconds.",
+   "trick": "Check your mirrors about every 5 seconds.",
    "official": false,
    "img": null,
    "desc": null,
@@ -131,7 +131,7 @@
     "Horn, lights and turn signals",
     "Luck, good timing and nerve"
    ],
-   "trick": "See, space, signal.",
+   "trick": "Defensive driving rests on seeing, keeping space and signalling.",
    "official": false,
    "img": null,
    "desc": null,
@@ -142,9 +142,9 @@
    "set": "D01",
    "why": [
     "Visibility, space and communication as the base of defensive driving.",
-    "Speed and power are not defensive ideas.",
+    "No. Defensive driving is built on visibility, space and communication.",
     "Those are tools for communication, only one of the three.",
-    "Defensive driving is a skill, not luck."
+    "No. Defensive driving is built on visibility, space and communication."
    ],
    "hs": "Safe and Responsible Driving",
    "x": {
@@ -195,7 +195,7 @@
     "Mid-morning",
     "Early afternoon"
    ],
-   "trick": "Dusk and dawn: double look.",
+   "trick": "It is extra hard to see well at dusk and dawn.",
    "official": false,
    "img": null,
    "desc": null,
@@ -207,7 +207,7 @@
    "why": [
     "Be extra careful at dusk and dawn, when everyone has trouble adjusting to the changing light.",
     "Clear daylight is the easiest light to see in.",
-    "Mid-morning light is steady.",
+    "No. Be extra careful at dusk and dawn, when everyone has trouble adjusting to the changing light.",
     "Early afternoon light is steady too."
    ],
    "hs": "Driving along",
@@ -240,7 +240,7 @@
     "If you see shining eyes, slow down and be ready to stop.",
     "Speeding up gives you less time if the animal bolts.",
     "The handbook says do not try to drive around an animal.",
-    "Hazards do not slow you down. Slowing down does."
+    "No. If you see shining eyes, slow down and be ready to stop."
    ],
    "hs": "Dealing with particular situations > Animals on the road",
    "x": {
@@ -259,7 +259,7 @@
     "On your left",
     "On your right"
    ],
-   "trick": "Biggest risk: straight ahead.",
+   "trick": "The biggest collision risk is straight ahead, in front of you.",
    "official": false,
    "img": null,
    "desc": null,
@@ -270,9 +270,9 @@
    "set": "D01",
    "why": [
     "The greatest risk of a collision is in front of you, so stay well back.",
-    "Behind matters, but the front is the biggest risk.",
-    "Sides matter, but the front is the biggest risk.",
-    "Sides matter, but the front is the biggest risk."
+    "No. The greatest risk of a collision is in front of you, so stay well back.",
+    "No. The greatest risk of a collision is in front of you, so stay well back.",
+    "No. The greatest risk of a collision is in front of you, so stay well back."
    ],
    "hs": "Safe and Responsible Driving",
    "x": {
@@ -291,7 +291,7 @@
     "Half a second",
     "As close as traffic allows"
    ],
-   "trick": "2 seconds minimum.",
+   "trick": "The minimum safe following distance is 2 seconds.",
    "official": false,
    "img": null,
    "desc": null,
@@ -304,7 +304,7 @@
     "At least two seconds behind the vehicle ahead in ideal conditions.",
     "Car lengths change with speed. Use seconds.",
     "Half a second gives no time to react.",
-    "Too close leaves no room to stop."
+    "No. Stay at least two seconds behind the vehicle ahead in ideal conditions."
    ],
    "hs": "Driving along > Maintaining space",
    "x": {
@@ -323,7 +323,7 @@
     "Count the cars you can see ahead of you",
     "Guess using the length of the lane lines"
    ],
-   "trick": "Pole, count to two.",
+   "trick": "Pick a pole or marker, and count two seconds as the car ahead passes it.",
    "official": false,
    "img": null,
    "desc": null,
@@ -334,9 +334,9 @@
    "set": "D02",
    "why": [
     "Pick a marker like a pole. Start counting when the car ahead passes it. Stop when you reach it.",
-    "Speed alone does not show the gap.",
-    "Counting cars does not measure time.",
-    "Guessing is not a check."
+    "No. Pick a marker like a pole.",
+    "No. Pick a marker like a pole.",
+    "No. Pick a marker like a pole."
    ],
    "hs": "Driving along > Maintaining space",
    "x": {
@@ -356,7 +356,7 @@
     "True, if you have winter tires",
     "False, use one second"
    ],
-   "trick": "Bad weather: more than 2.",
+   "trick": "In bad weather, you need more than 2 seconds of following distance.",
    "official": false,
    "img": null,
    "desc": null,
@@ -369,7 +369,7 @@
     "Two seconds is a minimum for ideal conditions. Bad weather needs more space.",
     "It is only the minimum for ideal conditions.",
     "Winter tires help, but you still need more space.",
-    "Less space is the wrong way."
+    "No. In bad weather you need more space than the two-second rule."
    ],
    "hs": "Driving along > Maintaining space",
    "x": {
@@ -388,7 +388,7 @@
     "Pass it in the same lane",
     "Use the normal two seconds"
    ],
-   "trick": "Motorcycle ahead: extra space.",
+   "trick": "Leave extra space behind a motorcycle.",
    "official": false,
    "img": null,
    "desc": null,
@@ -400,7 +400,7 @@
    "why": [
     "You need extra space when following motorcycles or large trucks.",
     "Small vehicles still need space, more in fact.",
-    "Motorcycles use a full lane. Do not share it.",
+    "No. You need extra space when following motorcycles or large trucks.",
     "Two seconds is the minimum. Motorcycles need extra."
    ],
    "hs": "Driving along > Maintaining space",
@@ -420,7 +420,7 @@
     "You are in a safe spot",
     "You should honk"
    ],
-   "trick": "No face in the mirror = not seen.",
+   "trick": "If you can't see the truck driver's face in the mirror, the driver can't see you.",
    "official": false,
    "img": null,
    "desc": null,
@@ -432,7 +432,7 @@
    "why": [
     "If you cannot see the driver in the side mirror, the driver cannot see you.",
     "Do not count on cameras. Assume you are not seen.",
-    "It is a blind spot, not a safe spot.",
+    "No. If you cannot see the driver in the side mirror, the driver cannot see you.",
     "Honking does not fix being in a blind spot. Move out of it."
    ],
    "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles",
@@ -452,7 +452,7 @@
     "Move up beside it to see around it",
     "Honk so that it hurries up and turns"
    ],
-   "trick": "Truck turning right: hang back.",
+   "trick": "When a truck turns right, hang back and don't move into the space on its right.",
    "official": false,
    "img": null,
    "desc": null,
@@ -465,7 +465,7 @@
     "Do not move into the space that opens on the right. You could be squeezed against the curb.",
     "Passing on the right puts you where the trailer will swing back.",
     "Beside it is the squeeze zone.",
-    "Honking does not make the turn safer."
+    "No. Do not move into the space that opens on the right."
    ],
    "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles",
    "x": {
@@ -484,7 +484,7 @@
     "Directly behind",
     "Under the hood"
    ],
-   "trick": "Blind spots: back corners.",
+   "trick": "Blind spots are at the back corners: back left and back right.",
    "official": false,
    "img": null,
    "desc": null,
@@ -497,7 +497,7 @@
     "Blind spots in most vehicles are to the back left and back right.",
     "Straight ahead you can see.",
     "Your inside mirror shows directly behind.",
-    "That is not a driving blind spot."
+    "No. Blind spots in most vehicles are to the back left and back right."
    ],
    "hs": "Getting ready to drive > Find your blind spots",
    "x": {
@@ -516,7 +516,7 @@
     "Use the inside mirror",
     "Signal longer"
    ],
-   "trick": "Mirrors, then shoulder.",
+   "trick": "Check your mirrors, then do a shoulder check.",
    "official": false,
    "img": null,
    "desc": null,
@@ -528,8 +528,8 @@
    "why": [
     "Turn your head for a shoulder check. Turning your head to do shoulder checks is the only way to be sure.",
     "Side mirrors show only a narrow angle.",
-    "The inside mirror shows behind, not your back corners.",
-    "Signalling warns others but does not show you anything."
+    "No. Turn your head for a shoulder check.",
+    "No. Turn your head for a shoulder check."
    ],
    "hs": "Getting ready to drive > Find your blind spots",
    "x": {
@@ -559,7 +559,7 @@
    "set": "D03",
    "why": [
     "The handbook steps: check mirrors, check the blind spot, signal, check again, then steer gradually.",
-    "Signalling alone is not enough.",
+    "No. The handbook steps are: check mirrors, check the blind spot, signal, check again, then steer gradually.",
     "Signal before you move, never after.",
     "Do not slow down. Keep your speed or gently increase it."
    ],
@@ -580,7 +580,7 @@
     "Stop in your lane first",
     "Speed up hard"
    ],
-   "trick": "Lane change: keep speed.",
+   "trick": "During a lane change, keep your speed or gently increase it.",
    "official": false,
    "img": null,
    "desc": null,
@@ -624,8 +624,8 @@
    "why": [
     "Keep other drivers out of your blind spot by changing your speed.",
     "Ignoring it means you might move into it.",
-    "The horn will not move it. Your speed can.",
-    "Never move toward a car you might not see."
+    "No. Keep other drivers out of your blind spot by changing your speed.",
+    "No. Keep other drivers out of your blind spot by changing your speed."
    ],
    "hs": "Driving along",
    "x": {
@@ -644,7 +644,7 @@
     "Yes, as long as you signal each time",
     "Only in heavy traffic, when everyone is slow"
    ],
-   "trick": "Patience beats weaving.",
+   "trick": "No. Waiting a few seconds behind a car is often safer than weaving.",
    "official": false,
    "img": null,
    "desc": null,
@@ -656,7 +656,7 @@
    "why": [
     "Avoid weaving. Spending a few seconds behind another vehicle is often safer.",
     "Weaving makes a collision more likely.",
-    "Signalling does not make weaving safe.",
+    "No. Avoid weaving. Spending a few seconds behind another vehicle is often safer.",
     "Heavy traffic is where weaving is most dangerous."
    ],
    "hs": "Changing positions > Changing lanes",
@@ -676,7 +676,7 @@
     "Steer hard the other way to straighten out",
     "Let go of the wheel and let the car settle"
    ],
-   "trick": "Skid: ease off, look and steer where you want to go.",
+   "trick": "In a skid, ease off, look and steer where you want to go.",
    "official": false,
    "img": null,
    "desc": null,
@@ -688,7 +688,7 @@
    "why": [
     "Ease off the accelerator or brake and steer in the direction you want to go. Do not oversteer.",
     "Hard braking makes a skid worse.",
-    "Oversteering can spin you.",
+    "No. Ease off the accelerator or brake and steer in the direction you want to go.",
     "You need to keep steering where you want to go."
    ],
    "hs": "Driving at night and in bad weather > Skids",
@@ -708,7 +708,7 @@
     "Having too much fuel in the tank",
     "A low radio volume that hides noises"
    ],
-   "trick": "Most skids: too fast.",
+   "trick": "Most skids happen because of driving too fast for the road.",
    "official": false,
    "img": null,
    "desc": null,
@@ -719,8 +719,8 @@
    "set": "D04",
    "why": [
     "Most skids come from driving too fast for road conditions.",
-    "Wipers affect vision, not grip.",
-    "Fuel level does not cause skids.",
+    "No. Most skids come from driving too fast for road conditions.",
+    "No. Most skids come from driving too fast for road conditions.",
     "Radio has nothing to do with grip."
    ],
    "hs": "Driving at night and in bad weather > Skids",
@@ -740,7 +740,7 @@
     "Pump the brake fast, just in case",
     "Shift into park to stop the pulsing"
    ],
-   "trick": "ABS pulses: keep pressing.",
+   "trick": "If ABS pulses, keep pressing. The pulsing is normal.",
    "official": false,
    "img": null,
    "desc": null,
@@ -751,8 +751,8 @@
    "set": "D04",
    "why": [
     "Do not release the pedal because of the pulsing. It is how ABS works.",
-    "Letting go removes your braking.",
-    "ABS pumps for you.",
+    "No. Do not release the pedal because of the pulsing.",
+    "No. Do not release the pedal because of the pulsing.",
     "Never shift to park while moving."
    ],
    "hs": "Driving at night and in bad weather > Skids > Anti-lock braking systems (ABS)",
@@ -772,7 +772,7 @@
     "A dry road",
     "Salt, so no risk"
    ],
-   "trick": "Shiny black in winter = ice.",
+   "trick": "A shiny black road in winter may be ice, so slow down.",
    "official": false,
    "img": null,
    "desc": null,
@@ -783,9 +783,9 @@
    "set": "D04",
    "why": [
     "Black and shiny asphalt may be black ice. Winter asphalt should look grey-white.",
-    "Winter roads should look grey-white, not shiny black.",
+    "No. Black and shiny asphalt may be black ice.",
     "Shiny black in winter can mean ice.",
-    "Do not assume salt has worked."
+    "No. Black and shiny asphalt may be black ice."
    ],
    "hs": "Driving at night and in bad weather > Ice",
    "x": {
@@ -804,7 +804,7 @@
     "Busy intersections with lots of traffic",
     "Large, dry parking lots"
    ],
-   "trick": "Bridges freeze first.",
+   "trick": "Bridges, overpasses and shaded areas freeze first.",
    "official": false,
    "img": null,
    "desc": null,
@@ -815,7 +815,7 @@
    "set": "D04",
    "why": [
     "Shaded areas, bridges and overpasses freeze first.",
-    "Sun warms the road.",
+    "No. Shaded areas, bridges and overpasses freeze first.",
     "Traffic and salt often help busy spots.",
     "The handbook names bridges, overpasses and shade."
    ],
@@ -836,7 +836,7 @@
     "Run the engine nonstop with the windows shut",
     "Turn off all your lights and wait in the dark"
    ],
-   "trick": "Stuck in snow: stay, crack, flash.",
+   "trick": "Stuck in snow, stay with the car, crack a window and flash for help.",
    "official": false,
    "img": null,
    "desc": null,
@@ -868,7 +868,7 @@
     "Driving with your lights switched off",
     "Having your lights aimed too high"
    ],
-   "trick": "Stop within your lights.",
+   "trick": "Driving too fast at night means you can't stop within the distance your lights show.",
    "official": false,
    "img": null,
    "desc": null,
@@ -881,7 +881,7 @@
     "Going so fast you cannot stop within what your lights show. Overdriving means your stopping distance is longer than you can see with your headlights.",
     "High beams in the city is a different issue.",
     "Lights off is a different danger.",
-    "Aim matters, but overdriving is about speed."
+    "No. Going so fast you cannot stop within what your lights show."
    ],
    "hs": "Driving at night and in bad weather > Overdriving your headlights",
    "x": {
@@ -900,7 +900,7 @@
     "At your phone or the dashboard",
     "At the centre line only, and nowhere else"
    ],
-   "trick": "Glare? Look right edge.",
+   "trick": "In glare, look up, beyond and slightly to the right of the lights.",
    "official": false,
    "img": null,
    "desc": null,
@@ -913,7 +913,7 @@
     "Look up and beyond and slightly to the right of oncoming lights.",
     "Staring at the lights blinds you.",
     "Never look at your phone while driving.",
-    "The handbook says slightly right, not the centre line."
+    "No. Look up and beyond and slightly to the right of oncoming lights."
    ],
    "hs": "Driving at night and in bad weather > Glare",
    "x": {
@@ -932,7 +932,7 @@
     "Keep your sunglasses on in the tunnel",
     "Turn on your high beams only"
    ],
-   "trick": "Tunnel: slow, shades off, lights on.",
+   "trick": "In a tunnel, slow down, take your sunglasses off and turn your lights on.",
    "official": false,
    "img": null,
    "desc": null,
@@ -943,9 +943,9 @@
    "set": "D05",
    "why": [
     "Slow down so your eyes adjust, remove sunglasses and turn on headlights.",
-    "Speeding up is the wrong way while your eyes adjust.",
+    "No. Entering a tunnel, slow down, take off your sunglasses and turn on your headlights.",
     "Sunglasses make a dark tunnel darker.",
-    "Headlights on, not high beams."
+    "No. Slow down so your eyes adjust, remove sunglasses and turn on headlights."
    ],
    "hs": "Driving at night and in bad weather > Glare",
    "x": {
@@ -964,7 +964,7 @@
     "Speed up to get home",
     "Turn off headlights to see stars"
    ],
-   "trick": "Dark road, lower speed.",
+   "trick": "On a dark road, slow down.",
    "official": false,
    "img": null,
    "desc": null,
@@ -1007,7 +1007,7 @@
    "set": "D05",
    "why": [
     "Pull off to a safe place and nap. Radio, windows and caffeine do not replace sleep.",
-    "Loud radio does not keep you safely awake.",
+    "No. Pull off to a safe place and nap.",
     "A cold window wears off quickly.",
     "Caffeine wears off fast if you need sleep."
    ],
@@ -1028,7 +1028,7 @@
     "Noon to 1 p.m. and 8 to 10 p.m.",
     "6 to 8 p.m. and 10 p.m. to midnight"
    ],
-   "trick": "Danger hours: 2 to 6, and 2 to 4.",
+   "trick": "Drowsy crashes happen most from 2 to 6 a.m. and from 2 to 4 p.m.",
    "official": false,
    "img": null,
    "desc": null,
@@ -1039,9 +1039,9 @@
    "set": "D05",
    "why": [
     "Late night and early morning (2 to 6 a.m.) and late afternoon (2 to 4 p.m.).",
-    "Morning is not a listed peak.",
-    "Noon is not a listed peak.",
-    "Early evening is not a listed peak."
+    "No. Drowsy crashes happen most late at night and early morning (2 to 6 a.m.) and late afternoon (2 to 4 p.m.).",
+    "No. Drowsy crashes happen most late at night and early morning (2 to 6 a.m.) and late afternoon (2 to 4 p.m.).",
+    "No. Drowsy crashes happen most late at night and early morning (2 to 6 a.m.) and late afternoon (2 to 4 p.m.)."
    ],
    "hs": "Dealing with particular situations > Drowsy driving",
    "x": {
@@ -1060,7 +1060,7 @@
     "Any gap is fine if you are careful",
     "Ten centimetres, at a low speed"
    ],
-   "trick": "Bike pass: 1 metre.",
+   "trick": "Leave at least 1 metre when passing a cyclist.",
    "official": false,
    "img": null,
    "desc": null,
@@ -1071,9 +1071,9 @@
    "set": "D06",
    "why": [
     "Keep at least one metre between your car and a cyclist, where practical.",
-    "Half a metre is too close.",
+    "No. Keep at least one metre between your car and a cyclist, where practical.",
     "There is a minimum: one metre.",
-    "Far too close."
+    "No. Keep at least one metre between your car and a cyclist, where practical."
    ],
    "hs": "Sharing the road with other road users > Sharing the road with cyclists",
    "x": {
@@ -1103,9 +1103,9 @@
    "set": "D06",
    "why": [
     "Do not follow cyclists closely. They have no brake lights to warn you.",
-    "Speed is not the reason.",
+    "No. Follow a cyclist with care because bikes have no brake lights to warn you.",
     "Following closely is unsafe for everyone.",
-    "Bike lanes are not the reason."
+    "No. Follow a cyclist with care because bikes have no brake lights to warn you."
    ],
    "hs": "Sharing the road with other road users > Sharing the road with cyclists",
    "x": {
@@ -1124,7 +1124,7 @@
     "Honk and then make your turn",
     "Turn from the left lane across the bike lane"
    ],
-   "trick": "Right turn: shoulder check for bikes.",
+   "trick": "Turning right across a bike lane, do a shoulder check for bikes.",
    "official": false,
    "img": null,
    "desc": null,
@@ -1156,7 +1156,7 @@
     "Yes, hold the horn",
     "Only at night"
    ],
-   "trick": "Bikes: no loud honks.",
+   "trick": "Don't give cyclists loud honks. A loud honk can startle them.",
    "official": false,
    "img": null,
    "desc": null,
@@ -1169,7 +1169,7 @@
     "Do not honk unnecessarily. If you must, tap it lightly from a distance.",
     "A loud honk can make the cyclist lose control.",
     "Holding the horn is worse.",
-    "The rule does not change at night."
+    "No. Do not honk unnecessarily."
    ],
    "hs": "Sharing the road with other road users > Sharing the road with cyclists",
    "x": {
@@ -1200,7 +1200,7 @@
    "why": [
     "When a bus in a bus bay flashes its left signal, you must let it re-enter traffic.",
     "Racing the bus is unsafe and against the rule.",
-    "The horn does not give you the right-of-way.",
+    "No. When a bus in a bus bay flashes its left signal, you must let it re-enter traffic.",
     "The bay is for the bus."
    ],
    "hs": "Sharing the road with other road users > Sharing the road with municipal buses",
@@ -1232,7 +1232,7 @@
    "why": [
     "Allowed. Cyclists can use the lane for safety. Cyclists can use any part of the lane for safety, such as to avoid potholes or grates.",
     "They are expected near the edge, but may move out for safety.",
-    "Honking can startle them.",
+    "No. Allowed. Cyclists can use the lane for safety.",
     "Never pass close. One metre minimum."
    ],
    "hs": "Sharing the road with other road users > Sharing the road with cyclists",

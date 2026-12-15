@@ -12,7 +12,7 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {}, SMART = [];
   var app = document.getElementById("app");
   var level = 0; /* 0 = auto (the app picks the level per topic) */
-  var VER = window.G1_VERSION || "v33";
+  var VER = window.G1_VERSION || "v34";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -255,6 +255,27 @@
     while ((m = re.exec(s))) { out.push(s.slice(last, m.index + m[0].length).trim()); last = m.index + m[0].length; }
     if (s.slice(last).trim()) out.push(s.slice(last).trim());
     return out.length ? out : [s];
+  }
+  /* v34: the test wording line must be a full sentence. Stems that end in ":" get the answer added. */
+  function testWording(q) {
+    var stem = String(q.q || "").trim(), a = String(q.a || "").trim();
+    if (!/:$/.test(stem)) return stem;
+    stem = stem.replace(/\s*:\s*$/, "");
+    if (/^[A-Z][a-z]/.test(a) && !/^I\b/.test(a) && !/^(No|Yes)\b/.test(a)) a = a.charAt(0).toLowerCase() + a.slice(1);
+    a = a.replace(/[.]+$/, "");
+    return stem + " " + a + ".";
+  }
+  /* v34: a wrong-option line may repeat the main explanation word for word. On screen, show "The right answer is ..." instead, so the explanation appears once. */
+  function plainWhy(q, w) {
+    w = String(w == null ? "" : w);
+    var main = String(q.why[0] || "").trim(), core = main.replace(/[.!?]+$/, "");
+    if (core.length < 12 || w.toLowerCase().indexOf(core.toLowerCase()) < 0) return w;
+    var a = String(q.a || "").trim().replace(/[.!?]+$/, "");
+    if (/^[A-Z][a-z]/.test(a) && !/^I\b/.test(a) && !/^(No|Yes)\b/.test(a)) a = a.charAt(0).toLowerCase() + a.slice(1);
+    var m = w.match(/,\s*(not\s+[^.]+)\.\s*$/);
+    var out = "No. The right answer is " + a + (m ? ", " + m[1] : "") + ".";
+    if (out.toLowerCase().replace(/[^a-z0-9]+/g, " ").indexOf(core.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()) >= 0) return "No. That is not what this sign or rule says.";
+    return out;
   }
   function shortLine(str, max) {
     max = max || 12; var s = String(str == null ? "" : str).trim();
@@ -648,9 +669,12 @@
       return '<button type="button" class="gchip' + (open === g.k ? " on" : "") + '" data-gloss="' + g.k + '" aria-expanded="' + (open === g.k) + '">💬 What does ' + esc(g.lad ? "standing" : g.l.toLowerCase()) + " mean?</button>";
     }).join("");
     var card = open ? glossByKey(open) : null;
-    return '<div class="gwrap">' + (card ? glossCard(card) : "") + '<div class="gchips">' + chips + "</div></div>";
+    /* v34: the definition is a bottom sheet over a dim backdrop, above the action button, so the page layout does not grow */
+    return '<div class="gwrap"><div class="gchips">' + chips + "</div></div>" + (card ? '<div class="gback" data-gclose="1"></div>' + glossCard(card) : "");
   }
 
+  /* v34: on pass 2 or 3 of a node (the node already has a star), Learn cards offer "Skip to questions". */
+  function canSkipTeach() { var id = sit && (sit.setId || sit.parent); return !!(id && SETBY[id] && (starsFor(id) >= 1 || sit.level >= 2)); }
   function sitView() {
     var total = sit.ids.length, m = masteredCount();
     if (sit.done) return endSitView();
@@ -675,7 +699,7 @@
       h += '<div class="card learn" data-qid="' + esc(q.id) + '"><p class="muted small">' + esc(q.topic) + "</p>" + (ph ? '<div class="duo">' + vis + ph + "</div>" : vis) +
         '<p class="tline">' + esc(line) + "</p>" + (tx.ex ? '<p class="ex"><span aria-hidden="true">🚗</span> ' + esc(tx.ex) + "</p>" : "") + '<div class="trick">Trick: ' + esc(q.trick) + "</div>" +
         '<details class="more"><summary>More</summary>' + (generic ? "" : "<p><b>" + esc(q.q) + "</b></p>") + "<p>Answer: " + esc(q.a) + "</p>" + (whyRest(q.why[0], generic ? q.a : line) ? "<p>" + esc(whyRest(q.why[0], generic ? q.a : line)) + "</p>" : "") + creditHtml(q) + '<p class="small">' + srcLink(q) + "</p></details>" + glossBlock(q, false, null) + "</div>" +
-        '<div class="sticky-foot"><button class="btn primary block big" data-act="taught">Got it</button></div>';
+        '<div class="sticky-foot"><button class="btn primary block big" data-act="taught">Got it</button>' + (canSkipTeach() ? '<button type="button" class="linkbtn skipteach" data-act="skipteach">Skip to questions</button>' : "") + "</div>";
       return h;
     }
     var X = xq(q), lv = sit.level, pgrid = lv < 3 && X.po;
@@ -686,7 +710,7 @@
       var cls = "opt o" + i, pick = i === c.pick;
       if (fb) { if (o.ok) cls += " right"; else if (pick) cls += " wrong"; else cls += " dim"; }
       var why = "";
-      if (fb && c.more && sit.level < 3) why = '<span class="why">' + (o.ok ? "Right: " : pick ? "Your pick: " : "") + esc(o.w) + "</span>";
+      if (fb && c.more && sit.level < 3) why = '<span class="why">' + (o.ok ? "Right: " : pick ? "Your pick: " : "") + esc(o.ok ? o.w : plainWhy(q, o.w)) + "</span>";
       var pop = pick && ok && c.gain ? '<span class="xppop" aria-hidden="true">+' + c.gain + "</span>" : "";
       if (pgrid) { h += '<button class="' + cls + ' popt" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + '</span><span class="plab">' + esc(o.t) + '</span><span class="pim" aria-hidden="true">' + picSrc(X.po[o.t], X, true) + "</span>" + pop + "</button>"; return; }
       h += '<button class="' + cls + '" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o.t) + why + "</span>" + pop + "</button>";
@@ -705,10 +729,10 @@
         if (sit.level === 3 && restW) moreMain = '<p>' + esc(restW) + "</p>";
         else if (ok && sit.level === 3) moreMain = "";
         h += '<div class="moreBox">' + moreMain;
-        if (sit.level === 3) q.d.forEach(function (t, i) { h += '<p class="small">' + esc(t) + ": " + esc(q.why[i + 1]) + "</p>"; });
+        if (sit.level === 3) q.d.forEach(function (t, i) { h += '<p class="small">' + esc(t) + ": " + esc(plainWhy(q, q.why[i + 1])) + "</p>"; });
         if (c.notes && c.notes.length) h += '<p class="small">' + esc(c.notes.join(" · ")) + "</p>";
         if (X.ex) h += '<p class="small ex">🚗 ' + esc(X.ex) + "</p>";
-        if (sit.level < 3 && X.sq) h += '<p class="small">Test wording: ' + esc(q.q) + "</p>";
+        if (sit.level < 3 && X.sq) h += '<p class="small">Test wording: ' + esc(testWording(q)) + "</p>";
         h += creditHtml(q);
         h += '<p class="small">' + srcLink(q) + "</p></div>";
       }
@@ -974,6 +998,9 @@
     else if (view === "intro" || (view === "home" && S.g.intro !== 1)) { view = "intro"; app.innerHTML = introView(); wireIntro(); }
     else { view = "home"; app.innerHTML = homeView(); document.documentElement.style.setProperty("--hb", ((document.querySelector(".top") || { offsetHeight: 52 }).offsetHeight) + "px"); centerCurrent(); }
     if (window.G1_ANIM && view === "sit") G1_ANIM.mount(app);
+    /* v34: measure the action button so the glossary sheet sits just above it */
+    var gf = document.querySelector(".gcard") ? (document.querySelector(".sticky-foot") || document.querySelector(".nextbar")) : null;
+    if (gf) document.documentElement.style.setProperty("--gfoot", Math.ceil(gf.getBoundingClientRect().height) + "px");
   }
   function centerCurrent() {
     var el = document.querySelector(".node.cur"); if (!el) return;
@@ -984,6 +1011,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
+    if (e.target.hasAttribute && e.target.hasAttribute("data-gclose")) { if (sit && sit.cur) sit.cur.gloss = null; if (typeof roadSt !== "undefined" && roadSt) roadSt.gloss = null; render(); return; }
     var el = e.target.closest("button"); if (!el) return;
     var a = el.getAttribute("data-act");
     if (el.hasAttribute("data-nav")) { go(el.getAttribute("data-nav")); return; }
@@ -1009,6 +1037,13 @@
       case "tsfx": S.g.sfx = !S.g.sfx; save(); render(); if (S.g.sfx) sfx("tap"); break;
       case "tvib": S.g.vib = !S.g.vib; save(); render(); if (S.g.vib) buzz(20); break;
       case "ladderok": sit.cur.phase = sit.ladderNext || "ask"; if (sit.cur.phase === "teach") { var ak2 = autoGlossKey(BY[sit.cur.id]); if (ak2) sit.cur.gloss = ak2; } render(); window.scrollTo(0, 0); break;
+      /* v34: skipping the rest of the Learn cards counts each one as read (same +2 XP as Got it), and goes straight to the questions. */
+      case "skipteach": {
+        var sk = 0;
+        for (var skid in sit.items) { var skit = sit.items[skid]; if (sit.cur && skid === sit.cur.id) continue; if (!skit.taught && (!S.q[skid] || !S.q[skid].n || sit.level === 1)) { skit.taught = true; sk++; } }
+        if (sk) addXP(2 * sk, sit);
+        sit.skipTeach = true; save();
+      }
       case "taught": sit.items[sit.cur.id].taught = true; addXP(2, sit); save(); sfx("tap"); sit.cur.phase = "ask"; render(); window.scrollTo(0, 0); flushFx(); break;
       case "next": nextItem(); window.scrollTo(0, 0); break;
       case "others": sit.cur.more = !sit.cur.more; render(); showAnswer(); break;
@@ -1039,9 +1074,9 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=33").then(function (r) { return r.json(); }), fetch("sets.json?v=33").then(function (r) { return r.json(); }),
-    fetch("smart.json?v=33").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; }),
-    fetch("road.json?v=33").then(function (r) { return r.json(); }).catch(function () { return null; })])
+  Promise.all([fetch("bank.json?v=34").then(function (r) { return r.json(); }), fetch("sets.json?v=34").then(function (r) { return r.json(); }),
+    fetch("smart.json?v=34").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; }),
+    fetch("road.json?v=34").then(function (r) { return r.json(); }).catch(function () { return null; })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1]; SMART = res[2].sets || [];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
