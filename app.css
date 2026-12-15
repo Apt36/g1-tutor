@@ -310,3 +310,16 @@ body.inround .foot{display:none}
 .rtnotes{margin:12px 0;padding:10px 12px}
 .rtnotes summary{cursor:pointer}
 .rttask span{color:var(--muted);letter-spacing:0}
+
+/* v34: Skip to questions on Learn cards, pass 2 or 3 */
+.skipteach{display:block;margin:4px auto 0;text-align:center}
+
+/* v34: the glossary definition sits inline under its chip, so it never covers the Got it / Next button or the feedback */
+/* v34: glossary opens as a sheet near the top, over a dim backdrop, so it never covers the feedback or the action button at the bottom. */
+.gback{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:15}
+.gcard{position:fixed;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));bottom:auto;height:auto;z-index:16;margin:0 auto;max-width:660px;max-height:calc(100vh - var(--gfoot,84px) - 80px);overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+body:has(.gcard) .sticky-foot,body:has(.gcard) .nextbar{position:fixed;left:0;right:0;bottom:0;z-index:17;background:var(--bg);margin:0;padding:8px max(14px,calc((100vw - 680px)/2 + 14px)) calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+/* v34: when "Skip to questions" shows, it sits beside Got it so the Learn card still fits without scrolling */
+.sticky-foot:has(.skipteach){display:flex;gap:10px;align-items:stretch}
+.sticky-foot:has(.skipteach)>.btn{flex:1 1 auto;width:auto}
+.skipteach{display:block;margin:0;flex:0 0 auto;padding:0 6px;text-align:center;white-space:nowrap}
