@@ -35,8 +35,17 @@
   function loopT(kt) { return kt.concat([0.93, 0.94, 1]); }
   function fade() { return '<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.9;.93;.995;1" dur="' + DUR + 's" repeatCount="indefinite"/>'; }
   /* a vehicle that drives a path. kf = [[x,y,t],...] with t in 0..0.88. stat = static frame [x,y,rot] */
+  /* v35: PRE = before the answer. In PRE the player's car (opt.you) stays at its first keyframe, so the
+     correct move is not shown; everything else (lights, other vehicles, pedestrians) still moves. */
+  var PRE = false;
+  function still(inner, x, y, r) { return grp(x, y, r || 0, inner); }
+  function heading(kf) {
+    for (var i = 1; i < kf.length; i++) { var dx = kf[i][0] - kf[0][0], dy = kf[i][1] - kf[0][1]; if (Math.hypot(dx, dy) > 0.5) return Math.atan2(dy, dx) * 180 / Math.PI; }
+    return 0;
+  }
   function mv(inner, kf, stat, opt) {
     opt = opt || {};
+    if (PRE && opt.you) return still(inner, kf[0][0], kf[0][1], opt.norot ? 0 : (opt.rot == null ? heading(kf) : opt.rot));
     if (!ON) return grp(stat[0], stat[1], stat[2] || 0, inner);
     var V = [], cum = [], tot = 0, kp = [], kt = [], i, p, l;
     for (i = 0; i < kf.length; i++) {
@@ -49,7 +58,8 @@
     return "<g>" + inner + '<animateMotion dur="' + DUR + 's" repeatCount="indefinite" path="' + d + '" keyPoints="' + ks.join(";") + '" keyTimes="' + kt.join(";") + '" calcMode="linear"' + (opt.norot ? "" : ' rotate="auto"') + "/>" + fade() + "</g>";
   }
   /* a group that turns about a point. kf = [[deg,t],...]; stat = deg for the static frame */
-  function spin(inner, cx, cy, kf, stat) {
+  function spin(inner, cx, cy, kf, stat, pre) {
+    if (PRE && pre) return still(inner, pre[0], pre[1], pre[2]);
     if (!ON) return '<g transform="rotate(' + stat + " " + cx + " " + cy + ')">' + inner + "</g>";
     var v = kf.map(function (k) { return k[0] + " " + cx + " " + cy; }), kt = kf.map(function (k) { return k[1]; });
     v = v.concat([v[v.length - 1], v[0], v[0]]); kt = loopT(kt);
@@ -99,51 +109,66 @@
   function lines4() { return line(125, 43, 160, 43, "#fff", 4) + line(199, 45, 199, 80, "#fff", 4) + line(121, 80, 121, 115, "#fff", 4); }
   function ringPt(a) { var r = a * Math.PI / 180; return [160 + 33 * Math.cos(r), 66 - 33 * Math.sin(r)]; }
   function rbBase(ghost) {
-    var o = rect(0, 0, 320, 160, "#7fb86a") + rect(136, 100, 48, 60, "#5b6168") + rect(136, 0, 48, 32, "#5b6168") + rect(0, 42, 114, 48, "#5b6168") + rect(206, 42, 114, 48, "#5b6168") + '<circle cx="160" cy="66" r="46" fill="#5b6168"/><circle cx="160" cy="66" r="20" fill="#6aa35a" stroke="#ddd" stroke-width="3"/>';
-    o += line(160, 116, 160, 160, "#f4c430", 2) + line(160, 0, 160, 20, "#f4c430", 0) + line(0, 66, 100, 66, "#f4c430", 2) + line(220, 66, 320, 66, "#f4c430", 2) + line(160, 0, 160, 22, "#f4c430", 2) + line(160, 116, 184, 116, "#fff", 3, "4 3");
+    var o = rect(0, 0, 320, 160, "#24382B") + rect(136, 100, 48, 60, "#33383F") + rect(136, 0, 48, 32, "#33383F") + rect(0, 42, 114, 48, "#33383F") + rect(206, 42, 114, 48, "#33383F") + '<circle cx="160" cy="66" r="46" fill="#33383F"/><circle cx="160" cy="66" r="20" fill="#24382B" stroke="#ddd" stroke-width="3"/>';
+    o += line(160, 116, 160, 160, "#F5C518", 2) + line(160, 0, 160, 20, "#F5C518", 0) + line(0, 66, 100, 66, "#F5C518", 2) + line(220, 66, 320, 66, "#F5C518", 2) + line(160, 0, 160, 22, "#F5C518", 2) + line(160, 116, 184, 116, "#fff", 3, "4 3");
     if (ghost) o += '<path d="M200 78 L252 78" stroke="#ffd400" stroke-width="3" stroke-dasharray="5 4" opacity=".8" fill="none"/><polygon points="258,78 248,72 248,84" fill="#ffd400" opacity=".8"/>';
     return o;
   }
   /* ---- the scenes ---- */
+  function awRed(first) {
+    /* red car from the right. first = it stops before you */
+    return first ? mv(obj("red"), [[330, 63, 0], [216, 63, 0.2], [216, 63, 0.45], [-60, 63, 0.78]], [216, 63, 180]) : mv(obj("red"), [[330, 63, 0], [216, 63, 0.28], [216, 63, 0.62], [-60, 63, 0.85]], [216, 63, 180]);
+  }
   var SC = {
-    sb_behind: function () { return base("road2") + grp(200, 97, 0, bus({ arm: 1 })) + mv(you(), [[20, 97, 0], [90, 97, 0.4]], [90, 97, 0]); },
-    sb_both: function () { return base("road2") + grp(170, 97, 0, bus({ arm: 1 })) + mv(you(), [[20, 97, 0], [60, 97, 0.4]], [60, 97, 0]) + mv(obj("car"), [[310, 63, 0], [262, 63, 0.4]], [262, 63, 180]); },
-    sb_median: function () { return base("median") + grp(170, 132, 0, bus({ arm: 1 })) + mv(you(), [[20, 132, 0], [60, 132, 0.4]], [60, 132, 0]) + mv(obj("car"), [[330, 28, 0], [-40, 28, 0.8]], [190, 28, 180]); },
-    sb_front: function () { return base("road2") + grp(190, 63, 180, bus({ arm: 1 })) + mv(you(), [[10, 97, 0], [100, 97, 0.4]], [100, 97, 0]) + mv(ped(), [[138, 50, 0], [138, 50, 0.4], [138, 112, 0.85]], [138, 82, 0], { norot: 1 }); },
-    sb_amber: function () { return base("road2") + grp(230, 97, 0, bus({ amber: 1 })) + mv(you(), [[10, 97, 0], [60, 97, 0.3], [95, 97, 0.6], [112, 97, 0.88]], [112, 97, 0]); },
-    sb_go: function () { return base("road2") + mv(bus({ arm: 1, fold: 1 }), [[170, 97, 0], [170, 97, 0.62], [330, 97, 0.88]], [170, 97, 0]) + mv(you(), [[60, 97, 0], [60, 97, 0.66], [165, 97, 0.88]], [60, 97, 0]); },
+    sb_behind: function () { return base("road2") + grp(200, 97, 0, bus({ arm: 1 })) + (PRE ? grp(20, 97, 0, you()) : mv(you(), [[20, 97, 0], [90, 97, 0.4]], [90, 97, 0])); },
+    sb_both: function () { return base("road2") + grp(170, 97, 0, bus({ arm: 1 })) + (PRE ? grp(20, 97, 0, you()) + grp(310, 63, 180, obj("car")) : mv(you(), [[20, 97, 0], [60, 97, 0.4]], [60, 97, 0]) + mv(obj("car"), [[310, 63, 0], [262, 63, 0.4]], [262, 63, 180])); },
+    sb_median: function () { return base("median") + grp(170, 132, 0, bus({ arm: 1 })) + (PRE ? grp(20, 132, 0, you()) : mv(you(), [[20, 132, 0], [60, 132, 0.4]], [60, 132, 0])) + mv(obj("car"), [[330, 28, 0], [-40, 28, 0.8]], [190, 28, 180]); },
+    sb_front: function () { return base("road2") + grp(190, 63, 180, bus({ arm: 1 })) + (PRE ? grp(10, 97, 0, you()) : mv(you(), [[10, 97, 0], [100, 97, 0.4]], [100, 97, 0])) + mv(ped(), [[138, 50, 0], [138, 50, 0.25], [138, 107, 0.7], [138, 107, 0.88]], [138, 82, 0], { norot: 1 }); },
+    sb_amber: function () { return base("road2") + grp(230, 97, 0, bus({ amber: 1 })) + (PRE ? mv(you(), [[10, 97, 0], [60, 97, 0.5], [70, 97, 0.88]], [60, 97, 0]) : mv(you(), [[10, 97, 0], [60, 97, 0.3], [95, 97, 0.6], [112, 97, 0.88]], [112, 97, 0])); },
+    sb_go: function () { return base("road2") + (PRE ? grp(170, 97, 0, bus({ arm: 1 })) + grp(60, 97, 0, you()) : mv(bus({ arm: 1, fold: 1 }), [[170, 97, 0], [170, 97, 0.62], [330, 97, 0.88]], [170, 97, 0]) + mv(you(), [[60, 97, 0], [60, 97, 0.66], [165, 97, 0.88]], [60, 97, 0])); },
     rail_train: function () { return railBase() + railGear([[1, 1, 0], [1, 1, 0.88]]) + grp(145, 97, 0, you()) + mv(obj("train"), [[213, -90, 0], [213, -90, 0.12], [213, 250, 0.62]], [213, 80, 90]); },
     rail_gate: function () {
-      var gate = [[1, 1, 0], [1, 1, 0.1], [1, 0.45, 0.3], [1, 0.45, 0.5], [1, 0.04, 0.6], [1, 0.04, 0.88]];
-      return railBase() + railGear(gate, [[1, 0], [1, 0.62], [0, 0.65], [0, 0.88]]) + mv(you(), [[145, 97, 0], [145, 97, 0.68], [330, 97, 0.88]], [110, 97, 0]);
+      var half = [[1, 0.04, 0], [1, 0.04, 0.08], [1, 0.45, 0.28], [1, 0.45, 0.88]];
+      var gate = [[1, 0.45, 0], [1, 0.45, 0.3], [1, 0.04, 0.48], [1, 0.04, 0.88]];
+      return railBase() + railGear(PRE ? half : gate, PRE ? [[1, 0], [1, 0.88]] : [[1, 0], [1, 0.5], [0, 0.53], [0, 0.88]]) + (PRE ? grp(145, 97, 0, you()) : mv(you(), [[145, 97, 0], [145, 97, 0.56], [330, 97, 0.88]], [110, 97, 0]));
     },
-    aw_first: function () { return base("inter") + stops() + lines4() + mv(obj("red"), [[330, 63, 0], [216, 63, 0.2], [216, 63, 0.45], [-60, 63, 0.78]], [216, 63, 180]) + mv(you(), [[177, 190, 0], [177, 135, 0.34], [177, 135, 0.62], [177, -40, 0.88]], [177, 135, -90]); },
-    aw_tie: function () { return base("inter") + stops() + lines4() + mv(obj("red"), [[330, 63, 0], [216, 63, 0.26], [216, 63, 0.42], [-60, 63, 0.78]], [216, 63, 180]) + mv(you(), [[177, 190, 0], [177, 135, 0.28], [177, 135, 0.62], [177, -40, 0.88]], [177, 135, -90]); },
-    ep_two: function () { return base("curb") + mv(you(), [[170, 100, 0], [170, 100, 0.08], [215, 119, 0.3], [222, 119, 0.88]], [215, 119, 0]) + mv(amb(), [[-25, 76, 0], [400, 76, 0.8]], [200, 76, 0]); },
-    ep_one: function () { return base("oneway") + mv(you(), [[170, 97, 0], [170, 97, 0.08], [215, 117, 0.3], [222, 117, 0.88]], [215, 117, 0]) + mv(amb(), [[-25, 63, 0], [400, 63, 0.8]], [200, 63, 0]); },
-    ep_turn: function () { return base("inter") + mv(you(true), [[177, 100, 0], [177, 100, 0.12], [177, 50, 0.34], [183, 16, 0.5], [183, 12, 0.88]], [183, 16, -90]) + mv(amb(), [[160, 185, 0], [160, 120, 0.4], [160, -60, 0.85]], [160, 60, -90]); },
-    ep_move: function () { return base("road4") + grp(215, 126, 0, pol()) + mv(you(), [[10, 123, 0], [90, 123, 0.22], [150, 100, 0.45], [235, 96, 0.78], [250, 96, 0.88]], [215, 96, 0]); },
+    aw_first: function () {
+      var red = PRE ? mv(obj("red"), [[330, 63, 0], [216, 63, 0.2], [216, 63, 0.88]], [216, 63, 180]) : mv(obj("red"), [[216, 63, 0], [216, 63, 0.3], [-60, 63, 0.62]], [216, 63, 180]);
+      var me = PRE ? mv(you(), [[177, 190, 0], [177, 190, 0.25], [177, 135, 0.5], [177, 135, 0.88]], [177, 135, -90]) : mv(you(), [[177, 135, 0], [177, 135, 0.5], [177, -40, 0.85]], [177, 135, -90]);
+      return base("inter") + stops() + lines4() + red + me;
+    },
+    aw_tie: function () {
+      var red = PRE ? mv(obj("red"), [[330, 63, 0], [216, 63, 0.3], [216, 63, 0.88]], [216, 63, 180]) : mv(obj("red"), [[216, 63, 0], [216, 63, 0.22], [-60, 63, 0.55]], [216, 63, 180]);
+      var me = PRE ? mv(you(), [[177, 190, 0], [177, 135, 0.3], [177, 135, 0.88]], [177, 135, -90]) : mv(you(), [[177, 135, 0], [177, 135, 0.42], [177, -40, 0.8]], [177, 135, -90]);
+      return base("inter") + stops() + lines4() + red + me;
+    },
+    ep_two: function () { return base("curb") + (PRE ? grp(170, 100, 0, you()) : mv(you(), [[170, 100, 0], [170, 100, 0.08], [215, 119, 0.3], [222, 119, 0.88]], [215, 119, 0])) + mv(amb(), [[-25, 76, 0], [400, 76, 0.8]], [200, 76, 0]); },
+    ep_one: function () { return base("oneway") + (PRE ? grp(170, 97, 0, you()) : mv(you(), [[170, 97, 0], [170, 97, 0.08], [215, 117, 0.3], [222, 117, 0.88]], [215, 117, 0])) + mv(amb(), [[-25, 63, 0], [400, 63, 0.8]], [200, 63, 0]); },
+    ep_turn: function () { return base("inter") + (PRE ? grp(177, 100, -90, you(true)) : mv(you(), [[177, 100, 0], [177, 100, 0.06], [177, 50, 0.3], [177, 30, 0.42], [177, 24, 0.47], [180, 19, 0.52], [184, 15, 0.57], [184, 9, 0.62], [184, 9, 0.88]], [195, 14, -90])) + mv(amb(), [[160, 185, 0], [160, 120, 0.4], [160, -60, 0.85]], [160, 60, -90]); },
+    ep_move: function () { return base("road4") + grp(215, 126, 0, pol()) + (PRE ? mv(you(), [[10, 123, 0], [70, 123, 0.5], [80, 123, 0.88]], [70, 123, 0]) : mv(you(), [[80, 123, 0], [90, 123, 0.04], [150, 100, 0.3], [235, 96, 0.68], [250, 96, 0.88]], [215, 96, 0])); },
     merge: function () {
-      var rd = "#5b6168", o = base("freeway") + '<path d="M0 138 L110 126 L130 120 L300 120 L240 148 L110 152 L0 160 Z" fill="' + rd + '"/>' + line(130, 120, 300, 120, "#fff", 2, "10 8");
-      return o + mv(obj("red"), [[100, 103, 0], [520, 103, 0.8]], [330, 103, 0]) + mv(you(true), [[10, 150, 0], [70, 143, 0.2], [150, 136, 0.4], [225, 133, 0.55], [278, 118, 0.67], [312, 103, 0.76], [380, 103, 0.88]], [225, 133, 0]);
+      var rd = "#33383F", o = base("freeway") + '<path d="M0 138 L110 126 L130 120 L300 120 L240 148 L110 152 L0 160 Z" fill="' + rd + '"/>' + line(130, 120, 300, 120, "#fff", 2, "10 8");
+      return o + mv(obj("red"), [[100, 103, 0], [520, 103, 0.8]], [330, 103, 0]) + (PRE ? mv(you(true), [[10, 150, 0], [70, 143, 0.3], [110, 139, 0.6], [120, 138, 0.88]], [70, 143, 0]) : mv(you(true), [[120, 138, 0], [150, 136, 0.1], [225, 133, 0.35], [278, 118, 0.5], [312, 103, 0.62], [380, 103, 0.8]], [225, 133, 0]));
     },
     rb_yield: function () {
-      var c = obj("red"), p = ringPt(-69);
-      return rbBase() + spin(grp(160, 99, 0, c), 160, 66, [[90, 0], [-90, 0.5], [-200, 0.88]], 0) +
-        mv(you(), [[172, 172, 0], [172, 138, 0.2], [172, 138, 0.5], [172, 97, 0.6], [183, 89, 0.66], [191, 78, 0.72], [260, 78, 0.8], [330, 78, 0.88]], [172, 138, -90]);
+      var c = obj("red");
+      var red = spin(grp(160, 99, 0, c), 160, 66, PRE ? [[90, 0], [-90, 0.5], [-200, 0.88]] : [[-200, 0], [-290, 0.4], [-380, 0.88]], 0);
+      var me = PRE ? mv(you(), [[172, 172, 0], [172, 138, 0.25], [172, 138, 0.88]], [172, 138, -90]) : mv(you(), [[172, 138, 0], [172, 138, 0.12], [172, 97, 0.28], [183, 89, 0.36], [191, 78, 0.44], [260, 78, 0.62], [330, 78, 0.8]], [172, 138, -90]);
+      return rbBase() + red + me;
     },
-    rb_ccw: function () { return rbBase() + spin(grp(160, 99, 0, you()), 160, 66, [[0, 0], [-360, 0.88]], -60); },
-    rb_miss: function () { return rbBase(1) + spin(grp(160, 99, 0, you()), 160, 66, [[0, 0], [-360, 0.88]], -60); },
+    rb_ccw: function () { return rbBase() + (PRE ? grp(172, 138, -90, you()) : spin(grp(160, 99, 0, you()), 160, 66, [[0, 0], [-360, 0.88]], -60)); },
+    rb_miss: function () { return rbBase(1) + (PRE ? grp(193, 66, -90, you()) : spin(grp(160, 99, 0, you()), 160, 66, [[0, 0], [-360, 0.88]], -60)); },
     fl_red: function () { return lightHead(0, "r"); }, fl_yel: function () { return lightHead(1, "y"); }, fl_grn: function () { return lightHead(2, "g"); },
     bc_red: function () { return beacon("r"); }, bc_yel: function () { return beacon("y"); }
   };
   /* fix: waiting car in the train scene stays put */
   function svg(id, o) {
     o = o || {}; var k = MAP[id]; if (!k) return "";
+    PRE = o.phase === "pre";
     ON = !reduced(); var head, light = /^(fl|bc)_/.test(k);
     var s = SC[k]();
-    if (light) head = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flashing signal" class="alt"' + (o.hold ? ' data-hold="1"' : "") + ">";
-    else head = '<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated scene"' + (o.hold ? ' data-hold="1"' : "") + ">";
+    if (light) head = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flashing signal" class="alt"' + (o.phase ? ' data-phase="' + o.phase + '"' : "") + ">";
+    else head = '<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated scene"' + (o.phase ? ' data-phase="' + o.phase + '"' : "") + ">";
     return head + (light ? s : s.replace(/^<svg[^>]*>/, "")) + "</svg>";
   }
   /* after each render: hold the first frame for the ones that would give the answer away */

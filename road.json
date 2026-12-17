@@ -98,6 +98,12 @@
       "Only look ahead",
       "Honk",
       "Speed up"
+     ],
+     "why": [
+      "Before slowing for a turn, look all around and check your mirrors.",
+      "No. Looking only ahead misses traffic beside and behind you.",
+      "No. Honking does not replace looking. Check all around and your mirrors.",
+      "No. Speeding up before a turn is unsafe. Slow down after checking around you."
      ]
     },
     {
@@ -107,6 +113,12 @@
       "Turned left",
       "Turned right",
       "It does not matter"
+     ],
+     "why": [
+      "While waiting to turn left, keep your front wheels straight.",
+      "No. Wheels turned left can push you into oncoming traffic if you are hit from behind.",
+      "No. Keep your front wheels straight while you wait to turn left.",
+      "No. It does matter. Keep your front wheels straight while you wait."
      ]
     },
     {
@@ -116,6 +128,12 @@
       "10 seconds",
       "1 second",
       "20 seconds"
+     ],
+     "why": [
+      "Once it is safe, start the turn within 4 to 5 seconds.",
+      "No. Waiting 10 seconds wastes a safe gap. Move ahead within 4 to 5 seconds.",
+      "No. 1 second is too quick to check safely. Move ahead within 4 to 5 seconds.",
+      "No. 20 seconds is far too long. Move ahead within 4 to 5 seconds."
      ]
     },
     {
@@ -125,6 +143,12 @@
       "Any lane",
       "The shoulder",
       "The middle of the road"
+     ],
+     "why": [
+      "Finish a turn in the lane that matches the one you started from.",
+      "No. You may not finish in any lane. Use the lane that matches the one you turned from.",
+      "No. The shoulder is not a lane for turning. Finish in the matching lane.",
+      "No. The middle of the road is for oncoming traffic. Finish in the matching lane."
      ]
     },
     {
@@ -134,6 +158,12 @@
       "One hand",
       "No hands",
       "Knees"
+     ],
+     "why": [
+      "Keep both hands on the wheel through a turn.",
+      "No. One hand gives less control. Keep both hands on the wheel.",
+      "No. You need your hands on the wheel to steer through a turn.",
+      "No. Steering with your knees is not safe. Keep both hands on the wheel."
      ]
     }
    ],
@@ -194,6 +224,12 @@
       "Past the stop line",
       "In the crosswalk",
       "In the intersection"
+     ],
+     "why": [
+      "If there is a marked stop line, stop behind it.",
+      "No. Stopping past the stop line is too far. Stop behind the line.",
+      "No. The crosswalk is for people crossing. Stop behind the stop line.",
+      "No. Stopping in the intersection blocks traffic. Stop behind the stop line."
      ]
     },
     {
@@ -203,6 +239,12 @@
       "Anywhere",
       "The middle of the road",
       "The far side"
+     ],
+     "why": [
+      "With no stop line, stop at the crosswalk, whether it is marked or not.",
+      "No. There is a set place to stop: the crosswalk, marked or not.",
+      "No. The middle of the road is in the intersection. Stop at the crosswalk.",
+      "No. The far side is past the intersection. Stop at the crosswalk."
      ]
     },
     {
@@ -212,6 +254,12 @@
       "Back up",
       "Honk",
       "Turn around"
+     ],
+     "why": [
+      "If you stopped past the stop line, do not back up.",
+      "No. Backing up can hit a car behind you. Do not back up.",
+      "No. Honking does not fix the stop. Stay put and do not back up.",
+      "No. Turning around is not needed. Do not back up."
      ]
     },
     {
@@ -221,6 +269,12 @@
       "Only right",
       "Only left",
       "At the radio"
+     ],
+     "why": [
+      "Just before entering, look left, ahead and right.",
+      "No. Looking only right misses traffic from the left.",
+      "No. Looking only left misses traffic from the right.",
+      "No. Watch the road, not the radio. Look left, ahead and right."
      ]
     },
     {
@@ -230,6 +284,12 @@
       "One hand",
       "No hands",
       "Phone in hand"
+     ],
+     "why": [
+      "Keep both hands on the wheel while driving through.",
+      "No. One hand gives less control. Keep both hands on the wheel.",
+      "No. You need your hands on the wheel to steer.",
+      "No. A phone in your hand is illegal and unsafe. Keep both hands on the wheel."
      ]
     }
    ],
@@ -279,6 +339,12 @@
       "Only at the car ahead",
       "Down",
       "Behind only"
+     ],
+     "why": [
+      "Approaching a through intersection, look left and right for traffic on the other road.",
+      "No. Watching only the car ahead misses traffic crossing from the sides.",
+      "No. Looking down takes your eyes off traffic. Look left and right.",
+      "No. Look left and right for crossing traffic, not only behind."
      ]
     },
     {
@@ -288,6 +354,12 @@
       "Speed up",
       "Honk and keep going",
       "Change lanes"
+     ],
+     "why": [
+      "If traffic may cross in front of you, slow down or hold your foot over the brake.",
+      "No. Speeding up gives you less time to stop.",
+      "No. Honking and keeping going does not prepare you to stop.",
+      "No. Changing lanes is not needed. Slow down or cover the brake."
      ]
     },
     {
@@ -297,6 +369,12 @@
       "Pull out and go around",
       "Honk",
       "Reverse"
+     ],
+     "why": [
+      "If a car turning left blocks your lane, slow down or stop.",
+      "No. Pulling out to go around can put you in another vehicle's path.",
+      "No. Honking does not clear the lane. Slow down or stop.",
+      "No. Reversing in traffic is unsafe. Slow down or stop."
      ]
     },
     {
@@ -306,6 +384,12 @@
       "Fine",
       "Good practice",
       "Required"
+     ],
+     "why": [
+      "Changing lanes in an intersection is not allowed.",
+      "No. Changing lanes in an intersection is not allowed.",
+      "No. It is not good practice. Changing lanes in an intersection is not allowed.",
+      "No. It is not required. Changing lanes in an intersection is not allowed."
      ]
     },
     {
@@ -315,6 +399,12 @@
       "1 second",
       "Half a second",
       "None"
+     ],
+     "why": [
+      "Keep a following distance of at least 2 to 3 seconds.",
+      "No. 1 second is too close to stop safely. Keep at least 2 to 3 seconds.",
+      "No. Half a second is far too close. Keep at least 2 to 3 seconds.",
+      "No. You always need a gap. Keep at least 2 to 3 seconds."
      ]
     }
    ],
@@ -378,6 +468,12 @@
       "Slow down",
       "Stop",
       "Drive 40 km/h"
+     ],
+     "why": [
+      "In the acceleration lane, speed up to match freeway traffic.",
+      "No. Slowing down makes merging harder and more dangerous.",
+      "No. Stopping on the acceleration lane is dangerous. Speed up to match traffic.",
+      "No. 40 km/h is too slow for freeway traffic. Speed up to match it."
      ]
     },
     {
@@ -387,6 +483,12 @@
       "Minute",
       "Never",
       "30 seconds"
+     ],
+     "why": [
+      "On the freeway, check your mirrors every 5 to 10 seconds.",
+      "No. Once a minute is too rare. Check every 5 to 10 seconds.",
+      "No. You must keep checking your mirrors, every 5 to 10 seconds.",
+      "No. 30 seconds is too long between checks. Check every 5 to 10 seconds."
      ]
     },
     {
@@ -396,6 +498,12 @@
       "Before the exit lane",
       "On the freeway lane",
       "Never"
+     ],
+     "why": [
+      "Slow down for an exit only once you are in the exit lane.",
+      "No. Slowing before the exit lane slows freeway traffic behind you.",
+      "No. Slowing in the freeway lane slows traffic behind you. Wait for the exit lane.",
+      "No. You do slow down for an exit, but only once you are in the exit lane."
      ]
     },
     {
@@ -405,6 +513,12 @@
       "Leave it on",
       "Flash hazards",
       "Not used"
+     ],
+     "why": [
+      "After merging, turn your signal off.",
+      "No. Leaving the signal on confuses other drivers. Turn it off.",
+      "No. Hazard lights are not used after merging. Turn the signal off.",
+      "No. The signal is used for merging, then turned off."
      ]
     },
     {
@@ -414,6 +528,12 @@
       "Fast and sharp",
       "Onto the shoulder",
       "Across two lanes"
+     ],
+     "why": [
+      "Merge smoothly into the centre of the nearest lane.",
+      "No. A fast, sharp merge is harder to control. Merge smoothly.",
+      "No. The shoulder is not a lane. Merge into the centre of the nearest lane.",
+      "No. Merge into the nearest lane only, not across two lanes."
      ]
     }
    ],
@@ -464,6 +584,12 @@
       "Speed up",
       "Honk",
       "Close your eyes"
+     ],
+     "why": [
+      "After signalling a lane change, check your blind spot one more time.",
+      "No. Speeding up does not check the space. Check your blind spot again.",
+      "No. Honking does not check the space. Check your blind spot again.",
+      "No. Look over your shoulder and check your blind spot one more time."
      ]
     },
     {
@@ -473,6 +599,12 @@
       "Be much slower",
       "Be much faster",
       "Be zero"
+     ],
+     "why": [
+      "In the new lane, match the speed of the traffic there.",
+      "No. Driving much slower holds up traffic. Match the speed there.",
+      "No. Driving much faster is unsafe. Match the speed of traffic there.",
+      "No. Do not stop in the lane. Match the speed of traffic there."
      ]
     },
     {
@@ -482,6 +614,12 @@
       "A sharp swerve",
       "Brakes on",
       "No signal"
+     ],
+     "why": [
+      "Change lanes with a smooth, gradual movement.",
+      "No. A sharp swerve is unsafe. Steer smoothly and gradually.",
+      "No. Braking during a lane change can surprise drivers behind. Move smoothly.",
+      "No. Always signal before changing lanes, and move smoothly."
      ]
     },
     {
@@ -491,6 +629,12 @@
       "One hand",
       "None",
       "One on the radio"
+     ],
+     "why": [
+      "Keep both hands on the wheel during a lane change.",
+      "No. One hand gives less control. Keep both hands on the wheel.",
+      "No. You need your hands on the wheel to steer.",
+      "No. Keep both hands on the wheel, not one on the radio."
      ]
     },
     {
@@ -500,6 +644,12 @@
       "Leave it on",
       "Hazards on",
       "Not needed at all"
+     ],
+     "why": [
+      "After the lane change, turn your signal off.",
+      "No. Leaving the signal on confuses other drivers. Turn it off.",
+      "No. Hazard lights are not used for lane changes. Turn the signal off.",
+      "No. The signal is needed, then turned off after the lane change."
      ]
     }
    ],
@@ -560,6 +710,12 @@
       "10 metres",
       "5 metres",
       "No gap"
+     ],
+     "why": [
+      "A safe roadside stop needs a gap of 150 metres in both directions.",
+      "No. 10 metres is far too short. You need 150 metres in both directions.",
+      "No. 5 metres is far too short. You need 150 metres in both directions.",
+      "No. You need a clear gap of 150 metres in both directions."
      ]
     },
     {
@@ -569,6 +725,12 @@
       "1 metre",
       "2 metres",
       "3 metres"
+     ],
+     "why": [
+      "Stop beside the curb no more than about 30 cm away.",
+      "No. 1 metre is too far from the curb. Stop within about 30 cm.",
+      "No. 2 metres is too far from the curb. Stop within about 30 cm.",
+      "No. 3 metres is too far from the curb. Stop within about 30 cm."
      ]
     },
     {
@@ -578,6 +740,12 @@
       "Left signal on",
       "No lights",
       "High beams"
+     ],
+     "why": [
+      "While stopped at the roadside, turn your hazard lights on.",
+      "No. The left signal is for pulling away. While stopped, use hazard lights.",
+      "No. Other drivers need to see you. Turn your hazard lights on.",
+      "No. High beams can blind other drivers. Use hazard lights."
      ]
     },
     {
@@ -587,6 +755,12 @@
       "Only ahead",
       "The radio",
       "Nothing"
+     ],
+     "why": [
+      "Before pulling away, check your mirrors and left blind spot.",
+      "No. Looking only ahead misses traffic coming from behind.",
+      "No. Watch traffic, not the radio. Check mirrors and your left blind spot.",
+      "No. Always check before pulling away: mirrors and left blind spot."
      ]
     },
     {
@@ -596,6 +770,12 @@
       "Right",
       "Hazards",
       "None"
+     ],
+     "why": [
+      "When pulling away from the curb, signal left.",
+      "No. A right signal is for moving right. Signal left to pull away from the curb.",
+      "No. Hazard lights do not show you are pulling out. Signal left.",
+      "No. You must signal before pulling away. Signal left."
      ]
     }
    ],
@@ -637,6 +817,12 @@
       "In the middle",
       "After it",
       "Never"
+     ],
+     "why": [
+      "Slow down for a curve before the start of the curve.",
+      "No. Braking in the middle of a curve can cause a skid. Slow down before it.",
+      "No. After the curve is too late. Slow down before the start of the curve.",
+      "No. Curves need a slower speed. Slow down before the start of the curve."
      ]
     },
     {
@@ -646,6 +832,12 @@
       "The end of the curve",
       "1 km later",
       "Never"
+     ],
+     "why": [
+      "Reach the safe speed by 30 metres into the curve.",
+      "No. The end of the curve is too late. Reach the safe speed by 30 metres into it.",
+      "No. 1 km later is far too late. Reach the safe speed by 30 metres into the curve.",
+      "No. You do slow for a curve, and reach the safe speed by 30 metres into it."
      ]
     },
     {
@@ -655,6 +847,12 @@
       "A curve at night only",
       "A curve with a sign",
       "A straight road"
+     ],
+     "why": [
+      "A blind curve is one where you cannot see all the way around it.",
+      "No. A blind curve is not about night. It means you cannot see all the way around.",
+      "No. A sign is not what makes it blind. It means you cannot see all the way around.",
+      "No. A straight road has no curve. A blind curve hides the road ahead."
      ]
     },
     {
@@ -664,6 +862,12 @@
       "Faster",
       "The same",
       "On the shoulder"
+     ],
+     "why": [
+      "In a blind curve, drive more slowly.",
+      "No. Driving faster in a blind curve is dangerous. Drive more slowly.",
+      "No. A blind curve needs more care. Drive more slowly.",
+      "No. The shoulder is not for driving. Stay in your lane and drive more slowly."
      ]
     },
     {
@@ -673,6 +877,12 @@
       "At the road right in front",
       "At the mirror",
       "Down"
+     ],
+     "why": [
+      "To stay centred, look across or as far around the curve as possible.",
+      "No. Looking right in front makes you drift. Look as far around the curve as possible.",
+      "No. The mirror does not show the curve ahead. Look as far around it as possible.",
+      "No. Looking down takes your eyes off the road. Look as far around the curve as possible."
      ]
     }
    ],
@@ -714,6 +924,12 @@
       "Only intersections",
       "Only traffic lights",
       "Nothing"
+     ],
+     "why": [
+      "In a business area, watch for traffic at entrances to businesses and crossings.",
+      "No. Traffic also enters from businesses and crossings, not only intersections.",
+      "No. Watch entrances and crossings too, not only traffic lights.",
+      "No. Business areas have many places where traffic enters. Watch entrances and crossings."
      ]
     },
     {
@@ -723,6 +939,12 @@
       "Minute",
       "Never",
       "Hour"
+     ],
+     "why": [
+      "Check your mirrors every 5 to 10 seconds.",
+      "No. Once a minute is too rare. Check every 5 to 10 seconds.",
+      "No. You must keep checking your mirrors, every 5 to 10 seconds.",
+      "No. Once an hour is far too rare. Check every 5 to 10 seconds."
      ]
     },
     {
@@ -732,6 +954,12 @@
       "The oncoming lane",
       "The shoulder",
       "Any lane"
+     ],
+     "why": [
+      "The safest lane for through traffic is usually the curb lane.",
+      "No. The oncoming lane is for traffic coming toward you.",
+      "No. The shoulder is not a driving lane. Use the curb lane.",
+      "No. Not any lane. The curb lane is usually safest for through traffic."
      ]
     },
     {
@@ -741,6 +969,12 @@
       "1 second",
       "2 minutes",
       "1 hour"
+     ],
+     "why": [
+      "Look ahead to where you will be in the next 12 to 15 seconds.",
+      "No. 1 second ahead is too close to react in time. Look 12 to 15 seconds ahead.",
+      "No. 2 minutes ahead is too far to judge. Look 12 to 15 seconds ahead.",
+      "No. 1 hour ahead is far too far. Look 12 to 15 seconds ahead."
      ]
     },
     {
@@ -750,6 +984,12 @@
       "Touch it",
       "Hide it",
       "Pass it"
+     ],
+     "why": [
+      "When stopped behind a car, leave enough space to see its rear wheels.",
+      "No. Touching the car leaves no space to move. Leave space to see its rear wheels.",
+      "No. Leave enough space to see the car's rear wheels.",
+      "No. Passing is not the goal. Leave space to see its rear wheels."
      ]
     }
    ],
@@ -791,6 +1031,12 @@
       "Only stop signs",
       "Only other cars",
       "Nothing"
+     ],
+     "why": [
+      "On a residential road, watch for schools, crossings, driveways and sidewalks.",
+      "No. Watch for more than stop signs, such as schools, crossings and driveways.",
+      "No. Watch for people and driveways too, not only other cars.",
+      "No. Residential roads have many hazards, such as schools, crossings and driveways."
      ]
     },
     {
@@ -800,6 +1046,12 @@
       "Left",
       "To the centre line",
       "Onto the sidewalk"
+     ],
+     "why": [
+      "If a hill blocks your view ahead, move right.",
+      "No. Moving left puts you toward oncoming traffic. Move right.",
+      "No. Moving to the centre line puts you toward oncoming traffic. Move right.",
+      "No. The sidewalk is for people walking. Move right."
      ]
     },
     {
@@ -809,6 +1061,12 @@
       "The left side",
       "The shoulder",
       "The curb"
+     ],
+     "why": [
+      "With no lane markings, keep to the centre of the travelled part of the road.",
+      "No. The left side is for oncoming traffic. Keep to the centre of the travelled part.",
+      "No. The shoulder is not the driving part. Keep to the centre of the travelled part.",
+      "No. Hugging the curb is not the rule. Keep to the centre of the travelled part."
      ]
     },
     {
@@ -818,6 +1076,12 @@
       "Never",
       "Minute",
       "Hour"
+     ],
+     "why": [
+      "Check your mirrors every 5 to 10 seconds.",
+      "No. You must keep checking your mirrors, every 5 to 10 seconds.",
+      "No. Once a minute is too rare. Check every 5 to 10 seconds.",
+      "No. Once an hour is far too rare. Check every 5 to 10 seconds."
      ]
     },
     {
@@ -827,6 +1091,12 @@
       "1 second",
       "None",
       "10 minutes"
+     ],
+     "why": [
+      "Keep a following distance of at least 2 to 3 seconds.",
+      "No. 1 second is too close to stop safely. Keep at least 2 to 3 seconds.",
+      "No. You always need a gap. Keep at least 2 to 3 seconds.",
+      "No. 10 minutes is not a following distance. Keep at least 2 to 3 seconds."
      ]
     }
    ],
@@ -889,6 +1159,12 @@
       "5 cm",
       "3 metres",
       "Nothing"
+     ],
+     "why": [
+      "Stop beside the parked car, leaving at least 60 cm.",
+      "No. 5 cm is too close to the parked car. Leave at least 60 cm.",
+      "No. 3 metres is too far away to park well. Leave at least 60 cm.",
+      "No. You need space beside the parked car, at least 60 cm."
      ]
     },
     {
@@ -898,6 +1174,12 @@
       "Only ahead",
       "The radio",
       "Nothing"
+     ],
+     "why": [
+      "Before backing up, check all around, your mirrors and both blind spots.",
+      "No. Looking only ahead misses what is behind you when backing up.",
+      "No. Watch around the car, not the radio. Check all around and both blind spots.",
+      "No. Always check before backing up: all around, mirrors and both blind spots."
      ]
     },
     {
@@ -907,6 +1189,12 @@
       "Away from the curb",
       "Straight",
       "Either way"
+     ],
+     "why": [
+      "When reversing in, first turn the wheel toward the curb.",
+      "No. Turning away from the curb sends the car the wrong way. Turn toward the curb.",
+      "No. Straight wheels will not swing the car into the space. Turn toward the curb.",
+      "No. The direction matters. First turn the wheel toward the curb."
      ]
     },
     {
@@ -916,6 +1204,12 @@
       "Use mirrors",
       "Signal",
       "Go slowly"
+     ],
+     "why": [
+      "While parking, you must not hit the curb or touch another car.",
+      "No. Using mirrors is needed when parking. You must not hit the curb or another car.",
+      "No. Signalling is needed when parking. You must not hit the curb or another car.",
+      "No. Going slowly is good when parking. You must not hit the curb or another car."
      ]
     },
     {
@@ -925,6 +1219,12 @@
       "Only ahead",
       "Nothing",
       "The glove box"
+     ],
+     "why": [
+      "Before pulling out, check your mirrors and blind spot.",
+      "No. Looking only ahead misses traffic coming from behind.",
+      "No. Always check before pulling out: mirrors and blind spot.",
+      "No. Check mirrors and your blind spot before pulling out."
      ]
     }
    ],
@@ -984,6 +1284,12 @@
       "Sharply right",
       "Straight",
       "Either way"
+     ],
+     "why": [
+      "Start a three-point turn with the wheel turned sharply left.",
+      "No. The turn starts toward the left side of the road, so turn sharply left.",
+      "No. Turning right would take you toward the curb. Turn sharply left.",
+      "No. Straight wheels will not turn the car. Turn sharply left."
      ]
     },
     {
@@ -993,6 +1299,12 @@
       "Twice",
       "Three times",
       "Never"
+     ],
+     "why": [
+      "In a three-point turn, you reverse once.",
+      "No. You reverse only once in a three-point turn.",
+      "No. Three-point turns need only one reverse, not three.",
+      "No. A three-point turn includes one reverse."
      ]
     },
     {
@@ -1002,6 +1314,12 @@
       "Right",
       "Hazards",
       "None"
+     ],
+     "why": [
+      "Before starting the turn, signal left.",
+      "No. The first move is to the left, so signal left.",
+      "No. Hazard lights do not show a turn. Signal left.",
+      "No. You must signal before turning. Signal left."
      ]
     },
     {
@@ -1011,6 +1329,12 @@
       "Slowly",
       "Straight",
       "At all ever"
+     ],
+     "why": [
+      "While turning, do not reverse over the edge or shoulder of the road.",
+      "No. Reversing slowly is fine. Do not reverse over the edge or shoulder.",
+      "No. Reversing straight is part of the turn. Do not reverse over the edge or shoulder.",
+      "No. You do reverse in a three-point turn, but not over the edge or shoulder."
      ]
     },
     {
@@ -1020,6 +1344,12 @@
       "1 metre",
       "2 metres",
       "Any distance"
+     ],
+     "why": [
+      "Stop before the turn, parallel to the curb, no more than 30 cm away.",
+      "No. 1 metre is too far from the curb. Stop within 30 cm.",
+      "No. 2 metres is too far from the curb. Stop within 30 cm.",
+      "No. The distance matters. Stop no more than 30 cm from the curb."
      ]
     }
    ],
@@ -1115,6 +1445,12 @@
     "Full G",
     "M1",
     "No licence"
+   ],
+   "why": [
+    "Passing your first road test proves you can handle basic traffic safely, moving you from G1 to G2 so you can drive solo.",
+    "No. Full G comes after the Level Two road test, not the first one.",
+    "No. M1 is a motorcycle licence. The first road test moves you to Level Two (G2).",
+    "No. The first road test moves you up to Level Two (G2)."
    ]
   },
   {
@@ -1124,6 +1460,12 @@
     "Nobody",
     "Any friend",
     "A passenger in the back only"
+   ],
+   "why": [
+    "G1 is your beginner stage, so an experienced fully licensed driver sits in the front seat to coach you and spot hazards early.",
+    "No. A G1 driver may not drive alone. An accompanying driver must sit in the front seat.",
+    "No. The accompanying driver must meet the licence rules, so any friend is not enough.",
+    "No. The accompanying driver sits in the front seat, not the back."
    ]
   },
   {
@@ -1133,6 +1475,12 @@
     "1 month",
     "3 years",
     "6 months"
+   ],
+   "why": [
+    "The 12-month wait (or 8 months with an approved driving school course) gives new drivers time to build real road habits in all seasons.",
+    "No. Level One lasts 12 months, or 8 with an approved course, not 1 month.",
+    "No. Level One lasts 12 months, or 8 with an approved course, not 3 years.",
+    "No. Level One lasts 12 months, or 8 with an approved course, not 6 months."
    ]
   },
   {
@@ -1142,6 +1490,12 @@
     "Only written rules",
     "Only parking",
     "Only night driving"
+   ],
+   "why": [
+    "The examiner watches how you control the car, check mirrors, and share the road safely with real traffic around you.",
+    "No. Written rules are checked by the knowledge test. A road test checks your driving.",
+    "No. A road test checks all your driving skills, not only parking.",
+    "No. A road test checks your driving in the vehicle and in traffic, not only at night."
    ]
   },
   {
@@ -1151,6 +1505,12 @@
     "G1",
     "G2",
     "M2"
+   ],
+   "why": [
+    "Passing the Level Two road test proves you can handle highways and complex traffic, earning your full Class G licence with no novice limits.",
+    "No. You already passed G1 before Level Two. Level Two gives you full Class G.",
+    "No. G2 is what you hold during Level Two. Passing Level Two gives you full Class G.",
+    "No. M2 is a motorcycle licence. Level Two gives you full Class G."
    ]
   }
  ]

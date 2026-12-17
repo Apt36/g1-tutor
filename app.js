@@ -12,7 +12,7 @@
   var BANK = [], BY = {}, SETS = [], SETBY = {}, SMART = [];
   var app = document.getElementById("app");
   var level = 0; /* 0 = auto (the app picks the level per topic) */
-  var VER = window.G1_VERSION || "v34";
+  var VER = window.G1_VERSION || "v35";
   var PRAISE = ["Nice!", "Boom!", "Yes!", "Sharp!", "Locked in!", "Great!"];
   var sit = null, mock = null, view = "home";
 
@@ -188,7 +188,7 @@
     if (text) { var m = document.createElement("div"); m.className = "fxmsg s" + size; m.textContent = text; box.appendChild(m);
       setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 2300); }
     if (!REDUCED && size >= 3) {
-      var cols = ["#ffcc00", "#1d7a3a", "#2b6cb0", "#e5543c", "#8e44ad"], n = size >= 3 ? 36 : 18;
+      var cols = ["#4C8DFF", "#2FBF71", "#9B6BFF", "#F2F4F7", "#FF5A5F"], n = size >= 3 ? 36 : 18;
       for (var i = 0; i < n; i++) {
         var p = document.createElement("i"); p.className = "conf"; p.style.left = Math.round(Math.random() * 100) + "%"; p.style.background = cols[i % cols.length];
         p.style.animationDelay = (Math.random() * 0.35).toFixed(2) + "s"; p.style.setProperty("--dx", Math.round(Math.random() * 120 - 60) + "px"); box.appendChild(p);
@@ -196,7 +196,7 @@
       }
     }
   }
-  function showAnswer() {
+  function showAnswer() { if (document.querySelector(".fbsheet")) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     var fbk = document.getElementById("fbk"); if (!fbk) return;
     var rb = document.querySelector(".rbar"), nb = document.querySelector(".nextbar");
     var minTop = (rb ? rb.getBoundingClientRect().bottom : 0) + 6, maxBottom = window.innerHeight - (nb ? nb.getBoundingClientRect().height : 0) - 6;
@@ -277,6 +277,37 @@
     if (out.toLowerCase().replace(/[^a-z0-9]+/g, " ").indexOf(core.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()) >= 0) return "No. That is not what this sign or rule says.";
     return out;
   }
+  /* v35: after a wrong pick, the feedback box shows three lines right away: why the pick is wrong, the right answer, and why it is right. */
+  function answerSentence(a) {
+    a = String(a || "").trim().replace(/[.!?]+$/, "");
+    if (/^(The|A|An)\b/.test(a)) return "The right answer is \u201c" + a + "\u201d.";
+    return "The right answer is " + a + ".";
+  }
+  function fbIcon(ok) {
+    if (ok) return '<span class="fb-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#2FBF71"/><path d="M7.5 12.5L10.5 15.5L16.5 9" stroke="#04160C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    return '<span class="fb-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FF5A5F"/><path d="M8.5 8.5L15.5 15.5M15.5 8.5L8.5 15.5" stroke="#1A0405" stroke-width="2.4" stroke-linecap="round"/></svg></span>';
+  }
+  function eli5Line(q) {
+    var w = String((q && q.why && q.why[0]) || "").trim();
+    if (!w) w = String((q && q.trick) || "").trim();
+    if (w && !/[.!?]$/.test(w)) w += ".";
+    return w;
+  }
+  function missLines(q, picked) {
+    var l1 = String(plainWhy(q, picked && picked.w) || "").trim();
+    if (!l1) l1 = "That choice is not correct.";
+    if (!/[.!?]$/.test(l1)) l1 += ".";
+    var l3 = eli5Line(q);
+    if (normTxt(l3) === normTxt(l1)) l3 = String(q.trick || "").trim();
+    if (l3 && !/[.!?]$/.test(l3)) l3 += ".";
+    return '<p class="fb-body">' + esc(l1) + '</p><p class="fb-body"><strong>' + esc(answerSentence(q.a)) + "</strong></p>" + (l3 ? '<p class="fb-why">' + esc(l3) + "</p>" : "");
+  }
+  function roadMissLines(q, pickedText) {
+    var w = q.why || [], di = (q.d || []).indexOf(pickedText);
+    var l1 = di >= 0 && w[di + 1] ? w[di + 1] : "No. That choice is not correct.";
+    var l3 = w[0] || "";
+    return '<p class="fb-body">' + esc(l1) + '</p><p class="fb-body"><strong>' + esc(answerSentence(q.a)) + "</strong></p>" + (l3 ? '<p class="fb-why">' + esc(l3) + "</p>" : "");
+  }
   function shortLine(str, max) {
     max = max || 12; var s = String(str == null ? "" : str).trim();
     if (wc(s) <= max) return s;
@@ -304,18 +335,25 @@
     if (x.pi) return '<div class="sign"><img src="' + esc((window.G1_IMG || {})[x.pi] || "") + '" alt="Road sign example"></div>';
     if (!x.p) return "";
     var spec = rev && x.fp ? x.fp : x.p;
-    return '<div class="pic' + (cls ? " " + cls : "") + (spec.indexOf("f:") === 0 ? " fig" : "") + '" data-pic="' + esc(q.id) + '">' + picSrc(spec, x, rev) + "</div>";
+    var rendered = picSrc(spec, x, rev);
+    var moveBar = rev && !cls && rendered.indexOf('data-has-move="1"') >= 0
+      ? '<div class="movebar"><span class="mlab">Watch the right move:</span><button type="button" class="replay" data-replay="1" aria-label="Replay">&#8635; Replay</button></div>'
+      : "";
+    return '<div class="pic' + (cls ? " " + cls : "") + (spec.indexOf("f:") === 0 ? " fig" : "") + (moveBar ? " anim" : "") + '" data-pic="' + esc(q.id) + '">' + rendered + moveBar + "</div>";
   }
   function photoHtml(q) {
     var x = xq(q), ph = x.ph && (window.G1_PHOTO || {})[x.ph]; if (!ph) return "";
     return '<figure class="photo"><img src="' + esc(ph.src) + '" alt="Street photo of this sign"><figcaption>In the wild</figcaption></figure>';
   }
   /* v29: short looping animation for the questions where motion is the point. Learn and Practice only. */
-  function animPic(q, hold) {
+  /* v35: animated scenes. Before the answer (phase "pre") the scene plays the situation (lights, other
+     vehicles, pedestrians) with your car waiting, so the right move is not shown. After the answer
+     (phase "post") it plays your correct move under the label "Watch the right move:". Both have a replay tap. */
+  function animPic(q, pre) {
     var A = window.G1_ANIM; if (!A || !A.has(q.id)) return "";
-    var hd = !!hold && A.spoil(q.id);
-    if (hd && A.reduced()) return "";
-    var d = '<div class="pic anim" data-anim="' + esc(q.id) + '">' + A.svg(q.id, { hold: hd }) + "</div>";
+    var phase = pre ? "pre" : "post";
+    var bar = pre ? "" : '<div class="movebar"><span class="mlab">Watch the right move:</span><button type="button" class="replay" data-replay="1" aria-label="Replay">&#8635; Replay</button></div>';
+    var d = '<div class="pic anim" data-anim="' + esc(q.id) + '" data-phase="' + phase + '">' + A.svg(q.id, { phase: phase }) + bar + "</div>";
     return q.img ? '<div class="duo">' + signHtml(q, true) + d + "</div>" + '<p class="muted small cap">' + esc(q.desc || "") + "</p>" : d;
   }
   function creditHtml(q) {
@@ -589,7 +627,7 @@
       var state = isCur ? "cur" : stars === 3 ? "done" : stars > 0 ? "part" : lock ? "next lock" : "new";
       var sg = ""; for (var q = 1; q <= 3; q++) sg += '<i class="' + (q <= stars ? "on" : "off") + '">' + (q <= stars ? "★" : "☆") + "</i>";
       h += '<button type="button" class="node ' + state + '" data-set="' + st.id + '" style="left:' + pts[k + 1].x.toFixed(1) + '%;top:' + (pts[k + 1].y - 32) + 'px" aria-label="' + esc(st.name) + ", " + stars + ' of 3 stars' + (isCur ? ", start here" : lock ? ", locked" : "") + '">' +
-        (isCur ? '<span class="bubble">Start</span>' : "") + '<span class="disc"><span class="dn">' + (stars === 3 ? "✓" : lock ? "🔒" : k + 1) + '</span></span><span class="nst" aria-hidden="true">' + sg + '</span><span class="nlab">' + esc(shortName(st.name)) + "</span></button>";
+        (isCur ? '<span class="bubble">Start</span>' : "") + '<span class="disc"><span class="dn">' + (stars === 3 ? "✓" : lock ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' : k + 1) + '</span></span><span class="nst" aria-hidden="true">' + sg + '</span><span class="nlab">' + esc(shortName(st.name)) + "</span></button>";
     });
     var all = !cur;
     h += '<button type="button" class="node trophy ' + (all ? "cur" : "new") + '" data-act="mock" style="left:' + pts[rows - 1].x.toFixed(1) + '%;top:' + (pts[rows - 1].y - 32) + 'px" aria-label="Mock test">' + (all ? '<span class="bubble">Mock</span>' : "") + '<span class="disc"><span class="dn">🏆</span></span><span class="nlab">Mock</span></button>';
@@ -666,7 +704,8 @@
     if (!hits.length) return "";
     var open = sit.cur && sit.cur.gloss;
     var chips = hits.slice(0, 3).map(function (g) {
-      return '<button type="button" class="gchip' + (open === g.k ? " on" : "") + '" data-gloss="' + g.k + '" aria-expanded="' + (open === g.k) + '">💬 What does ' + esc(g.lad ? "standing" : g.l.toLowerCase()) + " mean?</button>";
+      var gl = g.lad ? "standing" : g.l.toLowerCase().replace(/\b(hov|g1|g2|mto|ttc|bac)\b/g, function (m) { return m.toUpperCase(); });
+      return '<button type="button" class="gchip' + (open === g.k ? " on" : "") + '" data-gloss="' + g.k + '" aria-expanded="' + (open === g.k) + '">What does ' + esc(gl) + " mean?</button>";
     }).join("");
     var card = open ? glossByKey(open) : null;
     /* v34: the definition is a bottom sheet over a dim backdrop, above the action button, so the page layout does not grow */
@@ -684,8 +723,8 @@
       '<div class="rprog" role="progressbar" aria-label="Mastered in this round" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + m + '"><i style="width:' + pct + '%"></i></div>' +
       '<span class="rchip cmb' + (sit.combo >= 3 ? " hot" : "") + '" aria-label="' + sit.combo + ' in a row">🔥 ' + sit.combo + "</span>" +
       '<span class="rchip xpc" aria-label="XP this round">' + sit.xp + " XP</span>" +
-      '<button type="button" class="x" id="sndBtn2" data-act="tsfx" aria-label="Sound">' + (S.g.sfx ? "🔊" : "🔇") + "</button></div>" +
-      '<p class="rsub">' + (!sit.setId && !sit.parent ? esc(sit.name) + " · " : "") + LEVELS[sit.level].name + " · " + m + "/" + total + "</p>";
+      '<button type="button" class="x" id="sndBtn2" data-act="tsfx" aria-label="Sound">' + (S.g.sfx ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9 9 0 0 1 0 13.6"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>') + "</button></div>" +
+      '<p class="rsub">' + (!sit.setId && !sit.parent ? esc(sit.name) + " · " : "") + LEVELS[sit.level].name.toUpperCase() + " · " + Math.min(m + 1, total) + " OF " + total + "</p>";
     if (it.status === "learning" && (c.phase !== "feedback" || it.attempts > 1)) h += '<p class="tag">Again · ' + it.streak + "/2</p>";
     if (c.phase === "ladder") {
       h += '<div class="card learn laddercard" data-qid="' + esc(q.id) + '"><p class="muted small">Stopping, standing, parking</p>' + ladderHtml() +
@@ -695,7 +734,7 @@
     }
     if (c.phase === "teach") {
       var generic = q.img && q.q === "What does this sign mean?", line = shortLine(generic ? q.a : q.why[0]);
-      var tx = xq(q), an = sit.level < 3 ? animPic(q, false) : "", vis = an ? an : q.img ? signHtml(q, true) : tx.po ? '<div class="sign">' + picSrc(tx.po[q.a], tx, true) + "</div>" : picHtml(q, true), ph = photoHtml(q);
+      var tx = xq(q), an = sit.level < 3 ? animPic(q, true) : "", vis = an ? an : q.img ? signHtml(q, true) : tx.po ? '<div class="sign">' + picSrc(tx.po[q.a], tx, true) + "</div>" : picHtml(q, true), ph = photoHtml(q);
       h += '<div class="card learn" data-qid="' + esc(q.id) + '"><p class="muted small">' + esc(q.topic) + "</p>" + (ph ? '<div class="duo">' + vis + ph + "</div>" : vis) +
         '<p class="tline">' + esc(line) + "</p>" + (tx.ex ? '<p class="ex"><span aria-hidden="true">🚗</span> ' + esc(tx.ex) + "</p>" : "") + '<div class="trick">Trick: ' + esc(q.trick) + "</div>" +
         '<details class="more"><summary>More</summary>' + (generic ? "" : "<p><b>" + esc(q.q) + "</b></p>") + "<p>Answer: " + esc(q.a) + "</p>" + (whyRest(q.why[0], generic ? q.a : line) ? "<p>" + esc(whyRest(q.why[0], generic ? q.a : line)) + "</p>" : "") + creditHtml(q) + '<p class="small">' + srcLink(q) + "</p></details>" + glossBlock(q, false, null) + "</div>" +
@@ -703,41 +742,36 @@
       return h;
     }
     var X = xq(q), lv = sit.level, pgrid = lv < 3 && X.po;
-    h += '<div class="qwrap' + (fb ? " answered" : "") + '" data-qid="' + esc(q.id) + '">' + ((lv < 3 && animPic(q, !fb)) || (q.img ? signHtml(q) : lv < 3 ? picHtml(q, fb) : X.pi ? picHtml(q) : "")) + '<p class="q">' + emph(qText(q, lv)) + "</p>" + (fb ? "" : glossBlock(q, false, null)) + "</div>";
+    h += '<div class="qwrap' + (fb ? " answered" : "") + '" data-qid="' + esc(q.id) + '">' + ((lv < 3 && !fb && animPic(q, true)) || (q.img ? signHtml(q) : lv < 3 ? picHtml(q, fb) : X.pi ? picHtml(q) : "")) + '<p class="q">' + emph(qText(q, lv)) + "</p>" + (fb ? "" : glossBlock(q, false, null)) + "</div>";
     var ok = fb && c.opts[c.pick].ok; if (fb) c.fbSeen = true;
     h += '<div class="opts' + (pgrid ? " pgrid" : "") + '">';
     c.opts.forEach(function (o, i) {
       var cls = "opt o" + i, pick = i === c.pick;
       if (fb) { if (o.ok) cls += " right"; else if (pick) cls += " wrong"; else cls += " dim"; }
       var why = "";
-      if (fb && c.more && sit.level < 3) why = '<span class="why">' + (o.ok ? "Right: " : pick ? "Your pick: " : "") + esc(o.ok ? o.w : plainWhy(q, o.w)) + "</span>";
+      /* v35: on a miss the 3-line box already gives the picked option's line and why the right answer is right, so More does not repeat them. */
+      if (fb && c.more && sit.level < 3 && !(!ok && (o.ok || pick))) why = '<span class="why">' + (o.ok ? "Right: " : pick ? "Your pick: " : "") + esc(o.ok ? o.w : plainWhy(q, o.w)) + "</span>";
       var pop = pick && ok && c.gain ? '<span class="xppop" aria-hidden="true">+' + c.gain + "</span>" : "";
       if (pgrid) { h += '<button class="' + cls + ' popt" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + '</span><span class="plab">' + esc(o.t) + '</span><span class="pim" aria-hidden="true">' + picSrc(X.po[o.t], X, true) + "</span>" + pop + "</button>"; return; }
-      h += '<button class="' + cls + '" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + "</span><span>" + esc(o.t) + why + "</span>" + pop + "</button>";
+      var badge = fb ? (o.ok ? "✓" : pick ? "✕" : "ABCD"[i]) : "ABCD"[i];
+      h += '<button class="' + cls + '" data-opt="' + i + '"' + (fb ? " disabled" : "") + '><span class="k">' + badge + "</span><span>" + esc(o.t) + why + "</span>" + pop + "</button>";
     });
     h += "</div>";
     if (fb) {
       var right = c.opts.filter(function (o) { return o.ok; })[0];
-      h += '<div class="fbk ' + (ok ? "good" : "miss") + '" id="fbk" role="status"><div class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "Right" : "Not quite") + "</div>";
-      if (sit.level === 3) h += (!q.img && X.p ? picHtml(q, true, "sm") : X.po ? '<div class="sign sm">' + picSrc(X.po[q.a], X, true) + "</div>" : "") + '<p class="swhy">' + esc(shortLine(q.why[0])) + "</p>";
-      else h += '<div class="trick">Trick: ' + esc(q.trick) + "</div>";
-      h += '<button type="button" class="linkbtn" data-act="others" aria-expanded="' + !!c.more + '">' + (c.more ? "Less" : "More") + "</button>";
-      if (c.more) {
-        /* v32: never repeat the main explanation line. L3 already shows shortLine(why[0]) above; the option rows (L1/L2) already show "Right: why" when answered right. */
-        var shownTop = sit.level === 3 ? shortLine(q.why[0]) : "", restW = whyRest(q.why[0], shownTop);
-        var moreMain = "";
-        if (sit.level === 3 && restW) moreMain = '<p>' + esc(restW) + "</p>";
-        else if (ok && sit.level === 3) moreMain = "";
-        h += '<div class="moreBox">' + moreMain;
-        if (sit.level === 3) q.d.forEach(function (t, i) { h += '<p class="small">' + esc(t) + ": " + esc(plainWhy(q, q.why[i + 1])) + "</p>"; });
-        if (c.notes && c.notes.length) h += '<p class="small">' + esc(c.notes.join(" · ")) + "</p>";
-        if (X.ex) h += '<p class="small ex">🚗 ' + esc(X.ex) + "</p>";
-        if (sit.level < 3 && X.sq) h += '<p class="small">Test wording: ' + esc(testWording(q)) + "</p>";
-        h += creditHtml(q);
-        h += '<p class="small">' + srcLink(q) + "</p></div>";
+      var eli5 = eli5Line(q);
+      h += '<div class="fbsheet"><div class="fbsheet-inner ' + (ok ? "good" : "miss") + '" id="fbk" role="status">';
+      h += '<div class="fb-head">' + fbIcon(ok) + '<h2 class="fb-title">' + (ok ? "Nice." : "Not quite.") + "</h2></div>";
+      if (sit.level === 3) h += (!q.img && X.p ? picHtml(q, true, "sm") : X.po ? '<div class="sign sm">' + picSrc(X.po[q.a], X, true) + "</div>" : "");
+      if (!ok) {
+        h += missLines(q, c.opts[c.pick]);
+      } else if (eli5) {
+        h += '<p class="fb-body">' + esc(eli5) + "</p>";
       }
+      if (sit.level < 3 && window.G1_ANIM && G1_ANIM.has(q.id)) h += animPic(q, false);
       h += glossBlock(q, true, null);
-      h += '</div><div class="nextbar"><button class="btn primary block big go" data-act="next">Next</button></div>';
+      h += '<div class="fb-actions"><button class="btn block big ' + (ok ? "res-ok" : "res-miss") + ' go" data-act="next">Next</button></div>';
+      h += "</div></div>";
     }
     return h;
   }
@@ -947,7 +981,12 @@
       h += "</div>";
       if (roadSt.qpick != null) {
         var ok = opts[roadSt.qpick] === q.a;
-        h += '<div class="fbk" id="fbk"><div class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "Right" : "Not quite") + "</div>" + (ok ? "" : '<p class="swhy">Answer: ' + esc(q.a) + "</p>") + '</div><div class="nextbar"><button type="button" class="btn primary block big" data-road="nextq">Next</button></div>';
+        var reli5 = (q.why && q.why[0]) || "";
+        h += '<div class="fbsheet"><div class="fbsheet-inner ' + (ok ? "good" : "miss") + '" id="fbk" role="status">';
+        h += '<div class="fb-head">' + fbIcon(ok) + '<h2 class="fb-title">' + (ok ? "Nice." : "Not quite.") + "</h2></div>";
+        h += ok ? (reli5 ? '<p class="fb-body">' + esc(reli5) + "</p>" : "") : roadMissLines(q, opts[roadSt.qpick]);
+        h += '<div class="fb-actions"><button type="button" class="btn block big ' + (ok ? "res-ok" : "res-miss") + '" data-road="nextq">Next</button></div>';
+        h += "</div></div>";
       }
       return h;
     }
@@ -985,7 +1024,10 @@
     document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-nav") === nav); });
     var plain = view === "mock" && !!mock;
     document.body.classList.toggle("plain", plain); document.body.classList.toggle("game", !plain);
-    document.body.classList.toggle("inround", !plain && view === "sit" && !!sit && !sit.done);
+    var inRound = !plain && view === "sit" && !!sit && !sit.done;
+    var hasFb = (inRound && sit.cur && sit.cur.phase === "feedback") || (view === "road" && roadSt && roadSt.qpick != null);
+    document.body.classList.toggle("inround", inRound);
+    document.body.classList.toggle("hasfb", !!hasFb);
     document.body.classList.toggle("onhome", view === "home");
     var vt = document.getElementById("ver"); if (vt) vt.textContent = VER;
     var sb = document.getElementById("sndBtn"); if (sb) { sb.hidden = true; }
@@ -1015,6 +1057,15 @@
     var el = e.target.closest("button"); if (!el) return;
     var a = el.getAttribute("data-act");
     if (el.hasAttribute("data-nav")) { go(el.getAttribute("data-nav")); return; }
+    if (el.hasAttribute("data-replay")) {
+      var box = el.closest(".anim"); var sv = box && box.querySelector("svg");
+      if (sv) {
+        try { sv.unpauseAnimations(); sv.setCurrentTime(0); } catch (x) {}
+        var mv = sv.querySelector(".sc-move");
+        if (mv) { mv.style.animation = "none"; void mv.getBoundingClientRect(); mv.style.animation = ""; }
+      }
+      return;
+    }
     if (el.hasAttribute("data-road")) { roadClick(el); return; }
     if (el.hasAttribute("data-rgloss")) { var rg = el.getAttribute("data-rgloss"); roadSt.gloss = (roadSt.gloss === rg || el.classList.contains("gx")) ? null : rg; render(); return; }
     if (el.id === "homeBtn") { go("home"); return; }
@@ -1074,9 +1125,9 @@
   });
 
   /* ---------- boot ---------- */
-  Promise.all([fetch("bank.json?v=34").then(function (r) { return r.json(); }), fetch("sets.json?v=34").then(function (r) { return r.json(); }),
-    fetch("smart.json?v=34").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; }),
-    fetch("road.json?v=34").then(function (r) { return r.json(); }).catch(function () { return null; })])
+  Promise.all([fetch("bank.json?v=35").then(function (r) { return r.json(); }), fetch("sets.json?v=35").then(function (r) { return r.json(); }),
+    fetch("smart.json?v=35").then(function (r) { return r.json(); }).catch(function () { return { sets: [], questions: [] }; }),
+    fetch("road.json?v=35").then(function (r) { return r.json(); }).catch(function () { return null; })])
     .then(function (res) {
       BANK = res[0]; SETS = res[1]; SMART = res[2].sets || [];
       BANK.forEach(function (q) { BY[q.id] = q; }); SETS.forEach(function (s) { SETBY[s.id] = s; });
