@@ -1,175 +1,716 @@
-/* G1 Tutor v28: simple top-down scene pictures, drawn from short specs.
-   Spec: "bg[+mod...];obj@a,b,c;obj@..."  A label "#" shows "?" before the answer and the answer after. */
+/* G1 Tutor v35: Road Diagram SVG System (350x240, vertical driving UP, Saul visual spec). */
 (function () {
-  var W = 320, H = 160;
-  var C = { grass: "#7fb86a", grassN: "#2f4a3a", road: "#5b6168", roadN: "#30353b", line: "#ffffff", yel: "#f4c430", you: "#1f6feb", car: "#9aa3ad", walk: "#e9edf1" };
-  function g(x, y, r, body) { return '<g transform="translate(' + x + " " + y + ")" + (r ? " rotate(" + r + ")" : "") + '">' + body + "</g>"; }
-  function rect(x, y, w, h, f, extra) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (extra || "") + "/>"; }
-  function line(x1, y1, x2, y2, s, w, dash) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + s + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>"; }
-  function txt(x, y, s, size, fill, anchor, weight) { return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 12) + '" font-family="system-ui,sans-serif" font-weight="' + (weight || 700) + '" fill="' + (fill || "#111") + '" text-anchor="' + (anchor || "middle") + '" paint-order="stroke" stroke="' + (fill === "#fff" ? "#111" : "#fff") + '" stroke-width="3">' + s + "</text>"; }
-  /* ---------- vehicles (drawn facing right) ---------- */
-  function carBody(col, L, Wd) { L = L || 34; Wd = Wd || 18; return rect(-L / 2, -Wd / 2, L, Wd, col, ' rx="5"') + rect(L / 2 - 14, -Wd / 2 + 2, 6, Wd - 4, "#cfe3f7", ' rx="2"') + rect(-L / 2 + 4, -Wd / 2 + 3, 5, Wd - 6, "#cfe3f7", ' rx="2"'); }
+  var W = 350, H = 240;
+  var C = {
+    verge: "#24382B",
+    vergeN: "#15211A",
+    gravel: "#4A4F55",
+    sidewalk: "#5A6069",
+    curb: "#9AA1AA",
+    asphalt: "#33383F",
+    asphaltTop: "#383D45",
+    asphaltBot: "#2F343B",
+    white: "#F4F5F7",
+    yel: "#F5C518",
+    you: "#4C8DFF",
+    car1: "#C9CED6",
+    car2: "#7C8592",
+    ok: "#2FBF71",
+    wrong: "#FF5A5F",
+    rail: "#8A9099"
+  };
+
+  function g(x, y, r, body, cls) {
+    return '<g' + (cls ? ' class="' + cls + '"' : '') + ' transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' + (r ? ' rotate(' + r + ')' : '') + '">' + body + '</g>';
+  }
+  function rect(x, y, w, h, f, extra) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (extra || '') + '/>';
+  }
+  function line(x1, y1, x2, y2, s, w, dash, cls) {
+    return '<line' + (cls ? ' class="' + cls + '"' : '') + ' x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + s + '" stroke-width="' + (w || 3) + '" stroke-linecap="butt"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  }
+  function pill(x, y, text, anchor) {
+    var s = String(text || '');
+    var pw = Math.max(30, Math.round(s.length * 4.9 + 10));
+    var px = anchor === 'start' ? x : anchor === 'end' ? x - pw : x - pw / 2;
+    if (px < 6) px = 6;
+    if (px + pw > W - 6) px = W - 6 - pw;
+    var py = y - 9;
+    if (py < 4) py = 4;
+    if (py + 18 > H - 4) py = H - 22;
+    return '<g class="sc-pill">' +
+      '<rect x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + pw + '" height="18" rx="6" fill="rgba(11,13,16,.86)"/>' +
+      '<text x="' + (px + pw / 2).toFixed(1) + '" y="' + (py + 12.5).toFixed(1) + '" font-size="9.5" font-family="system-ui,-apple-system,sans-serif" font-weight="700" fill="#F2F4F7" text-anchor="middle">' + s + '</text>' +
+    '</g>';
+  }
+  function leader(x1, y1, x2, y2) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(244,245,247,.5)" stroke-width="1"/>';
+  }
+  function defs() {
+    return '<defs>' +
+      '<linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + C.asphaltTop + '"/><stop offset="100%" stop-color="' + C.asphaltBot + '"/></linearGradient>' +
+      '<filter id="vsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".45"/></filter>' +
+      '<pattern id="hovHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#F4F5F7" stroke-width="2" stroke-opacity=".9"/></pattern>' +
+    '</defs>';
+  }
+
+  /* ---------- Vehicles (top-down, FRONT = UP / -Y) ---------- */
+  function carShape(col, isYou, sig) {
+    var body = '<g filter="url(#vsh)">';
+    if (isYou) {
+      body += '<circle class="sc-pulse" cx="0" cy="0" r="30" fill="none" stroke="#4C8DFF" stroke-width="2" opacity=".35"/>';
+    }
+    /* side mirrors */
+    body += rect(-16, -9, 3, 4, col, ' rx="1"') + rect(13, -9, 3, 4, col, ' rx="1"');
+    /* main body 26x46 */
+    body += rect(-13, -23, 26, 46, col, ' rx="7"' + (isYou ? ' stroke="#F4F5F7" stroke-width="2"' : ''));
+    /* windshield (top 30%) */
+    body += '<polygon points="-10,-13 10,-13 8,-3 -8,-3" fill="#0D1726" opacity=".9"/>';
+    /* rear window (bottom 15%) */
+    body += '<polygon points="-8,11 8,11 9,18 -9,18" fill="#0D1726" opacity=".85"/>';
+    /* headlights 5x3 #FFF2C2 */
+    body += rect(-10, -23, 5, 3, '#FFF2C2', ' rx="1"') + rect(5, -23, 5, 3, '#FFF2C2', ' rx="1"');
+    /* taillights 5x3 #FF4D4D */
+    body += rect(-10, 20, 5, 3, '#FF4D4D', ' rx="1"') + rect(5, 20, 5, 3, '#FF4D4D', ' rx="1"');
+    if (sig === 'l') {
+      body += '<circle class="sc-blink" cx="-13" cy="-20" r="3.5" fill="#FFB020"/><circle class="sc-blink" cx="-13" cy="20" r="3.5" fill="#FFB020"/>';
+    } else if (sig === 'r') {
+      body += '<circle class="sc-blink" cx="13" cy="-20" r="3.5" fill="#FFB020"/><circle class="sc-blink" cx="13" cy="20" r="3.5" fill="#FFB020"/>';
+    }
+    body += '</g>';
+    return body;
+  }
+
   var V = {
-    you: function () { return carBody(C.you); },
-    car: function () { return carBody(C.car); },
-    red: function () { return carBody("#d64545"); },
-    truck: function () { return rect(-40, -11, 62, 22, "#e6e9ec", ' rx="2" stroke="#7a828a"') + rect(24, -10, 16, 20, "#c0392b", ' rx="3"') + rect(34, -8, 4, 16, "#cfe3f7"); },
-    sbus: function (a) { var f = a === "r" ? "#e11d2e" : a === "y" ? "#ffb000" : "#7a5a00"; return rect(-34, -11, 68, 22, "#f7b500", ' rx="3" stroke="#7a5a00"') + rect(-34, -12, 4, 6, f) + rect(-34, 6, 4, 6, f) + rect(30, -12, 4, 6, f) + rect(30, 6, 4, 6, f) + (a === "r" ? rect(-6, 11, 12, 6, "#e11d2e") : ""); },
-    bus: function () { return rect(-34, -11, 68, 22, "#f2f2f2", ' rx="3" stroke="#a40000"') + rect(-34, -2, 68, 4, "#c8102e"); },
-    street: function () { return rect(-48, -11, 96, 22, "#e5e7ea", ' rx="5" stroke="#b00"') + rect(-48, -3, 96, 6, "#c8102e"); },
-    pol: function () { return carBody("#1d2a3a") + rect(-3, -7, 6, 6, "#e11d2e") + rect(-3, 1, 6, 6, "#2563eb"); },
-    amb: function () { return rect(-22, -11, 44, 22, "#fff", ' rx="3" stroke="#c00"') + rect(-3, -9, 6, 18, "#e11d2e") + rect(-12, -3, 24, 6, "#e11d2e") + rect(16, -10, 4, 6, "#2563eb") + rect(16, 4, 4, 6, "#e11d2e"); },
-    fire: function () { return rect(-30, -11, 60, 22, "#c8102e", ' rx="3"') + rect(-26, -3, 44, 6, "#e5e7ea") + rect(24, -10, 4, 6, "#ffd400") + rect(24, 4, 4, 6, "#2563eb"); },
-    tow: function () { return rect(-22, -10, 44, 20, "#555", ' rx="3"') + rect(-2, -9, 6, 6, "#ffb000") + rect(-2, 3, 6, 6, "#ffb000") + line(-22, 0, -32, 0, "#222", 3); },
-    plow: function () { return rect(-26, -11, 46, 22, "#f08c00", ' rx="3"') + rect(20, -16, 6, 32, "#444") + rect(-6, -9, 6, 6, "#2563eb") + rect(-6, 3, 6, 6, "#2563eb"); },
-    moto: function () { return '<ellipse cx="0" cy="0" rx="13" ry="5" fill="#333"/><circle cx="2" cy="0" r="4" fill="#d64545"/>'; },
-    bike: function () { return line(-11, 0, 11, 0, "#222", 3) + '<circle cx="1" cy="0" r="4.5" fill="#2e7d32"/>'; },
-    ped: function () { return '<circle cx="0" cy="0" r="6" fill="#7b3fa0" stroke="#fff" stroke-width="1.5"/>'; },
-    chair: function () { return '<circle cx="0" cy="0" r="7" fill="#2563eb" stroke="#fff" stroke-width="1.5"/><text x="0" y="4" font-size="10" text-anchor="middle" fill="#fff">♿</text>'; },
-    deer: function () { return '<ellipse cx="0" cy="0" rx="13" ry="6" fill="#8b5a2b"/><circle cx="13" cy="0" r="4" fill="#8b5a2b"/>' + line(15, -3, 20, -8, "#5a3a1a", 2) + line(15, 3, 20, 8, "#5a3a1a", 2); },
-    buggy: function () { return '<ellipse cx="18" cy="0" rx="10" ry="4" fill="#6b4423"/>' + rect(-16, -10, 24, 20, "#222", ' rx="2"'); },
-    train: function () { return rect(-60, -12, 120, 24, "#3b4a5a", ' rx="4"') + rect(50, -10, 8, 20, "#ffd400"); },
-    farm: function () { return rect(-18, -11, 36, 22, "#2e7d32", ' rx="3"') + '<path d="M-24 -9 L-24 9 L-36 0 Z" fill="#ff6a00" stroke="#c8102e" stroke-width="2"/>'; },
-    trailer: function () { return carBody(C.you) + line(-17, 0, -27, 0, "#222", 3) + rect(-63, -12, 36, 24, "#ddd", ' rx="3" stroke="#888"'); },
-    eyes: function () { return '<circle cx="-4" cy="0" r="2.5" fill="#fff6a0"/><circle cx="4" cy="0" r="2.5" fill="#fff6a0"/>'; }
-  };
-  var LAB = { you: "You" };
-  /* ---------- small marks ---------- */
-  function light(x, y, st) { var c = function (k, col) { return '<circle cx="0" cy="' + k + '" r="4.5" fill="' + (st === col[0] || (st === "fy" && col[0] === "y") || (st === "fr" && col[0] === "r") ? col[1] : "#333") + '"/>'; }; return g(x, y, 0, rect(-7, -18, 14, 36, "#111", ' rx="3"') + c(-10, ["r", "#ff3b30"]) + c(0, ["y", "#ffcc00"]) + c(10, ["g", "#34c759"])); }
-  function stop(x, y) { return g(x, y, 0, '<polygon points="-5,-12 5,-12 12,-5 12,5 5,12 -5,12 -12,5 -12,-5" fill="#d0021b" stroke="#fff" stroke-width="1.5"/><text x="0" y="3.5" font-size="6.5" text-anchor="middle" fill="#fff" font-weight="800" font-family="system-ui">STOP</text>'); }
-  function hyd(x, y) { return g(x, y, 0, '<circle r="6" fill="#d0021b" stroke="#fff" stroke-width="1.5"/><circle r="2" fill="#fff"/>'); }
-  function arrow(x1, y1, x2, y2, col, cx, cy) { col = col || "#ffd400"; var d = cx != null ? "M" + x1 + " " + y1 + " Q" + cx + " " + cy + " " + x2 + " " + y2 : "M" + x1 + " " + y1 + " L" + x2 + " " + y2; var a = Math.atan2(y2 - (cy != null ? cy : y1), x2 - (cx != null ? cx : x1)); var hx = x2 - 9 * Math.cos(a - 0.5), hy = y2 - 9 * Math.sin(a - 0.5), kx = x2 - 9 * Math.cos(a + 0.5), ky = y2 - 9 * Math.sin(a + 0.5); return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 0"/><polygon points="' + x2 + "," + y2 + " " + hx.toFixed(1) + "," + hy.toFixed(1) + " " + kx.toFixed(1) + "," + ky.toFixed(1) + '" fill="' + col + '"/>'; }
-  function dist(x1, y1, x2, y2, label) { var mx = (x1 + x2) / 2, my = (y1 + y2) / 2; return line(x1, y1, x2, y2, "#fff", 2.5, "5 3") + '<circle cx="' + x1 + '" cy="' + y1 + '" r="3" fill="#fff"/><circle cx="' + x2 + '" cy="' + y2 + '" r="3" fill="#fff"/>' + rect(mx - 26, my - 11, 52, 20, "#111", ' rx="10" opacity=".85"') + '<text x="' + mx + '" y="' + (my + 4) + '" font-size="12" font-family="system-ui,sans-serif" font-weight="800" fill="#ffd400" text-anchor="middle">' + label + "</text>"; }
-  function xmark(x, y) { return g(x, y, 0, '<circle r="11" fill="#d0021b"/>' + line(-5, -5, 5, 5, "#fff", 3) + line(5, -5, -5, 5, "#fff", 3)); }
-  function check(x, y) { return g(x, y, 0, '<circle r="11" fill="#16a34a"/><path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#fff" stroke-width="3"/>'); }
-  /* ---------- backgrounds ---------- */
-  function bg(name, night) {
-    var gr = night ? C.grassN : C.grass, rd = night ? C.roadN : C.road, o = rect(0, 0, W, H, gr);
-    var dl = function (y, col, dash) { return line(0, y, W, y, col, 2, dash); };
-    switch (name) {
-      case "road2": return o + rect(0, 46, W, 68, rd) + dl(80, C.yel, "14 10") + dl(48, "#ddd") + dl(112, "#ddd");
-      case "road2s": return o + rect(0, 46, W, 68, rd) + dl(78, C.yel) + dl(82, C.yel) + dl(48, "#ddd") + dl(112, "#ddd");
-      case "road4": return o + rect(0, 22, W, 116, rd) + dl(78, C.yel) + dl(82, C.yel) + dl(51, "#fff", "14 10") + dl(109, "#fff", "14 10");
-      case "oneway": return o + rect(0, 30, W, 100, rd) + dl(63, "#fff", "14 10") + dl(97, "#fff", "14 10");
-      case "median": return o + rect(0, 14, W, 56, rd) + rect(0, 70, W, 20, "#6aa35a") + rect(0, 90, W, 56, rd) + dl(42, "#fff", "14 10") + dl(118, "#fff", "14 10");
-      case "freeway": return o + rect(0, 20, W, 100, rd) + dl(53, "#fff", "14 10") + dl(87, "#fff", "14 10") + rect(0, 120, W, 16, "#8a8f95") + dl(120, "#fff");
-      case "ramp": return o + rect(0, 20, W, 80, rd) + dl(60, "#fff", "14 10") + '<path d="M0 150 L120 112 L320 104 L320 100 L120 100 L0 128 Z" fill="' + rd + '"/>' + line(120, 100, 260, 100, "#fff", 3, "4 4");
-      case "inter": return o + rect(125, 0, 70, H, rd) + rect(0, 45, W, 70, rd) + line(160, 0, 160, 45, C.yel, 2) + line(160, 115, 160, H, C.yel, 2) + line(0, 80, 125, 80, C.yel, 2) + line(195, 80, W, 80, C.yel, 2) + line(160, 118, 195, 118, "#fff", 4);
-      case "interx": return bg("inter", night) + zebra(125, 117, 70, 10, true) + zebra(125, 33, 70, 10, true) + zebra(113, 45, 10, 70, false) + zebra(197, 45, 10, 70, false);
-      case "round": return o + rect(130, 0, 60, H, rd) + rect(0, 50, W, 60, rd) + '<circle cx="160" cy="80" r="62" fill="' + rd + '"/><circle cx="160" cy="80" r="26" fill="#6aa35a" stroke="#ddd" stroke-width="3"/>';
-      case "rail": return o + rect(0, 46, W, 68, rd) + dl(80, C.yel, "14 10") + rect(200, 30, 26, 100, "#7a6a55") + line(206, 30, 206, 130, "#ccc", 3) + line(220, 30, 220, 130, "#ccc", 3);
-      case "curb": return o + rect(0, 20, W, 110, rd) + rect(0, 130, W, 30, "#c9ced3") + line(0, 130, W, 130, "#fff", 3) + dl(60, C.yel, "14 10");
-      case "bridge": return o + rect(0, 0, W, H, "#4aa3df") + rect(0, 0, 70, H, gr) + rect(0, 46, W, 68, rd) + dl(78, C.yel) + dl(82, C.yel) + rect(150, 40, W, 6, "#888") + rect(150, 114, W, 6, "#888");
-      case "tunnel": return rect(0, 0, W, H, "#cde7f5") + rect(0, 50, W, 70, C.road) + '<path d="M190 120 L190 40 Q250 0 320 40 L320 120 Z" fill="#555"/><path d="M200 120 L200 50 Q250 18 320 50 L320 120 Z" fill="#111"/>';
-      case "lot": return o + rect(0, 30, W, 100, rd) + line(0, 80, W, 80, "#fff", 2, "14 10");
-      case "work": return bg("road2", night) + cones();
-      case "blank": return rect(0, 0, W, H, night ? "#1d2633" : "#eef2f6");
-    }
-    return o;
-  }
-  function zebra(x, y, w, h, horiz) { var o = ""; if (horiz) for (var i = x + 3; i < x + w; i += 10) o += rect(i, y, 6, h, C.walk); else for (var j = y + 3; j < y + h; j += 10) o += rect(x, j, w, 6, C.walk); return o; }
-  function cones() { var o = ""; for (var i = 150; i < 300; i += 22) o += '<polygon points="' + i + ',74 ' + (i - 5) + ',86 ' + (i + 5) + ',86" fill="#ff7a00" stroke="#fff"/>'; return o; }
-  /* ---------- weather ---------- */
-  function mod(m) {
-    var o = "", i;
-    if (m === "night") o += rect(0, 0, W, H, "#0a1530", ' opacity=".45"');
-    if (m === "fog") for (i = 0; i < 5; i++) o += rect(0, i * 34, W, 34, "#eef2f6", ' opacity="' + (0.35 + i * 0.05) + '"');
-    if (m === "snow") { o += rect(0, 0, W, H, "#ffffff", ' opacity=".25"'); for (i = 0; i < 70; i++) o += '<circle cx="' + ((i * 53) % W) + '" cy="' + ((i * 37) % H) + '" r="' + (1.5 + (i % 3) * 0.6) + '" fill="#fff"/>'; }
-    if (m === "rain") for (i = 0; i < 60; i++) { var x = (i * 47) % W, y = (i * 29) % H; o += line(x, y, x - 4, y + 10, "#cfe6ff", 1.5); }
-    if (m === "ice") for (i = 0; i < 6; i++) o += '<ellipse cx="' + (60 + i * 45) + '" cy="' + (96 - (i % 2) * 6) + '" rx="18" ry="4" fill="#dff3ff" opacity=".7"/>';
-    if (m === "beam") o += '<path d="M120 97 L250 70 L250 124 Z" fill="#fff6b0" opacity=".45"/>';
-    if (m === "glare") o += '<circle cx="250" cy="64" r="26" fill="#fff8c0" opacity=".55"/><circle cx="250" cy="64" r="9" fill="#fff"/>';
-    return o;
-  }
-  /* ---------- icons for number facts and rules without a road scene ---------- */
-  var IC = {
-    lic: '<rect x="-46" y="-30" width="92" height="60" rx="8" fill="#e8f0fe" stroke="#1f6feb" stroke-width="3"/><circle cx="-24" cy="-4" r="12" fill="#9aa3ad"/><rect x="-6" y="-14" width="40" height="6" rx="3" fill="#1f6feb"/><rect x="-6" y="-2" width="32" height="5" rx="2.5" fill="#9aa3ad"/><rect x="-6" y="8" width="36" height="5" rx="2.5" fill="#9aa3ad"/>',
-    cal: '<rect x="-34" y="-30" width="68" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="3"/><rect x="-34" y="-30" width="68" height="18" rx="8" fill="#d64545"/><rect x="-20" y="-38" width="6" height="14" rx="3" fill="#555"/><rect x="14" y="-38" width="6" height="14" rx="3" fill="#555"/>',
-    clock: '<circle r="32" fill="#fff" stroke="#555" stroke-width="4"/><line x1="0" y1="0" x2="0" y2="-20" stroke="#222" stroke-width="4" stroke-linecap="round"/><line x1="0" y1="0" x2="14" y2="6" stroke="#222" stroke-width="4" stroke-linecap="round"/>',
-    pts: '<circle r="32" fill="#fff4e5" stroke="#d97706" stroke-width="4"/><text x="0" y="-8" font-size="11" text-anchor="middle" font-family="system-ui" font-weight="800" fill="#92400e">DEMERIT</text>',
-    bac: '<path d="M-22 -30 L22 -30 L14 30 L-14 30 Z" fill="#fff" stroke="#555" stroke-width="3"/><path d="M-19 -10 L19 -10 L14 30 L-14 30 Z" fill="#f2b632"/>',
-    phone: '<rect x="-20" y="-34" width="40" height="68" rx="7" fill="#222"/><rect x="-16" y="-27" width="32" height="50" rx="3" fill="#7dd3fc"/>',
-    belt: '<rect x="-30" y="-34" width="60" height="68" rx="14" fill="#c9ced3"/><line x1="-26" y1="-30" x2="26" y2="30" stroke="#222" stroke-width="9"/><line x1="-28" y1="18" x2="28" y2="18" stroke="#222" stroke-width="9"/>',
-    seat: '<rect x="-24" y="-36" width="48" height="26" rx="8" fill="#5b6f88"/><rect x="-28" y="-6" width="56" height="34" rx="8" fill="#6f84a0"/><circle cx="0" cy="-48" r="9" fill="#9aa3ad"/>',
-    tire: '<circle r="34" fill="#222"/><circle r="17" fill="#9aa3ad"/><circle r="5" fill="#444"/><path d="M-34 0 A34 34 0 0 1 34 0" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="4 4"/>',
-    police: '<path d="M0 -36 L28 -24 L24 14 Q12 32 0 38 Q-12 32 -24 14 L-28 -24 Z" fill="#1d2a3a"/><circle r="10" fill="#f2c94c"/>',
-    doc: '<rect x="-28" y="-36" width="56" height="72" rx="5" fill="#fff" stroke="#555" stroke-width="3"/><rect x="-18" y="-22" width="36" height="5" fill="#9aa3ad"/><rect x="-18" y="-10" width="36" height="5" fill="#9aa3ad"/><rect x="-18" y="2" width="24" height="5" fill="#9aa3ad"/>',
-    plate: '<rect x="-48" y="-24" width="96" height="48" rx="6" fill="#fff" stroke="#1f3b8a" stroke-width="3"/><text x="0" y="8" font-size="20" text-anchor="middle" font-family="system-ui" font-weight="800" fill="#1f3b8a">ONTARIO</text>',
-    gplate: '<rect x="-48" y="-24" width="96" height="48" rx="6" fill="#e8f7ec" stroke="#16a34a" stroke-width="4"/><text x="0" y="8" font-size="20" text-anchor="middle" font-family="system-ui" font-weight="800" fill="#16a34a">EV</text>',
-    money: '<rect x="-46" y="-26" width="92" height="52" rx="6" fill="#d9f2d9" stroke="#2e7d32" stroke-width="3"/><circle r="14" fill="none" stroke="#2e7d32" stroke-width="3"/><text x="0" y="6" font-size="16" text-anchor="middle" font-family="system-ui" font-weight="800" fill="#2e7d32">$</text>',
-    wheel: '<circle r="34" fill="none" stroke="#333" stroke-width="9"/><circle r="9" fill="#333"/><line x1="-34" y1="0" x2="34" y2="0" stroke="#333" stroke-width="6"/><line x1="0" y1="0" x2="0" y2="30" stroke="#333" stroke-width="6"/>',
-    pedal: '<rect x="-34" y="-24" width="22" height="48" rx="5" fill="#444"/><rect x="6" y="-30" width="18" height="60" rx="5" fill="#666"/><ellipse cx="10" cy="40" rx="16" ry="8" fill="#1f6feb"/>',
-    zzz: '<text x="0" y="12" font-size="40" text-anchor="middle" font-family="system-ui" font-weight="800" fill="#6366f1">Zzz</text>',
-    angry: '<circle r="32" fill="#f87171"/><circle cx="-11" cy="-6" r="4" fill="#111"/><circle cx="11" cy="-6" r="4" fill="#111"/><path d="M-14 16 Q0 4 14 16" fill="none" stroke="#111" stroke-width="4"/><line x1="-20" y1="-18" x2="-6" y2="-12" stroke="#111" stroke-width="4"/><line x1="20" y1="-18" x2="6" y2="-12" stroke="#111" stroke-width="4"/>',
-    gas: '<rect x="-26" y="-34" width="40" height="68" rx="5" fill="#d64545"/><rect x="-20" y="-26" width="28" height="18" fill="#fff"/><path d="M14 -20 L26 -10 L26 24" fill="none" stroke="#333" stroke-width="5"/>',
-    engine: '<rect x="-34" y="-22" width="68" height="44" rx="6" fill="#6b7280"/><rect x="-24" y="-34" width="48" height="12" rx="3" fill="#4b5563"/><circle cx="0" cy="0" r="10" fill="#d1d5db"/>',
-    radar: '<rect x="-30" y="-18" width="60" height="36" rx="8" fill="#222"/><circle cx="-12" cy="0" r="7" fill="#ef4444"/><path d="M12 -14 A14 14 0 0 1 12 14" fill="none" stroke="#9ca3af" stroke-width="3"/>',
-    cruise: '<circle r="34" fill="#111"/><path d="M-22 10 A24 24 0 1 1 22 10" fill="none" stroke="#9ca3af" stroke-width="5"/><line x1="0" y1="0" x2="14" y2="-14" stroke="#ef4444" stroke-width="4"/>',
-    abs: '<circle r="34" fill="#fff" stroke="#f59e0b" stroke-width="5"/><text x="0" y="9" font-size="24" text-anchor="middle" font-family="system-ui" font-weight="800" fill="#b45309">ABS</text>',
-    first: '<rect x="-34" y="-26" width="68" height="52" rx="8" fill="#fff" stroke="#d64545" stroke-width="3"/><rect x="-6" y="-16" width="12" height="32" fill="#d64545"/><rect x="-16" y="-6" width="32" height="12" fill="#d64545"/>',
-    crash: '<path d="M0 -36 L9 -12 L34 -14 L14 4 L24 30 L0 14 L-24 30 L-14 4 L-34 -14 L-9 -12 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>',
-    hov: '<rect x="-40" y="-30" width="80" height="60" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><path d="M0 -20 L18 0 L0 20 L-18 0 Z" fill="none" stroke="#111" stroke-width="4"/>',
-    test: '<rect x="-30" y="-38" width="60" height="76" rx="6" fill="#fff" stroke="#555" stroke-width="3"/><rect x="-12" y="-44" width="24" height="12" rx="3" fill="#555"/><path d="M-18 -14 L-12 -8 L-2 -20" fill="none" stroke="#16a34a" stroke-width="4"/><path d="M-18 10 L-12 16 L-2 4" fill="none" stroke="#16a34a" stroke-width="4"/>',
-    people: '<circle cx="-18" cy="-14" r="10" fill="#7b3fa0"/><rect x="-30" y="0" width="24" height="28" rx="8" fill="#7b3fa0"/><circle cx="18" cy="-14" r="10" fill="#2563eb"/><rect x="6" y="0" width="24" height="28" rx="8" fill="#2563eb"/>',
-    child: '<rect x="-24" y="-30" width="48" height="60" rx="14" fill="#374151"/><circle cx="0" cy="-12" r="11" fill="#fcd34d"/><rect x="-12" y="2" width="24" height="22" rx="6" fill="#60a5fa"/>',
-    horn: '<path d="M-30 -10 L-10 -10 L20 -28 L20 28 L-10 10 L-30 10 Z" fill="#555"/><path d="M28 -14 Q36 0 28 14" fill="none" stroke="#555" stroke-width="4"/>',
-    eye: '<path d="M-38 0 Q0 -34 38 0 Q0 34 -38 0 Z" fill="#fff" stroke="#333" stroke-width="3"/><circle r="12" fill="#1f6feb"/><circle r="5" fill="#111"/>',
-    mirror: '<rect x="-44" y="-18" width="88" height="36" rx="16" fill="#cfe3f7" stroke="#333" stroke-width="5"/>',
-    key: '<circle cx="-18" cy="0" r="14" fill="none" stroke="#b08d1a" stroke-width="7"/><path d="M-4 0 L36 0 M24 0 L24 12 M32 0 L32 10" stroke="#b08d1a" stroke-width="7"/>',
-    hazard: '<polygon points="0,-34 32,24 -32,24" fill="#d0021b"/><polygon points="0,-18 18,14 -18,14" fill="#fff"/><polygon points="0,-8 9,8 -9,8" fill="#d0021b"/>',
-    speed: '<rect x="-30" y="-38" width="60" height="76" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><text x="0" y="-18" font-size="11" text-anchor="middle" font-family="system-ui" font-weight="800">MAXIMUM</text>',
-    hill: '<path d="M-60 34 L0 -26 L60 34 Z" fill="#7fb86a"/><path d="M-60 34 L0 -26" stroke="#5b6168" stroke-width="10"/>',
-    gear: '<circle r="22" fill="none" stroke="#555" stroke-width="10" stroke-dasharray="9 5"/><circle r="9" fill="#555"/>',
-    ev: '<rect x="-40" y="-18" width="80" height="36" rx="12" fill="#1f6feb"/><path d="M-4 -12 L-12 2 L-2 2 L-6 14 L8 -4 L-2 -4 L4 -12 Z" fill="#ffd400"/>',
-    lock: '<rect x="-24" y="-6" width="48" height="40" rx="6" fill="#555"/><path d="M-14 -6 L-14 -18 A14 14 0 0 1 14 -18 L14 -6" fill="none" stroke="#555" stroke-width="7"/>',
-    blanket: '<rect x="-40" y="-24" width="80" height="48" rx="10" fill="#60a5fa"/><path d="M-40 -8 L40 -8 M-40 8 L40 8" stroke="#3b82f6" stroke-width="4"/>',
-    sun: '<circle r="18" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="4"><line x1="0" y1="-34" x2="0" y2="-24"/><line x1="0" y1="24" x2="0" y2="34"/><line x1="-34" y1="0" x2="-24" y2="0"/><line x1="24" y1="0" x2="34" y2="0"/></g><rect x="-50" y="14" width="100" height="24" fill="#334155"/>',
-    exhaust: '<rect x="-40" y="-8" width="56" height="16" rx="8" fill="#6b7280"/><circle cx="28" cy="-6" r="8" fill="#9ca3af" opacity=".7"/><circle cx="40" cy="-14" r="10" fill="#9ca3af" opacity=".5"/>',
-    weight: '<path d="M-30 30 L-20 -14 L20 -14 L30 30 Z" fill="#374151"/><circle cx="0" cy="-22" r="9" fill="none" stroke="#374151" stroke-width="5"/>',
-    snowcar: carBody(C.you, 70, 36) + '<path d="M-40 -12 Q0 -40 40 -12" fill="#fff"/>'
-  };
-  function icon(name, label, label2) {
-    var o = rect(0, 0, W, H, "#eef2f6") + g(label ? 100 : 160, 80, 0, IC[name] || "");
-    if (label) o += rect(160, 52, 140, 56, "#111", ' rx="14" opacity=".88"') + '<text x="230" y="' + (label2 ? 77 : 89) + '" font-size="' + Math.max(12, Math.min(24, Math.floor(210 / label.length))) + '" font-family="system-ui,sans-serif" font-weight="800" fill="#ffd400" text-anchor="middle">' + label + "</text>" + (label2 ? '<text x="230" y="98" font-size="13" font-family="system-ui,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">' + label2 + "</text>" : "");
-    return o;
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  /* render(spec, answerLabel, revealed) -> svg string */
-  function render(spec, ans, rev) {
-    var lab = function (s) { return esc(String(s).replace(/#/g, rev ? (ans || "?") : "?")); };
-    var parts = spec.split(";"), head = parts[0].split("+"), body = "", top = "";
-    if (head[0] === "ic") { body = icon(parts[1], parts[2] ? lab(parts[2]) : "", parts[3] ? lab(parts[3]) : ""); }
-    else {
-      var night = head.indexOf("night") > 0;
-      body = bg(head[0], night);
-      for (var i = 1; i < parts.length; i++) {
-        var m = parts[i].split("@"), k = m[0], a = (m[1] || "").split(",");
-        var n = function (j) { return +a[j] || 0; };
-        if (V[k]) { body += g(n(0), n(1), n(2), V[k](a[3])); if (k === "you") top += txt(n(0), n(1) - 15, "You", 11, "#1f6feb"); }
-        else if (k === "light") body += light(n(0), n(1), a[2]);
-        else if (k === "stop") body += stop(n(0), n(1));
-        else if (k === "hyd") body += hyd(n(0), n(1));
-        else if (k === "arrow") body += arrow(n(0), n(1), n(2), n(3), a[4] || null, a[5] ? n(5) : null, a[6] ? n(6) : null);
-        else if (k === "go") { if (rev) top = arrow(n(0), n(1), n(2), n(3), "#22c55e", a[5] ? n(5) : null, a[6] ? n(6) : null) + top; }
-        else if (k === "dist") top += dist(n(0), n(1), n(2), n(3), lab(a[4] || "#"));
-        else if (k === "x") top += xmark(n(0), n(1));
-        else if (k === "ok") top += check(n(0), n(1));
-        else if (k === "t") top += txt(n(0), n(1), lab(a[2]), +a[3] || 12, a[4] || "#111");
-        else if (k === "zebra") body += zebra(n(0), n(1), n(2), n(3), a[4] !== "v");
-        else if (k === "cones") body += cones();
-        else if (k === "rect") body += rect(n(0), n(1), n(2), n(3), a[4]);
-        else if (k === "ln") body += line(n(0), n(1), n(2), n(3), a[4] || "#fff", +a[5] || 2, a[6] || "");
-        else if (k === "ic") body += g(n(0), n(1), 0, '<g transform="scale(' + (+a[3] || 0.6) + ')">' + (IC[a[2]] || "") + "</g>");
+    you: function (a) { return carShape(C.you, true, a); },
+    car: function (a) { return carShape(a === '2' ? C.car2 : C.car1, false, a === 'l' || a === 'r' ? a : ''); },
+    red: function () { return carShape('#D9534F', false); },
+    truck: function () {
+      return '<g filter="url(#vsh)">' +
+        /* cab 30x22 at top */
+        rect(-15, -43, 30, 22, '#C84B31', ' rx="5"') +
+        '<polygon points="-12,-38 12,-38 10,-30 -10,-30" fill="#0D1726" opacity=".9"/>' +
+        rect(-12, -43, 5, 3, '#FFF2C2', ' rx="1"') + rect(7, -43, 5, 3, '#FFF2C2', ' rx="1"') +
+        /* box 30x60 below 2px gap */
+        rect(-15, -19, 30, 60, '#DDE1E6', ' rx="3" stroke="#9AA1AA" stroke-width="1"') +
+        rect(-12, 38, 5, 3, '#FF4D4D', ' rx="1"') + rect(7, 38, 5, 3, '#FF4D4D', ' rx="1"') +
+      '</g>';
+    },
+    bus: function () {
+      return '<g filter="url(#vsh)">' +
+        rect(-15, -48, 30, 96, '#F2F4F7', ' rx="6" stroke="#9AA1AA" stroke-width="1"') +
+        rect(-15, -36, 3, 72, '#1E242D') + rect(12, -36, 3, 72, '#1E242D') +
+        rect(-11, -44, 22, 8, '#0D1726', ' rx="2"') +
+        rect(-12, -48, 5, 3, '#FFF2C2', ' rx="1"') + rect(7, -48, 5, 3, '#FFF2C2', ' rx="1"') +
+        rect(-12, 45, 5, 3, '#FF4D4D', ' rx="1"') + rect(7, 45, 5, 3, '#FF4D4D', ' rx="1"') +
+      '</g>';
+    },
+    sbus: function (a) {
+      var fl = a === 'r' ? '#FF3B30' : a === 'y' ? '#FFB020' : '#7A5A00';
+      return '<g filter="url(#vsh)">' +
+        rect(-15, -42, 30, 84, '#E8A817', ' rx="6" stroke="#7A5A00" stroke-width="1"') +
+        rect(-11, -38, 22, 8, '#0D1726', ' rx="2"') +
+        '<circle class="' + (a ? 'sc-blink' : '') + '" cx="-10" cy="-42" r="3" fill="' + fl + '"/>' +
+        '<circle class="' + (a ? 'sc-blink' : '') + '" cx="10" cy="-42" r="3" fill="' + fl + '"/>' +
+        '<circle class="' + (a ? 'sc-blink' : '') + '" cx="-10" cy="42" r="3" fill="' + fl + '"/>' +
+        '<circle class="' + (a ? 'sc-blink' : '') + '" cx="10" cy="42" r="3" fill="' + fl + '"/>' +
+        (a === 'r' ? rect(-22, -20, 7, 14, '#FF3B30', ' rx="2"') : '') +
+      '</g>';
+    },
+    street: function () {
+      return '<g filter="url(#vsh)">' +
+        rect(-17, -62, 34, 124, '#DA291C', ' rx="11"') +
+        /* 6px white band along each side */
+        rect(-17, -46, 6, 92, '#F4F5F7', ' rx="1"') +
+        rect(11, -46, 6, 92, '#F4F5F7', ' rx="1"') +
+        /* dark windshields both ends */
+        rect(-11, -56, 22, 10, '#0D1726', ' rx="4"') +
+        rect(-11, 46, 22, 10, '#0D1726', ' rx="4"') +
+        /* pantograph on roof */
+        line(-9, -8, 9, -8, '#1A1A1A', 2) + line(0, -16, 0, 8, '#1A1A1A', 2) +
+        /* right-side passenger doors */
+        rect(15, -24, 3, 14, '#0D1726') + rect(15, 16, 3, 14, '#0D1726') +
+      '</g>';
+    },
+    moto: function (a) {
+      var m = '<g filter="url(#vsh)">' +
+        rect(-3, -15, 6, 8, '#1A1A1A', ' rx="2"') +
+        rect(-3, 7, 6, 8, '#1A1A1A', ' rx="2"') +
+        rect(-6, -12, 12, 24, '#C9CED6', ' rx="5"') +
+        line(-9, -7, 9, -7, '#1A1A1A', 2.2) +
+        '<circle cx="0" cy="-15" r="2.5" fill="#FFF2C2"/>' +
+        '<circle cx="0" cy="0" r="5" fill="#1A1A1A" stroke="#F4F5F7" stroke-width="1"/>';
+      if (a === 's') {
+        m += '<circle class="sc-blink" cx="-9" cy="-12" r="5" fill="#FFB020" opacity=".45"/>' +
+             '<circle class="sc-blink" cx="-9" cy="-12" r="3" fill="#FFB020"/>' +
+             '<circle class="sc-blink" cx="-8" cy="12" r="3" fill="#FFB020"/>';
       }
-      for (var j = 1; j < head.length; j++) top = mod(head[j]) + top;
+      return m + '</g>';
+    },
+    pol: function () {
+      return carShape('#1F2937', false) +
+        '<rect class="sc-em1" x="-7" y="-2" width="7" height="4" rx="1" fill="#FF3B30"/>' +
+        '<rect class="sc-em2" x="0" y="-2" width="7" height="4" rx="1" fill="#2F7BFF"/>';
+    },
+    amb: function () {
+      return '<g filter="url(#vsh)">' +
+        rect(-14, -26, 28, 52, '#F4F5F7', ' rx="6" stroke="#9AA1AA" stroke-width="1"') +
+        rect(-10, -20, 20, 8, '#0D1726', ' rx="2"') +
+        rect(-2.5, -4, 5, 16, '#DA291C') + rect(-8, 1.5, 16, 5, '#DA291C') +
+        '<rect class="sc-em1" x="-7" y="-25" width="7" height="4" rx="1" fill="#FF3B30"/>' +
+        '<rect class="sc-em2" x="0" y="-25" width="7" height="4" rx="1" fill="#2F7BFF"/>' +
+      '</g>';
+    },
+    fire: function () {
+      return '<g filter="url(#vsh)">' +
+        rect(-15, -34, 30, 68, '#DA291C', ' rx="6"') +
+        rect(-11, -28, 22, 8, '#0D1726', ' rx="2"') +
+        rect(-3, -14, 6, 42, '#DDE1E6', ' rx="1"') +
+        '<rect class="sc-em1" x="-7" y="-33" width="7" height="4" rx="1" fill="#FF3B30"/>' +
+        '<rect class="sc-em2" x="0" y="-33" width="7" height="4" rx="1" fill="#2F7BFF"/>' +
+      '</g>';
+    },
+    plow: function () {
+      return '<g filter="url(#vsh)">' +
+        rect(-15, -24, 30, 48, '#E07A16', ' rx="5"') +
+        '<polygon points="-22,-24 22,-31 22,-25 -22,-18" fill="#9AA1AA"/>' +
+        '<rect class="sc-em2" x="-7" y="-6" width="14" height="4" rx="1" fill="#2F7BFF"/>' +
+      '</g>';
+    },
+    tow: function () {
+      return '<g filter="url(#vsh)">' +
+        rect(-14, -24, 28, 48, '#5A6069', ' rx="5"') +
+        rect(-10, -18, 20, 7, '#0D1726', ' rx="2"') +
+        '<rect class="sc-blink" x="-7" y="-4" width="14" height="4" rx="1" fill="#FFB020"/>' +
+      '</g>';
+    },
+    bike: function () {
+      return '<g filter="url(#vsh)">' + line(0, -12, 0, 12, '#1A1A1A', 3) + '<circle cx="0" cy="0" r="5" fill="#2FBF71" stroke="#F4F5F7" stroke-width="1.2"/></g>';
+    },
+    ped: function () {
+      return '<circle cx="0" cy="0" r="6.5" fill="#9B6BFF" stroke="#F4F5F7" stroke-width="1.5"/>';
+    },
+    chair: function () {
+      return '<circle cx="0" cy="0" r="8" fill="#4C8DFF" stroke="#F4F5F7" stroke-width="1.5"/><text x="0" y="3.5" font-size="9" text-anchor="middle" fill="#fff">♿</text>';
+    },
+    deer: function () {
+      return '<ellipse cx="0" cy="0" rx="6" ry="12" fill="#8B5A2B"/><circle cx="0" cy="-12" r="4" fill="#8B5A2B"/>';
+    },
+    buggy: function () {
+      return '<g filter="url(#vsh)"><ellipse cx="0" cy="-16" rx="4.5" ry="9" fill="#6B4423"/>' + rect(-10, -4, 20, 22, '#1E222A', ' rx="3" stroke="#9AA1AA" stroke-width="1"') + '</g>';
+    },
+    train: function () {
+      return rect(-14, -60, 28, 120, '#3B4A5A', ' rx="4"') + rect(-11, -56, 22, 10, '#F5C518');
+    },
+    farm: function () {
+      return rect(-12, -18, 24, 34, '#2E7D32', ' rx="4"') + '<polygon points="-8,18 8,18 0,30" fill="#FF6A00" stroke="#DA291C" stroke-width="1.5"/>';
+    },
+    trailer: function () {
+      return carShape(C.you, true) + line(0, 23, 0, 32, '#1A1A1A', 3) + rect(-13, 32, 26, 36, '#DDE1E6', ' rx="3" stroke="#9AA1AA" stroke-width="1"');
+    },
+    eyes: function () {
+      return '<circle cx="-4" cy="0" r="2.5" fill="#FFF2C2"/><circle cx="4" cy="0" r="2.5" fill="#FFF2C2"/>';
     }
-    return '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" role="img">' + body + top + "</svg>";
+  };
+
+  /* ---------- small marks ---------- */
+  function light(x, y, st) {
+    var c = function (k, col) {
+      var on = st === col[0] || (st === 'fy' && col[0] === 'y') || (st === 'fr' && col[0] === 'r');
+      return '<circle' + (on && (st === 'fy' || st === 'fr') ? ' class="sc-blink"' : '') + ' cx="0" cy="' + k + '" r="4.5" fill="' + (on ? col[1] : '#2A2F38') + '"/>';
+    };
+    return g(x, y, 0, rect(-8, -19, 16, 38, '#0B0D10', ' rx="4" stroke="#2A2F38" stroke-width="1"') + c(-11, ['r', '#FF5A5F']) + c(0, ['y', '#F5C518']) + c(11, ['g', '#2FBF71']));
   }
-  /* plain sign-shape swatches for picture answers when there is no matching real sign */
-  function shape(kind, fill, stroke, mark) {
-    var s = { circle: '<circle cx="50" cy="50" r="40"', diamond: '<polygon points="50,6 94,50 50,94 6,50"', rect: '<rect x="8" y="22" width="84" height="56" rx="5"', tri: '<polygon points="50,10 92,88 8,88"', oct: '<polygon points="33,8 67,8 92,33 92,67 67,92 33,92 8,67 8,33"' }[kind];
-    return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img">' + s + ' fill="' + fill + '" stroke="' + (stroke || "#333") + '" stroke-width="5"/>' + (mark ? '<rect x="30" y="42" width="40" height="6" rx="3" fill="' + mark + '"/><rect x="34" y="54" width="32" height="6" rx="3" fill="' + mark + '"/>' : "") + "</svg>";
+  function stopSign(x, y) {
+    return g(x, y, 0, '<polygon points="-5,-11 5,-11 11,-5 11,5 5,11 -5,11 -11,5 -11,-5" fill="#DA291C" stroke="#F4F5F7" stroke-width="1.5"/><text x="0" y="3" font-size="6" text-anchor="middle" fill="#F4F5F7" font-weight="800" font-family="system-ui">STOP</text>');
   }
-  function obj(k, x, y, r, a) { return k === "stop" ? stop(x, y) : V[k] ? g(x, y, r || 0, V[k](a)) : ""; }
-  window.G1_SCENE = { render: render, shape: shape, obj: obj };
+  function hyd(x, y) {
+    return g(x, y, 0, '<circle r="6" fill="#DA291C" stroke="#F4F5F7" stroke-width="1.5"/><circle r="2" fill="#F4F5F7"/>');
+  }
+  function xmark(x, y) {
+    return g(x, y, 0, '<circle r="11" fill="#FF5A5F" stroke="#0B0D10" stroke-width="1.5"/>' + line(-4.5, -4.5, 4.5, 4.5, '#F4F5F7', 2.6) + line(4.5, -4.5, -4.5, 4.5, '#F4F5F7', 2.6));
+  }
+  function checkMark(x, y) {
+    return g(x, y, 0, '<circle r="11" fill="#2FBF71" stroke="#0B0D10" stroke-width="1.5"/><path d="M-4.5 0 L-1 3.5 L5 -4" fill="none" stroke="#F4F5F7" stroke-width="2.6" stroke-linecap="round"/>');
+  }
+  function distMark(x1, y1, x2, y2, label) {
+    var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    return line(x1, y1, x2, y2, '#F4F5F7', 2, '5 4') +
+      '<circle cx="' + x1 + '" cy="' + y1 + '" r="3" fill="#F4F5F7"/><circle cx="' + x2 + '" cy="' + y2 + '" r="3" fill="#F4F5F7"/>' +
+      pill(mx, my, label);
+  }
+  function trailPath(d, isPost) {
+    if (!isPost) return '';
+    return '<path class="sc-trail" d="' + d + '" fill="none" stroke="#2FBF71" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/>';
+  }
+  function dirArrow(x, y, up) {
+    var d = up ? -1 : 1;
+    return '<g opacity=".55">' + line(x, y - 9 * d, x, y + 6 * d, '#F4F5F7', 2) +
+      '<polygon points="' + x + ',' + (y + 11 * d) + ' ' + (x - 4.5) + ',' + (y + 4 * d) + ' ' + (x + 4.5) + ',' + (y + 4 * d) + '" fill="#F4F5F7"/></g>';
+  }
+  function hovDiamond(cx, cy) {
+    return '<polygon points="' + cx + ',' + (cy - 11) + ' ' + (cx + 7) + ',' + cy + ' ' + cx + ',' + (cy + 11) + ' ' + (cx - 7) + ',' + cy + '" fill="none" stroke="#F4F5F7" stroke-width="2.5"/>';
+  }
+  function crosswalk(x, y, w, h, verticalBars) {
+    var o = '';
+    if (verticalBars) {
+      for (var i = x + 4; i < x + w - 4; i += 12) o += rect(i, y, 6, h, C.white, ' opacity=".9"');
+    } else {
+      for (var j = y + 4; j < y + h - 4; j += 12) o += rect(x, j, w, 6, C.white, ' opacity=".9"');
+    }
+    return o;
+  }
+
+  /* ---------- Bespoke Flagship Vertical Scenes (v:name) ---------- */
+  function bespoke(name, rev) {
+    var o = defs();
+    var hasMove = false;
+    switch (name) {
+      case "hov_buffer": {
+        hasMove = true;
+        /* HOV 56..124 (68px), Buffer 124..140 (16px), Reg1 140..222 (82px), Reg2 222..290 (68px) */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(46, 0, 10, H, C.gravel) + rect(290, 0, 10, H, C.gravel);
+        o += rect(56, 0, 234, H, 'url(#asph)');
+        o += line(56, 0, 56, H, C.white, 3) + line(290, 0, 290, H, C.white, 3);
+        o += line(222, 0, 222, H, C.white, 3, '16 24', 'sc-dash');
+        /* HOV Striped Buffer (x=124..140): solid below y=54, dashed transfer opening above y=54 */
+        o += rect(124, 54, 16, H - 54, 'url(#hovHatch)');
+        o += line(124, 54, 124, H, C.white, 3) + line(140, 54, 140, H, C.white, 3);
+        o += line(132, 0, 132, 50, C.white, 3, '10 10', 'sc-dash');
+        /* White HOV diamonds in far-left lane (centre x=90) */
+        o += hovDiamond(90, 52) + hovDiamond(90, 190);
+        /* Other traffic placed cleanly below the top merge zone so YOU merges into an open gap */
+        o += '<g class="sc-drift-down">' + g(181, 152, 0, V.car()) + g(256, 98, 0, V.car('2')) + '</g>';
+        if (rev) {
+          o += trailPath('M 90 140 L 90 48 Q 90 24 132 22 L 181 22', true);
+          o += xmark(132, 132);
+          o += '<g class="sc-move" style="--mx:0px;--my:-98px">' + g(90, 140, 0, V.you()) + '</g>';
+        } else {
+          o += g(90, 140, 0, V.you());
+          o += pill(24, 140, 'YOU') + leader(40, 140, 72, 140);
+        }
+        o += pill(90, 224, 'HOV');
+        o += pill(181, 224, 'Striped buffer') + leader(144, 224, 136, 214);
+        break;
+      }
+
+      case "fw_farleft": {
+        hasMove = true;
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(50, 0, 10, H, C.gravel) + rect(288, 0, 10, H, C.gravel);
+        o += rect(60, 0, 228, H, 'url(#asph)');
+        o += line(60, 0, 60, H, C.white, 3) + line(288, 0, 288, H, C.white, 3);
+        o += line(136, 0, 136, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(212, 0, 212, H, C.white, 3, '16 24', 'sc-dash');
+        o += dirArrow(98, 26, true) + dirArrow(174, 26, true) + dirArrow(250, 26, true);
+        o += '<g class="sc-drift-down">' + g(250, 92, 0, V.car()) + '</g>';
+        if (rev) {
+          o += trailPath('M 174 154 Q 174 126 98 112 L 98 66 Q 98 44 174 34', true);
+          o += '<g class="sc-move" style="--mx:-76px;--my:-78px">' + g(174, 154, 0, V.you()) + '</g>';
+        } else {
+          o += g(174, 154, 0, V.you());
+          o += pill(98, 154, 'YOU') + leader(116, 154, 158, 154);
+        }
+        o += pill(98, 224, 'Far left lane');
+        break;
+      }
+
+      case "tram_pass":
+      case "tram_right": {
+        hasMove = true;
+        /* Two-way city street: sidewalks + curbs BOTH sides, NEVER grass! */
+        /* 4 lanes x 60px = 240px -> x=55..295. Sidewalks 0..55 & 295..350 */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(55, 0, 240, H, 'url(#asph)');
+        o += line(55, 0, 55, H, C.curb, 3) + line(295, 0, 295, H, C.curb, 3);
+        /* Double solid yellow centre line (two 3px lines, 4px gap) */
+        o += line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
+        /* White dashed lane lines */
+        o += line(115, 0, 115, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(235, 0, 235, H, C.white, 3, '16 24', 'sc-dash');
+        /* Streetcar tracks in both inner lanes (x=145 and x=205, 2px rails 8px apart) */
+        o += line(141, 0, 141, H, C.rail, 2) + line(149, 0, 149, H, C.rail, 2);
+        o += line(201, 0, 201, H, C.rail, 2) + line(209, 0, 209, H, C.rail, 2);
+        /* Direction arrows */
+        o += dirArrow(85, 30, false) + dirArrow(265, 30, true);
+        /* Oncoming car going DOWN on left side of yellow line */
+        o += '<g class="sc-drift-down-fast">' + g(145, 68, 180, V.car('2')) + '</g>';
+        /* TTC red streetcar on your tracks */
+        o += g(205, 96, 0, V.street());
+        if (rev) {
+          o += trailPath('M 205 196 Q 265 186 265 142 L 265 44', true);
+          o += '<g class="sc-move" style="--mx:60px;--my:-138px">' + g(205, 196, 0, V.you()) + '</g>';
+        } else {
+          o += g(205, 196, 0, V.you());
+          o += pill(265, 196, 'YOU') + leader(246, 196, 222, 196);
+        }
+        /* Labels: strictly inside their 60px lanes */
+        o += pill(85, 224, 'Oncoming');
+        o += pill(265, 224, 'Curb lane');
+        break;
+      }
+
+      case "moto_left": {
+        hasMove = true;
+        /* City 4-way intersection: sidewalks + curbs, NO grass! */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(115, 0, 120, H, 'url(#asph)');
+        o += rect(0, 62, W, 116, 'url(#asph)');
+        /* Curbs around corners */
+        o += line(115, 0, 115, 62, C.curb, 3) + line(235, 0, 235, 62, C.curb, 3);
+        o += line(115, 178, 115, H, C.curb, 3) + line(235, 178, 235, H, C.curb, 3);
+        o += line(0, 62, 115, 62, C.curb, 3) + line(235, 62, W, 62, C.curb, 3);
+        o += line(0, 178, 115, 178, C.curb, 3) + line(235, 178, W, 178, C.curb, 3);
+        /* Double yellow centre lines */
+        o += line(173, 0, 173, 56, C.yel, 3) + line(177, 0, 177, 56, C.yel, 3);
+        o += line(173, 184, 173, H, C.yel, 3) + line(177, 184, 177, H, C.yel, 3);
+        o += line(0, 118, 108, 118, C.yel, 3) + line(0, 122, 108, 122, C.yel, 3);
+        o += line(242, 118, W, 118, C.yel, 3) + line(242, 122, W, 122, C.yel, 3);
+        /* Crosswalks & stop line */
+        o += crosswalk(118, 164, 114, 12, true) + crosswalk(118, 48, 114, 12, true);
+        o += line(178, 182, 233, 182, C.white, 4);
+        /* Oncoming motorcycle facing DOWN on clean dark asphalt clear of crosswalk bars */
+        if (rev) {
+          o += trailPath('M 145 84 L 145 206', true);
+          o += '<g class="sc-move" style="--mx:0px;--my:114px">' + g(145, 84, 180, V.moto('s')) + '</g>';
+          o += g(205, 211, 0, V.you('l'));
+          o += checkMark(205, 164);
+        } else {
+          o += '<g class="sc-drift-down-slow">' + g(145, 84, 180, V.moto('s')) + '</g>';
+          o += g(205, 211, 0, V.you('l'));
+        }
+        /* Labels */
+        o += pill(54, 84, 'Signal blinking') + leader(96, 84, 132, 84);
+        o += pill(292, 211, 'YOU') + leader(272, 211, 222, 211);
+        break;
+      }
+
+      case "fw_truck": {
+        hasMove = true;
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(75, 0, 10, H, C.gravel) + rect(265, 0, 10, H, C.gravel);
+        o += rect(85, 0, 180, H, 'url(#asph)');
+        o += line(85, 0, 85, H, C.white, 3) + line(265, 0, 265, H, C.white, 3);
+        o += line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+        o += g(175, 178, 0, V.truck());
+        if (rev) {
+          o += trailPath('M 175 88 Q 235 80 235 48', true);
+          o += '<g class="sc-move" style="--mx:60px;--my:-40px">' + g(175, 88, 0, V.you('r')) + '</g>';
+        } else {
+          o += g(175, 88, 0, V.you());
+          o += pill(314, 88, 'YOU') + leader(296, 88, 192, 88);
+        }
+        o += pill(115, 224, 'No trucks');
+        break;
+      }
+
+      case "fw_shoulder": {
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(65, 0, 10, H, C.gravel);
+        o += rect(75, 0, 180, H, 'url(#asph)');
+        /* Wide paved shoulder on right: x=255..295 */
+        o += rect(255, 0, 40, H, '#3E434B');
+        o += rect(295, 0, 10, H, C.gravel);
+        o += line(75, 0, 75, H, C.white, 3) + line(255, 0, 255, H, C.white, 3);
+        o += line(135, 0, 135, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(195, 0, 195, H, C.white, 3, '16 24', 'sc-dash');
+        /* Jammed traffic in main lanes */
+        o += g(105, 70, 0, V.car()) + g(105, 150, 0, V.car('2'));
+        o += g(165, 58, 0, V.car('2')) + g(165, 136, 0, V.you());
+        o += g(225, 82, 0, V.car()) + g(225, 162, 0, V.car('2'));
+        /* Ambulance using shoulder */
+        o += '<g class="sc-drift-up">' + g(275, 170, 0, V.amb()) + '</g>';
+        o += pill(275, 224, 'Shoulder');
+        o += pill(38, 136, 'YOU') + leader(58, 136, 148, 136);
+        break;
+      }
+
+      case "fw_plows": {
+        o += rect(0, 0, W, H, '#2A3540');
+        o += rect(75, 0, 10, H, C.gravel) + rect(265, 0, 10, H, C.gravel);
+        o += rect(85, 0, 180, H, '#3A424D');
+        o += line(85, 0, 85, H, C.white, 3) + line(265, 0, 265, H, C.white, 3);
+        o += line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+        /* Staggered snow plows */
+        o += g(115, 58, 0, V.plow()) + g(175, 92, 0, V.plow()) + g(235, 126, 0, V.plow());
+        o += g(175, 196, 0, V.you());
+        if (rev) o += xmark(145, 118) + xmark(205, 150);
+        o += pill(298, 196, 'YOU') + leader(278, 196, 192, 196);
+        break;
+      }
+
+      case "fw_trouble": {
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(65, 0, 10, H, C.gravel);
+        o += rect(75, 0, 180, H, 'url(#asph)');
+        o += rect(255, 0, 44, H, '#3E434B');
+        o += line(75, 0, 75, H, C.white, 3) + line(255, 0, 255, H, C.white, 3);
+        o += line(135, 0, 135, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(195, 0, 195, H, C.white, 3, '16 24', 'sc-dash');
+        o += '<g class="sc-drift-up">' + g(165, 140, 0, V.car()) + g(225, 76, 0, V.car('2')) + '</g>';
+        o += g(277, 132, 0, V.you('l'));
+        o += pill(277, 224, 'Shoulder');
+        o += pill(316, 132, 'YOU');
+        break;
+      }
+
+      case "oneway_amb": {
+        hasMove = true;
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(85, 0, 180, H, 'url(#asph)');
+        o += line(85, 0, 85, H, C.curb, 3) + line(265, 0, 265, H, C.curb, 3);
+        o += line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+        o += dirArrow(115, 24, true) + dirArrow(175, 24, true) + dirArrow(235, 24, true);
+        o += '<g class="sc-drift-up">' + g(175, 192, 0, V.amb()) + '</g>';
+        if (rev) {
+          o += trailPath('M 115 112 Q 102 80 102 58', true);
+          o += '<g class="sc-move" style="--mx:-14px;--my:-50px">' + g(115, 112, 0, V.you('l')) + '</g>';
+        } else {
+          o += g(115, 112, 0, V.you());
+          o += pill(42, 112, 'YOU') + leader(60, 112, 98, 112);
+        }
+        o += pill(175, 224, 'One-way');
+        break;
+      }
+    }
+    return '<svg class="sc-svg' + (rev ? ' sc-post' : ' sc-pre') + '" viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Road diagram"' + (hasMove ? ' data-has-move="1"' : '') + '>' + o + '</svg>';
+  }
+
+  /* ---------- Verticalized Generic Backgrounds (350x240, driving UP) ---------- */
+  function genericBg(name, night) {
+    var vg = night ? C.vergeN : C.verge;
+    var o = defs();
+    switch (name) {
+      case "road2":
+        return o + rect(0, 0, W, H, vg) + rect(105, 0, 10, H, C.gravel) + rect(235, 0, 10, H, C.gravel) +
+          rect(115, 0, 120, H, 'url(#asph)') +
+          line(115, 0, 115, H, C.white, 3) + line(235, 0, 235, H, C.white, 3) +
+          line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+      case "road2s":
+        return o + rect(0, 0, W, H, vg) + rect(105, 0, 10, H, C.gravel) + rect(235, 0, 10, H, C.gravel) +
+          rect(115, 0, 120, H, 'url(#asph)') +
+          line(115, 0, 115, H, C.white, 3) + line(235, 0, 235, H, C.white, 3) +
+          line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
+      case "road4":
+        return o + rect(0, 0, W, H, vg) + rect(45, 0, 10, H, C.gravel) + rect(295, 0, 10, H, C.gravel) +
+          rect(55, 0, 240, H, 'url(#asph)') +
+          line(55, 0, 55, H, C.white, 3) + line(295, 0, 295, H, C.white, 3) +
+          line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3) +
+          line(115, 0, 115, H, C.white, 3, '16 24', 'sc-dash') + line(235, 0, 235, H, C.white, 3, '16 24', 'sc-dash');
+      case "oneway":
+        return o + rect(0, 0, W, H, C.sidewalk) + rect(85, 0, 180, H, 'url(#asph)') +
+          line(85, 0, 85, H, C.curb, 3) + line(265, 0, 265, H, C.curb, 3) +
+          line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash') + line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+      case "tram":
+        return o + rect(0, 0, W, H, C.sidewalk) + rect(55, 0, 240, H, 'url(#asph)') +
+          line(55, 0, 55, H, C.curb, 3) + line(295, 0, 295, H, C.curb, 3) +
+          line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3) +
+          line(115, 0, 115, H, C.white, 3, '16 24', 'sc-dash') + line(235, 0, 235, H, C.white, 3, '16 24', 'sc-dash') +
+          line(141, 0, 141, H, C.rail, 2) + line(149, 0, 149, H, C.rail, 2) +
+          line(201, 0, 201, H, C.rail, 2) + line(209, 0, 209, H, C.rail, 2);
+      case "median":
+        return o + rect(0, 0, W, H, vg) + rect(55, 0, 108, H, 'url(#asph)') + rect(163, 0, 24, H, vg) + rect(187, 0, 108, H, 'url(#asph)') +
+          line(109, 0, 109, H, C.white, 3, '16 24', 'sc-dash') + line(241, 0, 241, H, C.white, 3, '16 24', 'sc-dash');
+      case "freeway":
+        return o + rect(0, 0, W, H, vg) + rect(75, 0, 10, H, C.gravel) + rect(265, 0, 10, H, C.gravel) +
+          rect(85, 0, 180, H, 'url(#asph)') +
+          line(85, 0, 85, H, C.white, 3) + line(265, 0, 265, H, C.white, 3) +
+          line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash') + line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+      case "curb":
+        return o + rect(0, 0, W, H, C.sidewalk) + rect(95, 0, 160, H, 'url(#asph)') +
+          line(95, 0, 95, H, C.curb, 3) + line(255, 0, 255, H, C.curb, 3) +
+          line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+      case "bridge":
+        return o + rect(0, 0, W, H, '#1D3E5E') + rect(0, 180, W, 60, vg) +
+          rect(115, 0, 120, H, 'url(#asph)') +
+          line(113, 0, 113, 180, C.curb, 5) + line(237, 0, 237, 180, C.curb, 5) +
+          line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
+      case "rail":
+        return o + rect(0, 0, W, H, vg) + rect(115, 0, 120, H, 'url(#asph)') +
+          line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash') +
+          rect(0, 68, W, 28, '#4A433B') + line(0, 74, W, 74, C.rail, 3) + line(0, 90, W, 90, C.rail, 3);
+      case "work":
+        return genericBg("road2", night) +
+          '<g fill="#FF6A00" stroke="#F4F5F7" stroke-width="1">' +
+          '<polygon points="196,74 204,74 200,64"/><polygon points="196,104 204,104 200,94"/><polygon points="196,134 204,134 200,124"/>' +
+          '</g>';
+      case "tunnel":
+        return o + rect(0, 0, W, H, '#253240') + rect(115, 0, 120, H, 'url(#asph)') +
+          '<path d="M105 90 Q175 18 245 90 L245 0 L105 0 Z" fill="#181C22"/>' +
+          '<path d="M115 90 Q175 30 235 90 L235 0 L115 0 Z" fill="#0B0D10"/>' +
+          line(175, 90, 175, H, C.yel, 3, '16 24', 'sc-dash');
+      case "inter":
+      case "interx": {
+        var ix = o + rect(0, 0, W, H, C.sidewalk) +
+          rect(115, 0, 120, H, 'url(#asph)') + rect(0, 62, W, 116, 'url(#asph)') +
+          line(115, 0, 115, 62, C.curb, 3) + line(235, 0, 235, 62, C.curb, 3) +
+          line(115, 178, 115, H, C.curb, 3) + line(235, 178, 235, H, C.curb, 3) +
+          line(0, 62, 115, 62, C.curb, 3) + line(235, 62, W, 62, C.curb, 3) +
+          line(0, 178, 115, 178, C.curb, 3) + line(235, 178, W, 178, C.curb, 3) +
+          line(173, 0, 173, 56, C.yel, 3) + line(177, 0, 177, 56, C.yel, 3) +
+          line(173, 184, 173, H, C.yel, 3) + line(177, 184, 177, H, C.yel, 3) +
+          line(0, 118, 108, 118, C.yel, 3) + line(0, 122, 108, 122, C.yel, 3) +
+          line(242, 118, W, 118, C.yel, 3) + line(242, 122, W, 122, C.yel, 3) +
+          line(175, 184, 233, 184, C.white, 5);
+        if (name === "interx") {
+          ix += crosswalk(118, 176, 114, 14, true) + crosswalk(118, 50, 114, 14, true) +
+                crosswalk(100, 66, 14, 108, false) + crosswalk(236, 66, 14, 108, false);
+        }
+        return ix;
+      }
+      case "round":
+        return o + rect(0, 0, W, H, C.sidewalk) +
+          rect(140, 0, 70, H, 'url(#asph)') + rect(0, 85, W, 70, 'url(#asph)') +
+          '<circle cx="175" cy="120" r="76" fill="url(#asph)" stroke="' + C.curb + '" stroke-width="3"/>' +
+          '<circle cx="175" cy="120" r="32" fill="' + C.verge + '" stroke="' + C.curb + '" stroke-width="3"/>';
+      case "lot":
+        return o + rect(0, 0, W, H, C.sidewalk) + rect(85, 0, 180, H, 'url(#asph)') +
+          line(175, 0, 175, H, C.white, 3, '16 24');
+      default:
+        return o + rect(0, 0, W, H, '#15181D');
+    }
+  }
+
+  function weather(mods) {
+    var o = '';
+    if (mods.indexOf('rain') >= 0) {
+      o += '<g stroke="#8BB8FF" stroke-width="1.4" opacity=".45">';
+      for (var i = 15; i < W; i += 28) for (var j = 10; j < H; j += 40) o += line(i, j, i - 6, j + 12, '#8BB8FF', 1.4);
+      o += '</g>';
+    }
+    if (mods.indexOf('snow') >= 0) {
+      o += '<g fill="#F4F5F7" opacity=".65">';
+      for (var s = 18; s < W; s += 30) for (var t = 14; t < H; t += 36) o += '<circle cx="' + ((s + t) % W) + '" cy="' + t + '" r="2.2"/>';
+      o += '</g>';
+    }
+    if (mods.indexOf('fog') >= 0) {
+      o += rect(0, 0, W, H, '#C8D4E3', ' opacity=".22"');
+    }
+    if (mods.indexOf('ice') >= 0) {
+      o += '<ellipse cx="175" cy="120" rx="52" ry="26" fill="#93C5FD" opacity=".22"/>';
+    }
+    return o;
+  }
+
+  /* Icon / stat cards (ic;type;label;sub) — upgraded to Saul dark tokens (NO yellow UI!) */
+  function iconCard(parts, num, rev) {
+    var kind = parts[1] || '', lbl = (parts[2] || '').replace('#', rev && num ? num : '?'), sub = parts[3] || '';
+    var ic = '';
+    switch (kind) {
+      case "hov": ic = '<polygon points="175,46 211,98 175,150 139,98" fill="none" stroke="#4C8DFF" stroke-width="5"/><text x="175" y="106" font-size="22" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">HOV</text>'; break;
+      case "gplate": ic = rect(112, 62, 126, 72, '#15181D', ' rx="10" stroke="#2FBF71" stroke-width="3"') + '<text x="175" y="106" font-size="22" font-weight="800" fill="#2FBF71" text-anchor="middle" font-family="system-ui">GV · EV</text>'; break;
+      case "belt": ic = '<circle cx="175" cy="96" r="44" fill="#1E222A" stroke="#2A2F38" stroke-width="2"/><line x1="145" y1="68" x2="205" y2="124" stroke="#4C8DFF" stroke-width="10" stroke-linecap="round"/><rect x="167" y="88" width="16" height="16" rx="3" fill="#F2F4F7"/>'; break;
+      case "child": ic = '<circle cx="175" cy="76" r="18" fill="#4C8DFF"/><path d="M148 134 Q175 102 202 134" fill="#4C8DFF"/>'; break;
+      case "phone": ic = rect(151, 52, 48, 86, '#1E222A', ' rx="10" stroke="#FF5A5F" stroke-width="3"') + line(140, 62, 210, 128, '#FF5A5F', 4); break;
+      case "bac": ic = '<circle cx="175" cy="96" r="44" fill="#1E222A" stroke="#FF5A5F" stroke-width="3"/><text x="175" y="104" font-size="24" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">0.00</text>'; break;
+      case "pts": ic = '<circle cx="175" cy="96" r="44" fill="#1E222A" stroke="#4C8DFF" stroke-width="3"/><text x="175" y="105" font-size="26" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">PTS</text>'; break;
+      case "clock": ic = '<circle cx="175" cy="96" r="42" fill="#1E222A" stroke="#4C8DFF" stroke-width="3"/><line x1="175" y1="96" x2="175" y2="70" stroke="#F2F4F7" stroke-width="4" stroke-linecap="round"/><line x1="175" y1="96" x2="196" y2="104" stroke="#4C8DFF" stroke-width="4" stroke-linecap="round"/>'; break;
+      default: ic = '<circle cx="175" cy="96" r="40" fill="#1E222A" stroke="#4C8DFF" stroke-width="3"/><text x="175" y="104" font-size="22" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">G1</text>'; break;
+    }
+    var out = rect(0, 0, W, H, '#15181D') + ic;
+    if (lbl) out += '<text x="175" y="186" font-size="20" font-weight="700" fill="#F2F4F7" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif">' + lbl + '</text>';
+    if (sub) out += '<text x="175" y="210" font-size="13" font-weight="600" fill="#A3ABB8" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif">' + sub + '</text>';
+    return '<svg class="sc-svg sc-ic" viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rule graphic">' + out + '</svg>';
+  }
+
+  /* Transform old horizontal 320x160 coordinates to vertical 350x240 driving UP */
+  function mapH(x, y) {
+    /* old x: 0..320 (left->right travel) => new y: 220..20 (bottom->top travel) */
+    /* old y: 0..160 (top=left, bot=right) => new x: 55..295 (left->right) */
+    return [55 + (y / 160) * 240, 224 - (x / 320) * 204];
+  }
+  /* Transform old intersection 320x160 coordinates to 350x240 (already facing UP) */
+  function mapI(x, y) {
+    return [175 + (x - 160) * 1.15, 120 + (y - 80) * 1.45];
+  }
+
+  function render(spec, num, rev) {
+    if (!spec) return '';
+    if (spec.indexOf('v:') === 0) return bespoke(spec.slice(2), rev);
+    var parts = spec.split(';');
+    if (parts[0] === 'ic') return iconCard(parts, num, rev);
+    var bgSpec = parts[0].split('+'), bgName = bgSpec[0], mods = bgSpec.slice(1);
+    var night = mods.indexOf('night') >= 0;
+    var isInter = bgName === 'inter' || bgName === 'interx' || bgName === 'round';
+    var pt = isInter ? mapI : mapH;
+    var o = genericBg(bgName, night);
+    var labelCount = 0;
+
+    for (var i = 1; i < parts.length; i++) {
+      var seg = parts[i];
+      if (!seg) continue;
+      var at = seg.indexOf('@');
+      if (at < 0) continue;
+      var k = seg.slice(0, at), a = seg.slice(at + 1).split(',');
+      if (V[k]) {
+        var p = pt(+a[0], +a[1]);
+        var rawRot = +a[2] || 0;
+        var rot = isInter ? (rawRot + 90) : rawRot;
+        o += g(p[0], p[1], rot, V[k](a[3]));
+        if (k === 'you' && labelCount < 3) {
+          var lx = p[0] + 44 < W - 26 ? p[0] + 44 : p[0] - 44;
+          o += pill(lx, p[1], 'YOU');
+          labelCount++;
+        }
+      } else if (k === 'light') {
+        var lp = pt(+a[0], +a[1]);
+        o += light(lp[0], lp[1], a[2] || 'r');
+      } else if (k === 'stop') {
+        var sp = pt(+a[0], +a[1]);
+        o += stopSign(sp[0], sp[1]);
+      } else if (k === 'hyd') {
+        var hp = pt(+a[0], +a[1]);
+        o += hyd(hp[0], hp[1]);
+      } else if (k === 'x') {
+        if (rev) { var xp = pt(+a[0], +a[1]); o += xmark(xp[0], xp[1]); }
+      } else if (k === 'ok') {
+        if (rev) { var okp = pt(+a[0], +a[1]); o += checkMark(okp[0], okp[1]); }
+      } else if (k === 'go' || k === 'arrow') {
+        /* NEVER show correct-move arrow before answer! Only show dotted #2FBF71 trail after answer */
+        if (rev) {
+          var p1 = pt(+a[0], +a[1]), p2 = pt(+a[2], +a[3]);
+          var d;
+          if (a[5] != null && a[6] != null) {
+            var pc = pt(+a[5], +a[6]);
+            d = 'M ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' Q ' + pc[0].toFixed(1) + ' ' + pc[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+          } else {
+            d = 'M ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+          }
+          o += trailPath(d, true);
+        }
+      } else if (k === 'dist') {
+        var d1 = pt(+a[0], +a[1]), d2 = pt(+a[2], +a[3]);
+        var dlbl = (a[4] || '').replace('#', rev && num ? num : '?');
+        o += distMark(d1[0], d1[1], d2[0], d2[1], dlbl);
+      } else if (k === 't' && labelCount < 3) {
+        var tp = pt(+a[0], +a[1]);
+        var ttxt = (a[2] || '').replace('#', rev && num ? num : '?');
+        if (ttxt) { o += pill(tp[0], tp[1], ttxt); labelCount++; }
+      } else if (k === 'rect') {
+        var r1 = pt(+a[0], +a[1]);
+        o += rect(r1[0] - 18, r1[1] - 10, 36, 20, a[4] || '#2FBF71', ' rx="4" opacity=".6"');
+      }
+    }
+    o += weather(mods);
+    return '<svg class="sc-svg' + (rev ? ' sc-post' : ' sc-pre') + '" viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Road diagram">' + o + '</svg>';
+  }
+
+  function shape(kind, col, sym, sub) {
+    var bg = col || '#4C8DFF';
+    var s = '';
+    if (kind === 'oct') s = '<polygon points="150,48 200,48 235,83 235,133 200,168 150,168 115,133 115,83" fill="' + bg + '" stroke="#F4F5F7" stroke-width="4"/>';
+    else if (kind === 'tri') s = '<polygon points="118,58 232,58 175,166" fill="#F4F5F7" stroke="#DA291C" stroke-width="8" stroke-linejoin="round"/>';
+    else if (kind === 'dia') s = '<polygon points="175,44 238,107 175,170 112,107" fill="' + bg + '" stroke="#0B0D10" stroke-width="3"/>';
+    else s = rect(122, 48, 106, 120, bg, ' rx="10" stroke="#F4F5F7" stroke-width="3"');
+    var out = rect(0, 0, W, H, '#15181D') + s;
+    if (sym) out += '<text x="175" y="116" font-size="22" font-weight="800" fill="#F4F5F7" text-anchor="middle" font-family="system-ui">' + sym + '</text>';
+    if (sub) out += '<text x="175" y="210" font-size="13" font-weight="600" fill="#A3ABB8" text-anchor="middle" font-family="system-ui">' + sub + '</text>';
+    return '<svg class="sc-svg" viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sign shape">' + out + '</svg>';
+  }
+
+  window.G1_SCENE = { render: render, shape: shape };
 })();

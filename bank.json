@@ -272,7 +272,7 @@
   "sprite": null,
   "set": "T15",
   "why": [
-   "The back of your head should be right in front of the middle of the headrest.",
+   "In a rear-end hit, your head snaps backward. Lining up the middle of the headrest right behind your head catches it and prevents whiplash.",
    "At the neck it can't stop your head snapping back.",
    "As low as it goes is below your head, so it cannot protect it.",
    "Shoulder level is too low to protect your head."
@@ -440,7 +440,7 @@
   "sprite": null,
   "set": "T15",
   "why": [
-   "Wear the lap belt low over your hips.",
+   "Your hip bones are strong enough to take the force of a crash, while a belt sitting high over your soft stomach can cause serious internal injury.",
    "Across the stomach can hurt you in a crash.",
    "No. The lap belt goes low over your hips.",
    "No. Wear the lap belt low over your hips."
@@ -636,7 +636,7 @@
   "sprite": null,
   "set": "T16",
   "why": [
-   "Headlights go on from half an hour before sunset to half an hour after sunrise.",
+   "Dawn and dusk light fades fast and makes dark cars hard to spot. Turning headlights on 30 minutes before sunset lets other drivers see you early.",
    "You need them half an hour on each side of the dark too.",
    "No. Headlights go on from half an hour before sunset to half an hour after sunrise.",
    "No. Headlights go on from half an hour before sunset to half an hour after sunrise."
@@ -776,7 +776,7 @@
   "sprite": null,
   "set": "T16",
   "why": [
-   "Check your mirrors every five seconds or so.",
+   "Traffic around you changes every few seconds. Quick mirror checks every five seconds keep you from being surprised by a car in your blind spot.",
    "No. Check your mirrors every five seconds or so.",
    "Checking only when you change lanes misses what is around you.",
    "No. Check your mirrors every five seconds or so."
@@ -804,7 +804,7 @@
   "sprite": null,
   "set": "T16",
   "why": [
-   "Hold the wheel at nine and three o'clock.",
+   "Hands at 9 and 3 give you the best steering control and keep your arms out of the way if the steering-wheel airbag deploys in a crash.",
    "One hand at the top gives poor control.",
    "No. Hold the wheel at nine and three o'clock.",
    "Six and twelve gives poor control."
@@ -1364,7 +1364,7 @@
   "sprite": null,
   "set": "T24",
   "why": [
-   "A sharrow means vehicles and bicycles share the lane.",
+   "Those painted chevrons over a bike (a sharrow) remind drivers and cyclists that the lane is too narrow to split, so both share the full lane.",
    "No. A sharrow means vehicles and bicycles share the lane.",
    "It shows bikes belong there, so bikes are allowed.",
    "No. A sharrow means vehicles and bicycles share the lane."
@@ -1466,7 +1466,7 @@
    "Flash your lights at it and then make your turn",
    "Honk your horn and make your turn"
   ],
-  "trick": "Signal on doesn't mean turning.",
+  "trick": "Many motorcycle turn signals do not shut off by themselves, so make sure the motorcycle is really turning before you turn left in front of it.",
   "official": false,
   "img": null,
   "desc": null,
@@ -1476,10 +1476,10 @@
   "sprite": null,
   "set": "T24",
   "why": [
-   "Make sure the motorcycle is really turning. Its signal may not have turned off.",
-   "No. Make sure the motorcycle is really turning.",
-   "No. Make sure the motorcycle is really turning.",
-   "No. Make sure the motorcycle is really turning."
+   "Motorcycle turn signals often do not shut off by themselves after a turn, so the rider might still be going straight. Wait until you see them slow down and actually turn.",
+   "No. Turning right away is not safe, because the motorcycle's turn signal may have been left on. Make sure it is really turning first.",
+   "No. Flashing your lights does not show whether the motorcycle is really turning. Wait and make sure it is turning before you go.",
+   "No. Honking does not show whether the motorcycle is really turning. Wait and make sure it is turning before you go."
   ],
   "hs": "Sharing the road with other road users > Sharing the road with motorcycles and limited-speed motorcycles"
  },
@@ -2036,7 +2036,7 @@
   "sprite": null,
   "set": "T20",
   "why": [
-   "No stop line? Stop at the crosswalk, marked or not.",
+   "Even when there is no painted white stop line, stopping before the crosswalk keeps your bumper out of the space where people walk.",
    "Past the crosswalk puts you in people's path.",
    "Never stop in the middle of the intersection.",
    "There's a set order: line, crosswalk, sidewalk, edge."
@@ -2120,7 +2120,7 @@
   "sprite": null,
   "set": "T20",
   "why": [
-   "Going down a steep hill, use the same gear you'd use going up it.",
+   "A lower gear uses your engine to hold the car back on a steep downhill so your brakes do not overheat and fade.",
    "Neutral gives you no engine braking.",
    "Top gear gives too little engine braking.",
    "Riding the brakes can overheat them. Use a low gear."
@@ -2484,7 +2484,7 @@
   "sprite": null,
   "set": "T21",
   "why": [
-   "Wait until pedestrians have fully crossed and are on the sidewalk.",
+   "Starting to roll while someone is still in the crosswalk puts them in danger if they trip or step back. Wait until they are safely on the sidewalk.",
    "No. Wait until pedestrians have fully crossed and are on the sidewalk.",
    "No. Wait until pedestrians have fully crossed and are on the sidewalk.",
    "Lights stopping isn't the signal. People off the road is."
@@ -2512,7 +2512,7 @@
   "sprite": null,
   "set": "T18",
   "why": [
-   "Finish braking before you turn the wheel.",
+   "Braking while turning can make your tires lose grip and skid. Slow down in a straight line first, then steer smoothly through the turn.",
    "Braking while turning can make you lose control.",
    "No. Finish braking before you turn the wheel.",
    "No. Finish braking before you turn the wheel."
@@ -2736,7 +2736,7 @@
   "sprite": null,
   "set": "T19",
   "why": [
-   "In a roundabout, go counter-clockwise, keeping right of the central island.",
+   "Everyone circles counter-clockwise around the centre island so traffic flows one way and head-on crashes cannot happen.",
    "No. In a roundabout, go counter-clockwise, keeping right of the central island.",
    "No. In a roundabout, go counter-clockwise, keeping right of the central island.",
    "Never drive over the central island."
@@ -2764,7 +2764,7 @@
   "sprite": null,
   "set": "T19",
   "why": [
-   "Traffic already in the roundabout has the right-of-way.",
+   "Cars already inside the roundabout have nowhere to stop safely, so waiting for a gap keeps the circle from locking up.",
    "No. Traffic already in the roundabout has the right-of-way.",
    "Traffic in the roundabout comes from your left. You yield to it.",
    "No. Traffic already in the roundabout has the right-of-way."
@@ -2820,7 +2820,7 @@
   "sprite": null,
   "set": "T19",
   "why": [
-   "Missed your exit? Keep going around until you reach it again.",
+   "Stopping or reversing in a roundabout causes rear-end crashes. Taking one extra lap around the circle takes seconds and keeps everyone safe.",
    "Never stop or back up in a roundabout.",
    "Cutting across lanes is dangerous. Go around again.",
    "Rushing a lane change to exit is dangerous."
@@ -2848,7 +2848,7 @@
   "sprite": null,
   "set": "T19",
   "why": [
-   "Don't stop in a roundabout. Exit, go past the traffic island, then pull over.",
+   "Stopping inside a roundabout blocks the whole circle. Exit first and clear the island before pulling over for an emergency vehicle.",
    "Stopping in the roundabout blocks the way.",
    "Never drive onto the central island.",
    "No. Leave the roundabout at your exit, go past the traffic island, then pull over."
@@ -3100,7 +3100,7 @@
   "sprite": null,
   "set": "T22",
   "why": [
-   "Don't change lanes in or near an intersection.",
+   "Drivers turning into or out of an intersection expect you to stay in your lane. Changing lanes there puts you right in their path.",
    "A straight road is fine if it's safe.",
    "You change lanes on freeways all the time, when safe.",
    "Light traffic is a good time to change lanes safely."
@@ -3240,7 +3240,7 @@
   "sprite": null,
   "set": "T22",
   "why": [
-   "Only to pass a car turning left, and only on a paved shoulder.",
+   "Gravel shoulders are loose and can pull your car into the ditch. Only use a paved shoulder, and only to get around a car waiting to turn left.",
    "No. Only to pass a car turning left, and only on a paved shoulder.",
    "Paved alone isn't enough. It must be to pass a left-turner.",
    "It is allowed in that one case."
@@ -3286,7 +3286,7 @@
    "A school bus that is loading",
    "A cyclist riding in the same lane"
   ],
-  "trick": "You may pass on the right to overtake a streetcar or a left-turning vehicle.",
+  "trick": "You may pass on the right to overtake a streetcar or a vehicle turning left.",
   "official": false,
   "img": null,
   "desc": null,
@@ -3296,7 +3296,7 @@
   "sprite": null,
   "set": "T22",
   "why": [
-   "A streetcar or a left-turning vehicle. You may pass on the right to overtake a streetcar or a vehicle turning left.",
+   "Streetcars run on tracks in the middle and left-turning cars block the left lane, so the right lane is the safe open path to get around them.",
    "No. You may pass on the right when overtaking a streetcar or a left-turning vehicle.",
    "Never pass a stopped school bus with red lights flashing.",
    "Change lanes to pass a cyclist."
@@ -3324,7 +3324,7 @@
   "sprite": null,
   "set": "T22",
   "why": [
-   "To pass a cyclist, change lanes.",
+   "Giving a cyclist a full lane keeps them safe from your mirror and wind blast if they swerve around a pothole or grate.",
    "No. To pass a cyclist, change lanes.",
    "Honking can startle them. Change lanes.",
    "Tailgating is unsafe. Pass properly."
@@ -3370,7 +3370,7 @@
    "Either side",
    "You may never pass a streetcar"
   ],
-  "trick": "On a two-way road, pass a streetcar on the right.",
+  "trick": "Streetcar tracks are in the middle lane, so you pass in the curb lane on its right. Passing on the left puts you in oncoming traffic.",
   "official": false,
   "img": null,
   "desc": null,
@@ -3380,10 +3380,10 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "On a two-way road, pass a streetcar on the right.",
-   "The left is the oncoming side.",
-   "Only the right on a two-way road.",
-   "You may pass on the right."
+   "On a two-way street, the lane to the left of the streetcar has oncoming traffic heading straight at you. Pass on the right in the curb lane instead.",
+   "No. On a two-way road, passing a streetcar on the left puts you in oncoming traffic. Pass on the right.",
+   "No. On a two-way road, you may pass a streetcar only on the right, not on either side.",
+   "No. You may pass a streetcar, but on a two-way road only on the right."
   ],
   "hs": "Changing positions > Changing lanes"
  },
@@ -3398,7 +3398,7 @@
    "5 metres",
    "20 metres"
   ],
-  "trick": "Stay at least 2 metres behind the doors of a stopped streetcar.",
+  "trick": "With no safety island, stop at least 2 metres behind the rear doors of a stopped streetcar.",
   "official": false,
   "img": null,
   "desc": null,
@@ -3436,7 +3436,7 @@
   "sprite": null,
   "set": "T22",
   "why": [
-   "Where trucks can't use the far left lane, move right as soon as you can to let a truck pass.",
+   "Big trucks are barred from the far left lane on many three-lane highways, so moving right opens up the middle lane for them to pass safely.",
    "Speeding up blocks the truck.",
    "Staying put blocks the truck.",
    "No. Where trucks can't use the far left lane, move right as soon as you can to let a truck pass."
@@ -3856,7 +3856,7 @@
   "sprite": null,
   "set": "T27",
   "why": [
-   "Once stopped, turn off your signal and turn on your hazard lights.",
+   "A turn signal tells drivers you are about to move, while hazard lights warn everyone that your car is stopped on the roadside.",
    "A signal left on says you're about to move.",
    "No. Once stopped, turn off your signal and turn on your hazard lights.",
    "Your hazard lights should be on."
@@ -3912,7 +3912,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "Freeway HOV lanes are for passenger vehicles with at least two people.",
+   "HOV stands for High Occupancy Vehicle (carpool lane). It rewards cars carrying two or more people with a faster lane to cut traffic jams.",
    "No. Freeway HOV lanes are for passenger vehicles with at least two people.",
    "No. Freeway HOV lanes are for passenger vehicles with at least two people.",
    "No. Freeway HOV lanes are for passenger vehicles with at least two people."
@@ -3940,7 +3940,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "In the acceleration lane, signal, speed up to match freeway traffic, and merge smoothly.",
+   "Freeway traffic moves fast, so using the ramp to match their speed lets you slip into a gap smoothly without forcing cars to slam on their brakes.",
    "Stopping in the lane is dangerous. Match speed.",
    "Going slowly makes merging hard.",
    "Merge only once you match traffic speed."
@@ -3968,7 +3968,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "On a freeway, look 15 to 20 seconds ahead.",
+   "At highway speeds you cover huge ground every second. Looking 15 to 20 seconds ahead lets you spot brake lights and hazards early.",
    "No. On a freeway, look 15 to 20 seconds ahead.",
    "No. On a freeway, look 15 to 20 seconds ahead.",
    "No. On a freeway, look 15 to 20 seconds ahead."
@@ -4052,7 +4052,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "Missed your exit? Take the next one.",
+   "Slamming on the brakes or backing up on a freeway causes deadly crashes. Just keep going and take the next exit to loop back.",
    "Backing up on a freeway is illegal and dangerous.",
    "No. If you miss your exit, take the next one. Never cross the median.",
    "Never stop on a freeway to wait."
@@ -4080,7 +4080,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "The far left lane is for passing. Don't stay in it.",
+   "Faster cars use the far left lane to get around slower traffic. If you stay there, drivers have to weave around you on the right, which causes crashes.",
    "No. The far left lane is for passing.",
    "No. The far left lane is for passing.",
    "No. The far left lane is for passing."
@@ -4108,7 +4108,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "Provincial highway HOV lanes are in effect 24 hours a day, 7 days a week.",
+   "Provincial highway carpool lanes stay active 24/7 so drivers never have to guess the hours and rules stay simple at every speed.",
    "No. Provincial highway HOV lanes are in effect 24 hours a day, 7 days a week.",
    "No. Provincial highway HOV lanes are in effect 24 hours a day, 7 days a week.",
    "No. Provincial highway HOV lanes are in effect 24 hours a day, 7 days a week."
@@ -4136,7 +4136,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "Large trucks may never use HOV lanes.",
+   "Large trucks are wide, heavy, and slow to speed up, so keeping them out of the fast carpool lane keeps traffic moving smoothly and safely.",
    "No. Large trucks may never use HOV lanes.",
    "No. Large trucks may never use HOV lanes.",
    "Licensed taxis may use HOV lanes."
@@ -4164,10 +4164,10 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "Crossing the striped buffer is illegal and unsafe.",
-   "No. Crossing the striped buffer is illegal and unsafe.",
-   "No. Crossing the striped buffer is illegal and unsafe.",
-   "No. Crossing the striped buffer is illegal and unsafe."
+   "Treat that striped strip like a painted wall. Carpool cars move faster than regular traffic, so wait for the dashed opening to exit.",
+   "Even in slow traffic, crossing the striped buffer is illegal.",
+   "Signalling does not make it legal to cross a striped buffer.",
+   "Green-plate cars still must wait for the dashed opening to exit."
   ],
   "hs": "Freeway driving > High Occupancy Vehicle ( HOV ) Lane"
  },
@@ -4192,7 +4192,7 @@
   "sprite": null,
   "set": "T23",
   "why": [
-   "A green-plate eligible electric vehicle may use HOV lanes with any number of people.",
+   "Ontario lets green-plate electric vehicles use carpool lanes even with one driver to encourage low-emission driving.",
    "No. A green-plate eligible electric vehicle may use HOV lanes with any number of people.",
    "No. A green-plate eligible electric vehicle may use HOV lanes with any number of people.",
    "No. A green-plate eligible electric vehicle may use HOV lanes with any number of people."
@@ -4248,7 +4248,7 @@
   "sprite": null,
   "set": "T31",
   "why": [
-   "If followed, drive to a police station or busy place, never home.",
+   "Driving straight home shows a follower where you live. Heading to a police station or busy public spot gets you immediate safety and witnesses.",
    "Going home shows them where you live.",
    "Stopping to talk can be dangerous.",
    "Speeding is dangerous and illegal."
@@ -4276,7 +4276,7 @@
   "sprite": null,
   "set": "T31",
   "why": [
-   "Feel threatened? Stay in, lock the doors and call police.",
+   "A locked car is a strong metal shell between you and danger. Staying inside with doors locked keeps you safe while police are on the way.",
    "Getting out can be dangerous.",
    "Chasing them puts you at risk.",
    "Opening the window gives them access."
@@ -4444,7 +4444,7 @@
   "sprite": null,
   "set": "T25",
   "why": [
-   "Slow down and sound your horn. Don't swerve.",
+   "Swerving at speed can roll your car or send you into oncoming traffic. Slowing down and honking gives the animal time to clear the road.",
    "Swerving at speed can cause a worse crash.",
    "Keeping your speed is unsafe. Slow down.",
    "No. Slow down and sound your horn."
@@ -4612,7 +4612,7 @@
   "sprite": null,
   "set": "T31",
   "why": [
-   "Hands-free phone use, like an earpiece or Bluetooth, is allowed.",
+   "Holding a phone takes your eyes and hands off driving. Hands-free Bluetooth keeps your hands on the wheel and eyes on the road.",
    "No. Hands-free phone use, like an earpiece or Bluetooth, is allowed.",
    "No. Hands-free phone use, like an earpiece or Bluetooth, is allowed.",
    "No. Hands-free phone use, like an earpiece or Bluetooth, is allowed."
@@ -4752,7 +4752,7 @@
   "sprite": null,
   "set": "T26",
   "why": [
-   "On a multi-lane one-way road or divided highway, move to the nearest curb or edge and stop.",
+   "Pulling to whichever curb is closest clears the lane fastest so the ambulance or fire truck does not have to wait for you to cross multiple lanes.",
    "Crossing all lanes to the right is unsafe. Use the nearest edge.",
    "The middle lane blocks the way.",
    "No. On a multi-lane one-way road or divided highway, move to the nearest curb or edge and stop."
@@ -4780,7 +4780,7 @@
   "sprite": null,
   "set": "T26",
   "why": [
-   "Don't turn. Go straight through when safe, then pull right and stop.",
+   "Making a left turn in front of an approaching emergency vehicle blocks its path. Clear the intersection straight ahead, then pull right and stop.",
    "Turning can put you in its path.",
    "Stopping in the intersection blocks it.",
    "Backing up in an intersection is dangerous."
@@ -4948,7 +4948,7 @@
   "sprite": null,
   "set": "T26",
   "why": [
-   "Emergency vehicles use the shoulder when lanes are blocked. Keep it clear.",
+   "When highway lanes are jammed after a crash, ambulances and fire trucks use the shoulder to reach people fast. Blocking it delays help.",
    "No. The shoulder is the lane that emergency vehicles use when lanes are blocked.",
    "No. The shoulder is the lane that emergency vehicles use when lanes are blocked.",
    "No. The shoulder is the lane that emergency vehicles use when lanes are blocked, not a passing lane."
@@ -5004,7 +5004,7 @@
   "sprite": null,
   "set": "T28",
   "why": [
-   "Look up, past the glare and slightly right of the oncoming lights.",
+   "Staring into bright oncoming headlights temporarily blinds you. Glancing slightly down and to the right edge line keeps you in your lane.",
    "Staring at the lights blinds you.",
    "No. Look up, past the glare and slightly right of the oncoming lights.",
    "No. Look up, past the glare and slightly right of the oncoming lights."
@@ -5228,7 +5228,7 @@
   "sprite": null,
   "set": "T28",
   "why": [
-   "After deep water, test your brakes to dry them.",
+   "Water coats your brake pads and rotors so they grip poorly. Lightly tapping the brakes heats them up and dries them before you need a hard stop.",
    "No. After deep water, test your brakes to dry them.",
    "No. After deep water, test your brakes to dry them.",
    "No. After deep water, test your brakes to dry them."
@@ -5424,7 +5424,7 @@
   "sprite": null,
   "set": "T29",
   "why": [
-   "Shaded areas, bridges and overpasses freeze first.",
+   "Cold air blows both over and under bridges and overpasses, and shade blocks the sun, so ice forms there long before the rest of the road freezes.",
    "No. Shaded areas, bridges and overpasses freeze first.",
    "No. Shaded areas, bridges and overpasses freeze first.",
    "Bridges and shady spots freeze first."
@@ -5508,7 +5508,7 @@
   "sprite": null,
   "set": "T29",
   "why": [
-   "Snow plows show flashing blue lights.",
+   "Flashing blue lights mark snow plows and salt trucks so you can spot them early in blowing snow and give them plenty of room to work.",
    "No. Snow plows show flashing blue lights.",
    "No. Snow plows show flashing blue lights.",
    "No. Snow plows show flashing blue lights."
@@ -5536,7 +5536,7 @@
   "sprite": null,
   "set": "T29",
   "why": [
-   "Never try to pass between snow plows.",
+   "Snow plows push heavy walls of snow and slush to the side and throw up blinding spray, so squeezing between them can spin your car out.",
    "Passing between plows is never allowed.",
    "Never pass a plow on the shoulder.",
    "No. Never try to pass between snow plows."
@@ -5676,7 +5676,7 @@
   "sprite": null,
   "set": "T30",
   "why": [
-   "On a freeway, wait for help in your vehicle with the doors locked.",
+   "Freeway cars fly past at 100 km/h or more, so stepping out onto the shoulder is super dangerous. Stay belted inside with doors locked until help arrives.",
    "Standing by the car near traffic is dangerous.",
    "Walking on a freeway is dangerous.",
    "Standing behind the car is dangerous."
@@ -6012,7 +6012,7 @@
   "sprite": null,
   "set": "T13",
   "why": [
-   "Carry your licence whenever you drive.",
+   "Police need to verify you are licensed and check any restrictions like G1 rules whenever you are stopped, so your licence must always be with you.",
    "No. Carry your licence whenever you drive.",
    "No. Carry your licence whenever you drive.",
    "No. Carry your licence whenever you drive."
@@ -6320,7 +6320,7 @@
   "sprite": null,
   "set": "T32",
   "why": [
-   "Speeding by 50 km/h or more is six points.",
+   "Going 50 km/h or more over the limit dramatically cuts your reaction time and makes crashes far deadlier, so Ontario hits it with six demerit points.",
    "Three is for 16 to 29 over.",
    "Four is for 30 to 49 over.",
    "No. Driving 50 km/h or more over the limit brings six demerit points, not seven."
@@ -6348,7 +6348,7 @@
   "sprite": null,
   "set": "T32",
   "why": [
-   "Speeding by 30 to 49 km/h is four points.",
+   "Speeding 30 to 49 km/h over the limit leaves much less room to stop for surprises, carrying a heavy four-demerit-point penalty.",
    "No. Driving 30 to 49 km/h over the limit brings four demerit points, not two.",
    "Three is for 16 to 29 over.",
    "Six is for 50 or more over."
@@ -6376,7 +6376,7 @@
   "sprite": null,
   "set": "T32",
   "why": [
-   "Speeding by 16 to 29 km/h is three points.",
+   "Even 16 to 29 km/h over the limit raises crash risk enough to earn three demerit points on your driving record.",
    "No. Driving 16 to 29 km/h over the limit brings three demerit points, not two.",
    "Four is for 30 to 49 over.",
    "No. Speeding by 16 to 29 km/h is three points."
@@ -6404,7 +6404,7 @@
   "sprite": null,
   "set": "T32",
   "why": [
-   "Following too closely is four points.",
+   "Tailgating leaves you zero time to stop if the car ahead brakes hard, so Ontario penalizes following too closely with four demerit points.",
    "No. Following too closely brings four demerit points, not two.",
    "No. Following too closely brings four demerit points, not three.",
    "No. Following too closely brings four demerit points, not six."
@@ -6460,7 +6460,7 @@
   "sprite": null,
   "set": "T32",
   "why": [
-   "Careless driving is six points.",
+   "Careless driving means driving without due care for others on the road, which puts everyone at risk and carries six demerit points.",
    "No. Careless driving brings six demerit points, not three.",
    "No. Careless driving brings six demerit points, not four.",
    "Seven is for leaving the scene. Careless is six."
@@ -6572,7 +6572,7 @@
   "sprite": null,
   "set": "T35",
   "why": [
-   "A G1 driver's BAC must be zero.",
+   "New drivers are still building road judgment, so even a tiny amount of alcohol hurts reaction time. G1 drivers must have zero alcohol in their blood.",
    "No. A G1 driver's BAC must be zero.",
    "No. A G1 driver's BAC must be zero.",
    "No. A G1 driver's BAC must be zero."
@@ -6656,7 +6656,7 @@
   "sprite": null,
   "set": "T35",
   "why": [
-   "The warn range is a BAC of .05 to .08.",
+   "Between .05 and .08 BAC your judgment and reflexes are already slowed down, so Ontario's warn range triggers immediate roadside penalties.",
    "The warn range is .05 to .08.",
    "Over .08 is past the warn range.",
    "Over .10 is well past the warn range."
@@ -7188,7 +7188,7 @@
   "sprite": null,
   "set": "T14",
   "why": [
-   "A G1 rule: every person in the vehicle must have a working seatbelt.",
+   "Seatbelts save lives in a crash, so Ontario requires every single person riding with a G1 driver to have their own working seatbelt.",
    "A G1 driver may never drive alone.",
    "No. A G1 rule is that every person in the vehicle must have a working seatbelt.",
    "A G1 driver's BAC must be zero."
@@ -7300,7 +7300,7 @@
   "sprite": null,
   "set": "T14",
   "why": [
-   "A G2 driver's BAC must be zero.",
+   "G2 drivers are still novice drivers building experience, so Ontario keeps a strict zero-alcohol rule until you earn a full G licence.",
    "No. A G2 driver's BAC must be zero.",
    "No. A G2 driver's BAC must be zero.",
    "No. A G2 driver's BAC must be zero."
@@ -7356,7 +7356,7 @@
   "sprite": null,
   "set": "T14",
   "why": [
-   "No driving aids are allowed on a road test.",
+   "The examiner needs to see that you can steer, park, and judge space yourself without relying on cameras or automated driving aids.",
    "None of them are allowed.",
    "No. No driving aids, including the back-up camera, are allowed on a road test.",
    "No. No driving aids, including cruise control, are allowed on a road test."
@@ -7468,7 +7468,7 @@
   "sprite": null,
   "set": "T14",
   "why": [
-   "Insurance is required for every registered vehicle in Ontario.",
+   "Auto insurance pays for injuries and property damage if a crash happens, so Ontario law requires valid coverage on every registered vehicle.",
    "No. Insurance is required by law on every registered vehicle.",
    "Every registered vehicle needs it.",
    "Every registered vehicle needs it."
@@ -7552,7 +7552,7 @@
   "sprite": null,
   "set": "T34",
   "why": [
-   "No one may ride in a trailer being towed.",
+   "Trailers have no seatbelts, airbags, or crash protection and can sway or detach, so nobody is ever allowed to ride inside one.",
    "No. No one may ride in a trailer being towed.",
    "No. No one may ride in a trailer being towed.",
    "No. No one may ride in a trailer being towed."
@@ -8172,7 +8172,7 @@
   ],
   "set": "T02",
   "why": [
-   "This means no right turn on a red light.",
+   "A red circle with a slash means forbidden. Here it bans right turns on a red light because cross traffic or pedestrians make it unsafe.",
    "The red light on it means only on red.",
    "No. This sign means no right turn on a red light.",
    "No. This sign means no right turn on a red light."
@@ -8204,7 +8204,7 @@
   ],
   "set": "T02",
   "why": [
-   "No left turns during the times shown.",
+   "Left turns across busy rush-hour traffic cause jams and crashes, so this sign bans left turns only during the posted hours.",
    "No. This sign means do not turn left during the times shown.",
    "Times on the sign mean only then.",
    "No. This sign means do not turn left during the times shown."
@@ -8332,7 +8332,7 @@
   ],
   "set": "T03",
   "why": [
-   "Keep to the right of the traffic island.",
+   "An arrow curving right around a divider tells you to pass on the right side of the traffic island so you stay out of oncoming lanes.",
    "No. This sign means keep right of the traffic island.",
    "No. This sign means keep right of the island.",
    "The arrow shows one side only."
@@ -8396,7 +8396,7 @@
   ],
   "set": "T03",
   "why": [
-   "A slash over two cars means no passing.",
+   "Two cars under a red slash mean the road ahead has hills, curves, or short sightlines where passing is not safe.",
    "No. This sign means do not pass on this road.",
    "No. This sign means do not pass on this road.",
    "No. A slash over two cars means do not pass on this road."
@@ -8812,7 +8812,7 @@
   ],
   "set": "T04",
   "why": [
-   "Yield to a bus pulling out of a stop once it signals.",
+   "Ontario law requires you to yield to a transit bus signalling to pull back into traffic from a bus bay so transit stays safe and on schedule.",
    "You yield to the bus.",
    "No. This sign means yield to a bus that is pulling out.",
    "No. This sign on the back of a bus means yield to the bus when it pulls out."
@@ -8844,7 +8844,7 @@
   ],
   "set": "T04",
   "why": [
-   "The road forks to the right.",
+   "A yellow diamond warns you of road shape ahead. Here the road splits to the right so you can pick your lane early.",
    "No. This sign shows the road forks, with one branch going to the right.",
    "Keep right shows an island.",
    "No. This sign means the road forks to the right."
@@ -9228,7 +9228,7 @@
   ],
   "set": "T06",
   "why": [
-   "An L-shaped arrow means a sharp bend or turn ahead.",
+   "A sharp bent arrow on a yellow warning diamond tells you a tight curve is coming up, so slow down before entering it.",
    "A slight curve shows a smooth arrow.",
    "Turn rules are white regulatory signs.",
    "No. This sign means there is a sharp bend or turn ahead."
@@ -9356,7 +9356,7 @@
   ],
   "set": "T06",
   "why": [
-   "Paved surface ends ahead.",
+   "Smooth asphalt is about to turn into loose gravel, where tires have less grip and stopping takes longer, so ease off the gas.",
    "No. This sign means the paved surface ends ahead.",
    "No. This sign means the paved surface ends ahead.",
    "No. This sign means the paved surface ends ahead."
@@ -9644,7 +9644,7 @@
   ],
   "set": "T07",
   "why": [
-   "A traffic light symbol means traffic lights ahead. Slow down.",
+   "This warning sign appears where traffic lights are hidden around a bend or hill so you are ready to stop in time.",
    "No. This sign means traffic lights are ahead, so slow down.",
    "No. This sign means traffic lights are ahead, so slow down.",
    "Pedestrian signals show a person."
@@ -9836,7 +9836,7 @@
   ],
   "set": "T07",
   "why": [
-   "A bumpy line means a bump or uneven pavement ahead. Slow down.",
+   "A bumpy road ahead can jolt your steering and suspension if you hit it fast, so slow down to stay in control.",
    "A steep hill shows a truck on a slope.",
    "No. This sign means there is a bump or uneven pavement ahead, so slow down.",
    "No. This sign means there is a bump or uneven pavement ahead, so slow down."
@@ -9932,7 +9932,7 @@
   ],
   "set": "T08",
   "why": [
-   "Deer regularly cross this road. Watch for animals.",
+   "Deer cross frequently in this stretch, especially at dawn and dusk. Slowing down and scanning the shoulders helps you avoid a hit.",
    "No. This sign means deer regularly cross this road.",
    "No. This sign means deer regularly cross this road.",
    "No. This sign means deer regularly cross this road."
@@ -9996,7 +9996,7 @@
   ],
   "set": "T08",
   "why": [
-   "A yellow speed sign at a ramp is the maximum safe speed for the ramp.",
+   "Exit ramps curve tightly after highway speeds. The yellow speed tab shows the fastest safe speed to take that curve without skidding.",
    "No. This sign gives the maximum safe speed on the ramp.",
    "No. This sign gives the maximum safe speed on the ramp.",
    "No. This sign gives the maximum safe speed on the ramp."
@@ -10252,7 +10252,7 @@
   ],
   "set": "T09",
   "why": [
-   "Orange means temporary. Construction work is one kilometre ahead.",
+   "Orange signs always mean temporary construction. This one gives you 1 km notice to slow down and watch for lane closures.",
    "No. This sign means there is construction work one kilometre ahead.",
    "Detour signs show a wavy arrow.",
    "No. This sign means there is construction work one kilometre ahead."
@@ -10284,7 +10284,7 @@
   ],
   "set": "T09",
   "why": [
-   "A person digging means road work ahead.",
+   "Workers and equipment are right on or beside the road ahead, so slow down, stay alert, and expect sudden stops.",
    "A survey crew shows a tripod.",
    "No. This sign means there is road work ahead.",
    "No. This sign means there is road work ahead."
@@ -10316,7 +10316,7 @@
   ],
   "set": "T09",
   "why": [
-   "A person at a tripod means a survey crew ahead.",
+   "A survey crew is standing near live lanes taking measurements, so slow down and give them extra space.",
    "No. This sign means a survey crew is working on the road ahead.",
    "No. A person at a tripod means a survey crew is working ahead.",
    "No. This sign means a survey crew is working on the road ahead."
@@ -10444,7 +10444,7 @@
   ],
   "set": "T09",
   "why": [
-   "Follow the direction of the flashing arrow.",
+   "A flashing arrow board directs traffic away from a closed lane or hazard ahead, so merge smoothly in the direction it points.",
    "No. This sign means follow the flashing arrow.",
    "No. This sign means follow the flashing arrow.",
    "No. A flashing arrow means follow the direction of the arrow."
@@ -11084,7 +11084,7 @@
   ],
   "set": "T10",
   "why": [
-   "A D on a striped banner marks an oversize load.",
+   "An oversize-load banner warns you the truck is extra wide or long, so give it plenty of space when passing or meeting it.",
    "No. A D on a striped banner marks an oversize load.",
    "No. A D on a striped banner marks an oversize load.",
    "No. A D on a striped banner marks an oversize load."
@@ -11116,7 +11116,7 @@
   ],
   "set": "T10",
   "why": [
-   "Slow-moving vehicle, travelling at 40 km/h or less.",
+   "That orange triangle marks farm gear or vehicles going 40 km/h or less, so you close in on them much faster than normal cars.",
    "Yield signs are upside-down and white with red.",
    "It marks slow vehicles in general.",
    "Emergency vehicles use lights and sirens."
@@ -11436,7 +11436,7 @@
   ],
   "set": "T11",
   "why": [
-   "You may turn left from the left-turn lane. Oncoming left-turners may turn too.",
+   "A green left arrow gives you a protected turn, and oncoming left-turners may have one too, so stay in your own turning lane.",
    "No. You may turn left from the left-turn lane.",
    "The arrow lets you turn left now.",
    "No. You may turn left from the left-turn lane."
@@ -11628,7 +11628,7 @@
   ],
   "set": "T11",
   "why": [
-   "A flashing yellow means go with caution.",
+   "A flashing yellow light warns of a busy or tricky intersection ahead, so slow down, scan both ways, and proceed with care.",
    "Flashing red means stop. Yellow means caution.",
    "No. A flashing yellow light means drive with caution through the intersection.",
    "No. A flashing yellow means go with caution."
@@ -12140,7 +12140,7 @@
   ],
   "set": "T05",
   "why": [
-   "No Stopping: never stop, not even for a moment.",
+   "No Stopping is the strictest parking sign: you cannot stop even for a second to drop someone off, because it blocks traffic or sightlines.",
    "No. No Stopping means never stop, not even for a moment.",
    "No. No Stopping means never stop, not even for a moment.",
    "No. No Stopping means never stop, not even for a moment."
@@ -12460,7 +12460,7 @@
   "sprite": null,
   "set": "T01",
   "why": [
-   "A green circle means you may or must do the activity shown.",
+   "Unlike a red slash that bans an action, a green circle shows what you are allowed or required to do in that lane or spot.",
    "No. A green circle means you may or must do the activity shown.",
    "No. A green circle means you may or must do the activity shown.",
    "No. A green circle means you may or must do the activity shown."
@@ -12544,7 +12544,7 @@
   "sprite": null,
   "set": "T01",
   "why": [
-   "A stop sign has eight sides.",
+   "A stop sign's unique eight-sided (octagon) shape lets you recognize it instantly even from behind or when covered in snow.",
    "Five sides is a school zone.",
    "No. A stop sign has eight sides.",
    "No. A stop sign has eight sides."
@@ -13178,7 +13178,7 @@
   "sprite": null,
   "set": "T31",
   "why": [
-   "Intentionally cutting off another vehicle as aggressive driving.",
+   "Deliberately cutting another driver off can cause a high-speed crash and counts as aggressive driving.",
    "Driving the limit in the right lane is normal.",
    "No. Intentionally cutting off another vehicle counts as aggressive driving.",
    "No. Intentionally cutting off another vehicle counts as aggressive driving."
@@ -13671,7 +13671,7 @@
   "sprite": null,
   "set": "T28",
   "why": [
-   "Use fog lights in addition to your low beams.",
+   "Fog lights shine low under the mist, while low beams light the road ahead without bouncing glare back into your eyes like high beams do.",
    "No. Use fog lights in addition to your low beams.",
    "High beams reflect off the fog and make it worse.",
    "Use them while driving in the fog."

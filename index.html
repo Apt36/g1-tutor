@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>G1 Tutor</title>
 <meta name="description" content="Ontario G1 knowledge test tutor and mock test, built on the official MTO handbook.">
-<meta name="theme-color" content="#ffcc00">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B0D10">
+<meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="G1 Tutor">
@@ -17,7 +17,7 @@
 <script>
 /* Version check: if this page is older than the site, reload once from the network with a new URL (skips every cache). */
 (function () {
-  window.G1_VERSION = "v34";
+  window.G1_VERSION = "v35";
   try {
     if (navigator.onLine === false || !window.fetch) return;
     var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
@@ -31,7 +31,7 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="app.css?v=34">
+<link rel="stylesheet" href="app.css?v=35">
 </head>
 <body class="game">
 <header class="top">
@@ -40,18 +40,18 @@
   <nav class="tabs"><button type="button" data-nav="progress" aria-label="Progress and settings">&#9776;</button></nav>
 </header>
 <main id="app" aria-live="polite"><p class="muted pad">Loading...</p></main>
-<footer class="foot">G1 Tutor <span id="ver">v31</span></footer>
+<footer class="foot">G1 Tutor <span id="ver">v35</span></footer>
 <div id="toast" role="status"></div>
 <div id="fx" role="status" aria-live="polite"></div>
-<script src="img-1.js?v=34"></script>
-<script src="img-2.js?v=34"></script>
-<script src="img-3.js?v=34"></script>
-<script src="img-4.js?v=34"></script>
-<script src="scenes.js?v=34"></script>
-<script src="extra.js?v=34"></script>
-<script src="fig.js?v=34"></script>
-<script src="photo.js?v=34"></script>
-<script src="anim.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="img-1.js?v=35"></script>
+<script src="img-2.js?v=35"></script>
+<script src="img-3.js?v=35"></script>
+<script src="img-4.js?v=35"></script>
+<script src="scenes.js?v=35"></script>
+<script src="extra.js?v=35"></script>
+<script src="fig.js?v=35"></script>
+<script src="photo.js?v=35"></script>
+<script src="anim.js?v=35"></script>
+<script src="app.js?v=35"></script>
 </body>
 </html>
