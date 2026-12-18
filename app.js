@@ -275,8 +275,10 @@
     w = String(w == null ? "" : w).trim();
     if (!w) return "";
     if (/^No\.\s+The right answer is\b/i.test(w)) return "";
-    var main = String((q && q.why && q.why[0]) || "").trim(), core = main.replace(/[.!?]+$/, "");
-    if (core.length >= 12 && w.toLowerCase().indexOf(core.toLowerCase()) >= 0) return "";
+    var main = String((q && q.why && q.why[0]) || "").trim(), core = main.replace(/[.!?]+$/, "").toLowerCase();
+    var wCore = w.replace(/^No[.,!\s]+/i, "").replace(/[.!?]+$/, "").toLowerCase();
+    if (core.length >= 12 && w.toLowerCase().indexOf(core) >= 0) return "";
+    if (wCore.length >= 12 && core.indexOf(wCore) >= 0) return "";
     return w;
   }
   /* v35/v38: after a wrong pick, show why the pick is wrong (when distinct), the bold right answer, and the plain-English ELI5 why. */
@@ -309,7 +311,7 @@
     var w = q.why || [], di = (q.d || []).indexOf(pickedText);
     var ans = answerSentence(q.a);
     var l1 = di >= 0 && w[di + 1] ? String(w[di + 1]).trim() : "";
-    if (/^No\.\s+The right answer is\b/i.test(l1)) l1 = "";
+    l1 = plainWhy(q, l1);
     if (l1 && !/[.!?]$/.test(l1)) l1 += ".";
     var l3 = String(w[0] || "").trim();
     if (l3 && !/[.!?]$/.test(l3)) l3 += ".";
