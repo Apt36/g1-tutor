@@ -1,7 +1,7 @@
-/* G1 Tutor v28 picture and scenario overlay, keyed by question id. bank.json is unchanged. Scenario and example lines are written for this app (not official). */
+/* G1 Tutor v36 picture and scenario overlay, keyed by question id. bank.json is unchanged. Scenario and example lines are written for this app (not official). */
 window.G1_X={
  "R001": {
-  "p": "road2+snow+ice;you@120,97,25;go@140,104,230,100,#ffd400,190,80",
+  "p": "v:snow_skid",
   "ex": "Back end slides on Bronson? Look and steer where you want to go.",
   "sq": "Snowy night on Bronson, your rear end starts sliding. First you:"
  },
@@ -15,12 +15,12 @@ window.G1_X={
   "sq": "Pulling out of a Glebe driveway onto Bank St. Before you go, you must:"
  },
  "R004": {
-  "p": "f:2-35",
+  "p": "v:lane_change",
   "ex": "Moving over on the Queensway? Signal, check mirrors, shoulder check, then go.",
   "sq": "Changing lanes on the Queensway. Never do it without:"
  },
  "R005": {
-  "p": "road2;you@140,97,0;car@70,97,0;arrow@60,90,150,66,#ffd400,100,64",
+  "p": "v:pass_yield",
   "ex": "Someone passing you near Manotick? Ease right and let them by.",
   "sq": "On a two-lane road past Manotick, a car behind starts to pass you. You must:"
  },
@@ -139,7 +139,7 @@ window.G1_X={
   "sq": "You're on Bank St, hands on the wheel. Where should they be?"
  },
  "R030": {
-  "p": "road2;you@90,97,0;bike@200,97,0;arrow@200,90,200,60,#ffd400",
+  "p": "v:cyclist_hand",
   "sq": "A cyclist ahead on Bronson wants to turn right. They might signal by:"
  },
  "R031": {
@@ -188,17 +188,17 @@ window.G1_X={
   "sq": "Snowing on Hwy 417, a big truck ahead. When do you need more than two seconds?"
  },
  "R040": {
-  "p": "interx;you@178,150,-90;car@142,138,-90;ped@150,122",
+  "p": "v:ped_crosswalk",
   "ex": "Car stopped at a crosswalk? Don't pass it. Someone may be crossing.",
   "sq": "On Bank St, the car in the next lane stops at a crosswalk. What should you do?"
  },
  "R041": {
-  "p": "f:2-23",
+  "p": "v:crossing_guard",
   "ex": "Crossover, school crossing or guard? Stop and wait till everyone's across.",
   "sq": "Crossing guard out front of Mutchmor school, kids crossing. You must:"
  },
  "R042": {
-  "p": "inter;you@178,140,-90;ped@150,117;t@230,140,No lines?,12",
+  "p": "v:ped_crosswalk",
   "ex": "Quiet Glebe corner with no lines? There's still a crosswalk. Watch for people.",
   "sq": "Quiet Glebe corner, no painted lines. Is there still a crosswalk?"
  },
@@ -212,18 +212,18 @@ window.G1_X={
   "sq": "Someone on a mobility scooter crosses Bank St. They're treated as:"
  },
  "R045": {
-  "p": "road2;you@120,97,0;bike@200,104,0;dist@200,88,200,72,#",
+  "p": "v:cyclist_pass",
   "ex": "Passing a cyclist on Bronson? Give at least one metre.",
   "n": "1 m",
   "sq": "Passing a cyclist on Bronson. Keep at least, where practical:"
  },
  "R046": {
-  "p": "road2;you@100,97,0;bike@170,97,0;dist@118,115,158,115,Close?",
+  "p": "v:tailgate",
   "ex": "Bikes have no brake lights. Stay back from that cyclist.",
   "sq": "Behind a cyclist on Laurier. Why not follow too close?"
  },
  "R047": {
-  "p": "road2;bike@170,97,-50;ln@150,46,210,114,#ccc,3;you@60,97,0",
+  "p": "v:cyclist_swing",
   "ex": "A cyclist may take the lane to cross tracks at a right angle.",
   "sq": "A cyclist ahead swings out to the middle of the lane. That may be to:"
  },
@@ -246,7 +246,7 @@ window.G1_X={
   "sq": "Coming up on a cyclist on Colonel By. If you must honk, you:"
  },
  "R052": {
-  "p": "f:2-40",
+  "p": "v:door_zone",
   "ex": "Parked on Bank St? Check mirrors and blind spot for bikes first.",
   "sq": "Parked on Bank St to grab flowers. Before opening your door:"
  },
@@ -260,7 +260,7 @@ window.G1_X={
   "sq": "Next to a transport truck on the 417. If you can't see the driver's face in his mirror:"
  },
  "R055": {
-  "p": "inter;truck@178,85,-90;you@178,150,-90;arrow@170,44,232,64,#ffd400,130,10",
+  "p": "v:truck_wide",
   "ex": "Truck swings wide to turn right? Stay back. Don't slip in on the right.",
   "sq": "A big truck on Bronson swings left to turn right. What should you do?"
  },
@@ -270,12 +270,12 @@ window.G1_X={
   "sq": "Stopped behind a dump truck on Bank St hill. Why leave lots of room?"
  },
  "R057": {
-  "p": "road4;you@220,95,0;truck@120,124,0;go@170,95,250,124,#ffd400,230,100",
+  "p": "v:truck_pass_back",
   "ex": "Passed a truck? Don't cut in close. Leave lots of room first.",
   "sq": "You just passed a transport truck on the 417. What should you do before you move back into the lane in front of it?"
  },
  "R058": {
-  "p": "road2;you@80,97,0;bus@220,118,0;t@220,140,signal on,11",
+  "p": "v:bus_bay",
   "ex": "City bus signalling out of a bay? Let it back in.",
   "sq": "A city bus in a bay on Baseline flashes its left turn signal to pull back into traffic. You are beside it in that lane. What must you do?"
  },
@@ -393,7 +393,7 @@ window.G1_X={
   "sq": "Crossing the tracks in a stick shift. While on them, avoid:"
  },
  "R083": {
-  "p": "f:diagram-2-26.1",
+  "p": "v:crossing_guard",
   "ex": "Crossing guard's sign up? Wait till everyone, guard too, clears the road.",
   "sq": "A crossing guard near Glebe Collegiate holds up a stop sign. When may you go?"
  },
@@ -418,12 +418,12 @@ window.G1_X={
   "sq": "A school bus coming toward you stops with reds flashing. What should you do?"
  },
  "R088": {
-  "p": "road2;you@60,97,0;car@120,63,0;rect@230,46,26,68,#e9edf1;dist@80,30,225,30,#",
+  "p": "v:ped_crosswalk",
   "n": "30 m",
   "sq": "Coming up to a crossover on Bank St. No passing within how many metres?"
  },
  "R089": {
-  "p": "f:2-23",
+  "p": "v:ped_crosswalk",
   "ex": "At a crossover, go only once the person is fully on the sidewalk.",
   "sq": "Someone crosses at the crossover on Bank St. When may you drive on?"
  },
@@ -527,7 +527,7 @@ window.G1_X={
   "sq": "Approaching Bank and Catherine. Where should you not change lanes?"
  },
  "R112": {
-  "p": "road2+snow;plow@220,97,0;you@80,97,0;x@160,70",
+  "p": "v:fw_plows",
   "sq": "Snow plow ahead on the Airport Parkway, blue lights flashing. When may you pass it?"
  },
  "R113": {
@@ -558,7 +558,7 @@ window.G1_X={
   "sq": "You may pass on the right on multi-lane or one-way roads, and when overtaking:"
  },
  "R119": {
-  "p": "road2;you@80,97,0;bike@200,104,0;go@100,97,200,63,#ffd400,150,63",
+  "p": "v:cyclist_pass",
   "ex": "Passing a cyclist? Change lanes to give them room.",
   "sq": "A cyclist ahead on Bronson moves to one side of the lane. You want to pass. What should you do?"
  },
@@ -572,7 +572,7 @@ window.G1_X={
   "sq": "Weekend in Toronto on King St behind a streetcar on a two-way street. Which side do you pass it?"
  },
  "R122": {
-  "p": "f:2-39",
+  "p": "v:tram_stop",
   "sq": "Toronto trip, streetcar stopped with no safety island. Stay behind its rear doors at least:"
  },
  "R123": {
@@ -618,7 +618,7 @@ window.G1_X={
   "sq": "Picking up a friend at the Mayfair Theatre. Don't park within how far of its entrance?"
  },
  "R131": {
-  "p": "f:2-40",
+  "p": "v:door_zone",
   "ex": "Dutch reach: open your door with your right hand. It makes you shoulder check.",
   "sq": "Parked on Elgin. The Dutch reach means opening your door with:"
  },
@@ -711,7 +711,7 @@ window.G1_X={
   "sq": "You borrow a friend's electric car with green licence plates. You may use the HOV (carpool) lane:"
  },
  "R151": {
-  "p": "ic;angry",
+  "p": "v:tailgate",
   "ex": "Aggressive driver on Bank St? Don't react. No eye contact. Keep away.",
   "sq": "Someone tailgates and honks at you on Bank St. What should you do?"
  },
@@ -874,7 +874,7 @@ window.G1_X={
   "sq": "You just drove through a flooded spot on Riverside Drive. You should:"
  },
  "R188": {
-  "p": "road2+snow+ice;you@140,97,25",
+  "p": "v:snow_skid",
   "sq": "First snow of the season, cars skidding on Carling. Most skids happen from:"
  },
  "R189": {
@@ -913,7 +913,7 @@ window.G1_X={
   "sq": "Stuck in a bad snowstorm off Hwy 7. What should you do?"
  },
  "R197": {
-  "p": "road2+snow;plow@200,97,0;you@60,97,0",
+  "p": "v:fw_plows",
   "sq": "Snow plow ahead on Bank St. Its flashing lights are:"
  },
  "R198": {
@@ -1064,7 +1064,7 @@ window.G1_X={
   "sq": "Caught 16 to 29 over on Bank St. How many demerit points?"
  },
  "R229": {
-  "p": "ic;pts;#;tailgating",
+  "p": "v:tailgate",
   "n": "4",
   "sq": "Ticketed for following too close on the 417. How many demerit points?"
  },
