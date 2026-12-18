@@ -270,19 +270,16 @@
     a = a.replace(/[.]+$/, "");
     return stem + " " + a + ".";
   }
-  /* v34: a wrong-option line may repeat the main explanation word for word. On screen, show "The right answer is ..." instead, so the explanation appears once. */
+  /* v38: return genuine per-option wrong-pick explanation only; never emit a redundant "No. The right answer is..." fallback. */
   function plainWhy(q, w) {
-    w = String(w == null ? "" : w);
-    var main = String(q.why[0] || "").trim(), core = main.replace(/[.!?]+$/, "");
-    if (core.length < 12 || w.toLowerCase().indexOf(core.toLowerCase()) < 0) return w;
-    var a = String(q.a || "").trim().replace(/[.!?]+$/, "");
-    if (/^[A-Z][a-z]/.test(a) && !/^I\b/.test(a) && !/^(No|Yes)\b/.test(a)) a = a.charAt(0).toLowerCase() + a.slice(1);
-    var m = w.match(/,\s*(not\s+[^.]+)\.\s*$/);
-    var out = "No. The right answer is " + a + (m ? ", " + m[1] : "") + ".";
-    if (out.toLowerCase().replace(/[^a-z0-9]+/g, " ").indexOf(core.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()) >= 0) return "No. That is not what this sign or rule says.";
-    return out;
+    w = String(w == null ? "" : w).trim();
+    if (!w) return "";
+    if (/^No\.\s+The right answer is\b/i.test(w)) return "";
+    var main = String((q && q.why && q.why[0]) || "").trim(), core = main.replace(/[.!?]+$/, "");
+    if (core.length >= 12 && w.toLowerCase().indexOf(core.toLowerCase()) >= 0) return "";
+    return w;
   }
-  /* v35: after a wrong pick, the feedback box shows three lines right away: why the pick is wrong, the right answer, and why it is right. */
+  /* v35/v38: after a wrong pick, show why the pick is wrong (when distinct), the bold right answer, and the plain-English ELI5 why. */
   function answerSentence(a) {
     a = String(a || "").trim().replace(/[.!?]+$/, "");
     if (/^(The|A|An)\b/.test(a)) return "The right answer is \u201c" + a + "\u201d.";
@@ -299,19 +296,25 @@
     return w;
   }
   function missLines(q, picked) {
+    var ans = answerSentence(q.a);
     var l1 = String(plainWhy(q, picked && picked.w) || "").trim();
-    if (!l1) l1 = "That choice is not correct.";
-    if (!/[.!?]$/.test(l1)) l1 += ".";
+    if (l1 && !/[.!?]$/.test(l1)) l1 += ".";
     var l3 = eli5Line(q);
-    if (normTxt(l3) === normTxt(l1)) l3 = String(q.trick || "").trim();
+    if (l1 && (normTxt(l1) === normTxt(ans) || normTxt(l1) === normTxt(l3))) l1 = "";
+    if (l3 && normTxt(l3) === normTxt(ans)) l3 = String(q.trick || "").trim();
     if (l3 && !/[.!?]$/.test(l3)) l3 += ".";
-    return '<p class="fb-body">' + esc(l1) + '</p><p class="fb-body"><strong>' + esc(answerSentence(q.a)) + "</strong></p>" + (l3 ? '<p class="fb-why">' + esc(l3) + "</p>" : "");
+    return (l1 ? '<p class="fb-body">' + esc(l1) + '</p>' : '') + '<p class="fb-body"><strong>' + esc(ans) + "</strong></p>" + (l3 ? '<p class="fb-why">' + esc(l3) + "</p>" : "");
   }
   function roadMissLines(q, pickedText) {
     var w = q.why || [], di = (q.d || []).indexOf(pickedText);
-    var l1 = di >= 0 && w[di + 1] ? w[di + 1] : "No. That choice is not correct.";
-    var l3 = w[0] || "";
-    return '<p class="fb-body">' + esc(l1) + '</p><p class="fb-body"><strong>' + esc(answerSentence(q.a)) + "</strong></p>" + (l3 ? '<p class="fb-why">' + esc(l3) + "</p>" : "");
+    var ans = answerSentence(q.a);
+    var l1 = di >= 0 && w[di + 1] ? String(w[di + 1]).trim() : "";
+    if (/^No\.\s+The right answer is\b/i.test(l1)) l1 = "";
+    if (l1 && !/[.!?]$/.test(l1)) l1 += ".";
+    var l3 = String(w[0] || "").trim();
+    if (l3 && !/[.!?]$/.test(l3)) l3 += ".";
+    if (l1 && (normTxt(l1) === normTxt(ans) || normTxt(l1) === normTxt(l3))) l1 = "";
+    return (l1 ? '<p class="fb-body">' + esc(l1) + '</p>' : '') + '<p class="fb-body"><strong>' + esc(ans) + "</strong></p>" + (l3 ? '<p class="fb-why">' + esc(l3) + "</p>" : "");
   }
   function shortLine(str, max) {
     max = max || 12; var s = String(str == null ? "" : str).trim();

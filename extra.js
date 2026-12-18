@@ -162,7 +162,7 @@ window.G1_X = {
     "sq": "A buddy offers you a radar detector for your dash. Those are:"
   },
   "R035": {
-    "p": "inter;you@178,140,-90;light@205,30,r;ped@215,72;arrow@178,118,178,60,#ffd400;t@240,25,Officer: Go,12",
+    "p": "v:police_direct",
     "ex": "An officer waves you through a red? Follow the officer.",
     "sq": "Bank St at Fifth: officer waves you on, but the light is red. What should you do?"
   },
@@ -232,7 +232,7 @@ window.G1_X = {
     "sq": "Red light on Laurier with a green bike box. Where do you stop?"
   },
   "R049": {
-    "p": "road2;you@60,97,0;bike@230,97,0;t@160,102,^^ bike,12,#fff",
+    "p": "v:sharrow",
     "ex": "Sharrow on Bank St? Bikes and cars share that lane.",
     "sq": "You see two chevrons over a bike painted on Bank St. It means:"
   },
@@ -309,7 +309,7 @@ window.G1_X = {
     "sq": "Riverside Drive has a raised centre divider (median). A school bus across it flashes red. Who must stop?"
   },
   "R065": {
-    "p": "road2;sbus@200,97,0,r;you@60,97,0;t@200,135,stop arm out,11",
+    "p": "v:school_bus_stop_arm",
     "ex": "Wait till the bus moves, or the reds stop and the arm folds back.",
     "sq": "You're stopped behind a school bus on Bank St. When may you go?"
   },
@@ -343,12 +343,12 @@ window.G1_X = {
     "sq": "Turning left at Bank and Holmwood. You must wait for:"
   },
   "R072": {
-    "p": "inter;you@178,150,-90;light@205,128,g;t@245,128,green a while,11",
+    "p": "v:stale_green",
     "ex": "Stale green ahead on Bank St? Be ready to stop if it turns yellow.",
     "sq": "Bank St light ahead has been green a while. What should you do?"
   },
   "R073": {
-    "p": "interx;you@178,148,-90;stop@210,135;t@245,150,No stop line,11",
+    "p": "v:stop_no_line",
     "sq": "Stop sign on a side street off Bank, no stop line painted. Where do you stop?"
   },
   "R074": {
@@ -376,7 +376,7 @@ window.G1_X = {
     "sq": "A freight train hits the brakes hard. It can take up to how far to stop?"
   },
   "R079": {
-    "p": "rail;you@120,97,0;ln@195,97,195,60,#d0021b,5;t@200,40,gate going up,11",
+    "p": "v:rail_gate_rising",
     "ex": "Gate only partly up? Wait till it's all the way up.",
     "sq": "The rail gate starts lifting but stops halfway. What should you do?"
   },
@@ -385,7 +385,7 @@ window.G1_X = {
     "sq": "Your car stalls on the tracks. First thing:"
   },
   "R081": {
-    "p": "rail;sbus@120,97,0;t@120,135,stops at every crossing,11",
+    "p": "v:rail_all_stop",
     "sq": "Which vehicles must stop at ALL rail crossings, gates or not?"
   },
   "R082": {
@@ -536,7 +536,7 @@ window.G1_X = {
     "sq": "You just passed a car on Hwy 7. Safe to move back when you see:"
   },
   "R114": {
-    "p": "road2s;you@200,63,180;car@200,97,0;t@200,140,it speeds up,11",
+    "p": "v:pass_speeds_up",
     "ex": "They speed up as you pass? Don't race. Drop back into your lane.",
     "sq": "Passing on a country road and the other car speeds up. What should you do?"
   },
@@ -613,7 +613,7 @@ window.G1_X = {
     "sq": "Pulling over on a winding country road. You need to see clearly both ways at least:"
   },
   "R130": {
-    "p": "curb;you@200,112,0;rect@100,130,40,30,#c8102e;t@120,150,THEATRE,9,#fff;dist@143,124,180,124,#",
+    "p": "v:park_entrance",
     "n": "6 m",
     "sq": "Picking up a friend at the Mayfair Theatre. Don't park within how far of its entrance?"
   },
@@ -716,7 +716,7 @@ window.G1_X = {
     "sq": "Someone tailgates and honks at you on Bank St. What should you do?"
   },
   "R152": {
-    "p": "road2;you@200,97,0;car@80,97,0;t@80,130,following you?,11",
+    "p": "v:being_followed",
     "sq": "You think a car has been following you since Lansdowne. What should you do?"
   },
   "R153": {
@@ -809,7 +809,7 @@ window.G1_X = {
     "sq": "Fire truck racing to a call ahead of you. No following within:"
   },
   "R173": {
-    "p": "road2;you@200,97,0;car@60,97,0;t@60,75,flashing green,11",
+    "p": "v:flashing_green",
     "sq": "A pickup with a flashing green light comes up behind. What should you do?"
   },
   "R174": {
@@ -858,7 +858,7 @@ window.G1_X = {
     "sq": "Fog is so thick you can't see ahead. What should you do?"
   },
   "R184": {
-    "p": "road2+fog;you@60,97,0;t@200,40,clearing?,12",
+    "p": "v:fog_patches",
     "sq": "The fog seems to lift near the Island Park bridge. What should you do?"
   },
   "R185": {
@@ -904,11 +904,11 @@ window.G1_X = {
     "sq": "Cold morning crossing the Bank St bridge. Which parts freeze first?"
   },
   "R195": {
-    "p": "road2+ice;you@60,97,0;t@200,40,shiny?,12",
+    "p": "v:black_ice",
     "sq": "Winter night, the road ahead on Hunt Club looks black and shiny. It may be:"
   },
   "R196": {
-    "p": "road2+snow;you@160,97,0;t@160,36,stranded in a storm,12",
+    "p": "v:winter_stranded",
     "ex": "Stranded in snow? Stay in the car, crack a window, run the engine sparingly.",
     "sq": "Stuck in a bad snowstorm off Hwy 7. What should you do?"
   },
@@ -934,7 +934,7 @@ window.G1_X = {
     "sq": "Gas pedal sticks on the Queensway. First:"
   },
   "R202": {
-    "p": "road2+night;you@80,97,0;t@200,40,lights out,12",
+    "p": "v:headlights_out",
     "sq": "Headlights die on a dark road. First:"
   },
   "R203": {

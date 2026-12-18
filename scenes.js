@@ -1390,6 +1390,421 @@
         break;
       }
 
+
+      case "headlights_out": {
+        hasMove = true;
+        /* Pitch-dark night two-lane road: YOU driving UP, your own headlights flickering and cutting out */
+        o += rect(0, 0, W, H, '#0C120E');
+        o += rect(95, 0, 10, H, '#242930') + rect(245, 0, 10, H, '#242930');
+        o += rect(105, 0, 140, H, '#161A20');
+        o += line(105, 0, 105, H, '#7C8592', 2.5) + line(245, 0, 245, H, '#7C8592', 2.5);
+        o += line(175, 0, 175, H, '#9B7D12', 3, '16 24', 'sc-dash');
+        if (rev) {
+          /* Post-answer: headlights restored after checking switch */
+          o += '<polygon points="200,151 220,151 248,18 172,18" fill="#FFF2C2" opacity=".32"/>';
+          o += '<polygon points="204,151 216,151 232,58 188,58" fill="#FFF2C2" opacity=".24"/>';
+          o += g(210, 174, 0, V.you());
+          o += checkMark(210, 118);
+          o += pill(296, 118, 'Switch on') + leader(262, 118, 224, 118);
+          o += pill(296, 174, 'YOU') + leader(278, 174, 226, 174);
+        } else {
+          /* Pre-answer: headlight beams right in front of YOUR bumper flicker & go dark; dark road ahead */
+          o += '<g class="sc-headlight-fail">' +
+            '<polygon points="200,151 210,151 196,42 168,42" fill="#FFF2C2"/>' +
+            '<polygon points="210,151 220,151 252,42 224,42" fill="#FFF2C2"/>' +
+          '</g>';
+          /* Subtle dark veil across upper road so it reads as pitch dark ahead */
+          o += rect(105, 0, 140, 128, '#080A0D', ' opacity=".42"');
+          /* YOU car with dim/failing headlight lenses */
+          o += g(210, 174, 0, V.you());
+          o += rect(199, 150, 6, 4, '#2A2F38', ' rx="1"') + rect(215, 150, 6, 4, '#2A2F38', ' rx="1"');
+          o += pill(296, 174, 'YOU') + leader(278, 174, 226, 174);
+        }
+        break;
+      }
+
+      case "police_direct": {
+        hasMove = true;
+        /* City intersection: red traffic light, police officer in centre waving YOU through */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(115, 0, 120, H, 'url(#asph)') + rect(0, 62, W, 116, 'url(#asph)');
+        o += line(115, 0, 115, 62, C.curb, 3) + line(235, 0, 235, 62, C.curb, 3);
+        o += line(115, 178, 115, H, C.curb, 3) + line(235, 178, 235, H, C.curb, 3);
+        o += line(0, 62, 115, 62, C.curb, 3) + line(235, 62, W, 62, C.curb, 3);
+        o += line(0, 178, 115, 178, C.curb, 3) + line(235, 178, W, 178, C.curb, 3);
+        o += line(173, 0, 173, 56, C.yel, 3) + line(177, 0, 177, 56, C.yel, 3);
+        o += line(173, 184, 173, H, C.yel, 3) + line(177, 184, 177, H, C.yel, 3);
+        o += line(175, 184, 233, 184, C.white, 5);
+        /* Red traffic light on far-right corner */
+        o += light(254, 42, 'r');
+        /* Police officer standing in intersection waving straight UP */
+        o += '<g transform="translate(175 116)">' +
+          '<circle cx="0" cy="0" r="14" fill="rgba(76,141,255,.18)"/>' +
+          '<circle cx="0" cy="0" r="8" fill="#1D4ED8" stroke="#F4F5F7" stroke-width="1.5"/>' +
+          '<rect x="-6" y="-4" width="12" height="8" rx="2" fill="#2FBF71" opacity=".85"/>' +
+          '<line x1="8" y1="-2" x2="18" y2="-12" stroke="#F4F5F7" stroke-width="3" stroke-linecap="round" class="sc-blink"/>' +
+          '<polygon points="18,-17 13,-9 22,-10" fill="#F4F5F7" class="sc-blink"/>' +
+        '</g>';
+        if (rev) {
+          o += trailPath('M 206 206 L 206 34', true);
+          o += '<g class="sc-move" style="--dx:0px;--dy:-150px">' + g(206, 206, 0, V.you()) + '</g>';
+          o += checkMark(206, 120);
+        } else {
+          o += g(206, 206, 0, V.you());
+          o += pill(296, 42, 'Red light') + leader(268, 42, 260, 42);
+          o += pill(88, 116, 'Officer: Go') + leader(126, 116, 161, 116);
+          o += pill(296, 206, 'YOU') + leader(278, 206, 222, 206);
+        }
+        break;
+      }
+
+      case "sharrow": {
+        hasMove = true;
+        /* City street with painted white sharrow (2 chevrons + bicycle) in right lane */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(95, 0, 160, H, 'url(#asph)');
+        o += line(95, 0, 95, H, C.curb, 3) + line(255, 0, 255, H, C.curb, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+        /* Painted sharrow marking directly on right-lane asphalt */
+        o += '<g stroke="#F4F5F7" stroke-width="2.6" fill="none" opacity=".92" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polyline points="201,126 215,114 229,126"/>' +
+          '<polyline points="201,137 215,125 229,137"/>' +
+          '<circle cx="206" cy="151" r="5" stroke-width="2"/>' +
+          '<circle cx="224" cy="151" r="5" stroke-width="2"/>' +
+          '<polyline points="206,151 213,144 221,144 224,151" stroke-width="1.8"/>' +
+          '<line x1="215" y1="144" x2="215" y2="151" stroke-width="1.8"/>' +
+        '</g>';
+        o += g(215, 62, 0, V.bike());
+        o += g(215, 198, 0, V.you());
+        if (rev) {
+          o += rect(178, 18, 74, 204, '#2FBF71', ' opacity=".14" rx="6"');
+          o += checkMark(215, 96);
+          o += pill(298, 132, 'Shared lane') + leader(262, 132, 234, 132);
+        } else {
+          o += pill(298, 134, 'Sharrow') + leader(270, 134, 233, 134);
+          o += pill(298, 198, 'YOU') + leader(280, 198, 231, 198);
+        }
+        break;
+      }
+
+      case "school_bus_stop_arm": {
+        hasMove = true;
+        /* Two-lane road: yellow school bus stopped ahead with flashing red lights + extended STOP arm */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(95, 0, 10, H, C.gravel) + rect(245, 0, 10, H, C.gravel);
+        o += rect(105, 0, 140, H, 'url(#asph)');
+        o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24');
+        if (rev) {
+          /* Bus lights off, moving forward -> safe to proceed */
+          o += g(210, 46, 0, V.sbus(''));
+          o += trailPath('M 210 184 L 210 116', true);
+          o += g(210, 184, 0, V.you());
+          o += checkMark(210, 130);
+          o += pill(298, 46, 'Lights off') + leader(264, 46, 228, 46);
+        } else {
+          o += g(210, 68, 0, V.sbus('r'));
+          /* Clearly drawn octagonal red STOP arm sticking out left of bus */
+          o += '<polygon class="sc-blink" points="182,48 190,48 194,52 194,60 190,64 182,64 178,60 178,52" fill="#FF3B30" stroke="#F4F5F7" stroke-width="1.4"/>';
+          o += '<text x="186" y="58.5" font-size="5.5" font-weight="800" fill="#F4F5F7" text-anchor="middle" font-family="system-ui">STOP</text>';
+          o += g(210, 186, 0, V.you());
+          o += pill(62, 56, 'STOP arm') + leader(96, 56, 175, 56);
+          o += pill(298, 186, 'YOU') + leader(280, 186, 226, 186);
+        }
+        break;
+      }
+
+      case "stale_green": {
+        hasMove = true;
+        /* City intersection: green light that has been green a while */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(115, 0, 120, H, 'url(#asph)') + rect(0, 62, W, 116, 'url(#asph)');
+        o += line(115, 0, 115, 62, C.curb, 3) + line(235, 0, 235, 62, C.curb, 3);
+        o += line(115, 178, 115, H, C.curb, 3) + line(235, 178, 235, H, C.curb, 3);
+        o += line(0, 62, 115, 62, C.curb, 3) + line(235, 62, W, 62, C.curb, 3);
+        o += line(0, 178, 115, 178, C.curb, 3) + line(235, 178, W, 178, C.curb, 3);
+        o += line(175, 184, 233, 184, C.white, 5);
+        o += crosswalk(118, 176, 114, 14, true);
+        o += line(175, 188, 175, H, C.yel, 3, '12 16', 'sc-dash');
+        if (rev) {
+          o += light(254, 42, 'y');
+          o += g(206, 206, 0, V.you());
+          o += checkMark(206, 162);
+          o += pill(298, 42, 'Ready to stop') + leader(260, 42, 260, 42);
+        } else {
+          o += light(254, 42, 'g');
+          o += '<circle class="sc-pulse" cx="254" cy="54" r="10" fill="none" stroke="#2FBF71" stroke-width="2" opacity=".6"/>';
+          o += g(206, 206, 0, V.you());
+          o += pill(298, 42, 'Stale green') + leader(266, 42, 260, 42);
+          o += pill(298, 206, 'YOU') + leader(280, 206, 222, 206);
+        }
+        break;
+      }
+
+      case "stop_no_line": {
+        hasMove = false;
+        /* City intersection with STOP sign on right corner and NO painted stop line or crosswalk lines */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(115, 0, 120, H, 'url(#asph)') + rect(0, 62, W, 116, 'url(#asph)');
+        o += line(115, 0, 115, 62, C.curb, 3) + line(235, 0, 235, 62, C.curb, 3);
+        o += line(115, 178, 115, H, C.curb, 3) + line(235, 178, 235, H, C.curb, 3);
+        o += line(0, 62, 115, 62, C.curb, 3) + line(235, 62, W, 62, C.curb, 3);
+        o += line(0, 178, 115, 178, C.curb, 3) + line(235, 178, W, 178, C.curb, 3);
+        o += line(173, 0, 173, 56, C.yel, 3) + line(177, 0, 177, 56, C.yel, 3);
+        o += line(173, 184, 173, H, C.yel, 3) + line(177, 184, 177, H, C.yel, 3);
+        /* STOP sign on near-right sidewalk */
+        o += stopSign(256, 192);
+        if (rev) {
+          /* Highlight unmarked crosswalk zone (sidewalk-to-sidewalk) and YOU stopped right before it */
+          o += rect(118, 178, 114, 16, '#2FBF71', ' opacity=".24"');
+          o += line(175, 194, 233, 194, '#2FBF71', 3, '6 4');
+          o += g(206, 214, 0, V.you());
+          o += checkMark(206, 186);
+          o += pill(62, 186, 'Crosswalk') + leader(96, 186, 118, 186);
+        } else {
+          o += g(206, 212, 0, V.you());
+          o += pill(300, 192, 'STOP') + leader(280, 192, 266, 192);
+          o += pill(298, 222, 'YOU') + leader(280, 222, 222, 216);
+        }
+        break;
+      }
+
+      case "rail_gate_rising": {
+        hasMove = true;
+        /* Railway crossing with red-white barrier gate angled half-up and red lights flashing */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(115, 0, 120, H, 'url(#asph)');
+        o += line(115, 0, 115, H, C.white, 3) + line(235, 0, 235, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24');
+        /* Railway ballast + wooden ties + steel rails */
+        o += rect(0, 66, W, 32, '#4A433B');
+        for (var tx = 8; tx < W; tx += 18) o += rect(tx, 68, 6, 28, '#342D26');
+        o += line(0, 74, W, 74, C.rail, 3.5) + line(0, 90, W, 90, C.rail, 3.5);
+        /* Signal post on right */
+        o += rect(248, 102, 6, 22, '#9AA1AA');
+        if (rev) {
+          /* Gate fully vertical (open), lights off, safe to cross */
+          o += line(251, 108, 251, 56, '#F4F5F7', 5) + line(251, 108, 251, 56, '#FF3B30', 5, '8 8');
+          o += trailPath('M 205 186 L 205 34', true);
+          o += g(205, 186, 0, V.you());
+          o += checkMark(205, 126);
+          o += pill(298, 76, 'Fully up') + leader(270, 76, 254, 76);
+        } else {
+          /* Flashing red lights + half-raised barrier arm across right lane */
+          o += '<circle class="sc-em1" cx="244" cy="112" r="5" fill="#FF3B30"/>' +
+               '<circle class="sc-em2" cx="258" cy="112" r="5" fill="#FF3B30"/>';
+          o += '<g class="sc-gate-rise">' +
+            line(250, 118, 152, 118, '#F4F5F7', 6) +
+            line(250, 118, 152, 118, '#FF3B30', 6, '10 10') +
+          '</g>';
+          o += g(205, 186, 0, V.you());
+          o += pill(66, 118, 'Gate rising') + leader(104, 118, 150, 118);
+          o += pill(298, 186, 'YOU') + leader(280, 186, 221, 186);
+        }
+        break;
+      }
+
+      case "rail_all_stop": {
+        hasMove = false;
+        /* Open railway crossing (gates UP, lights OFF) — spoiler-free pre-answer */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(115, 0, 120, H, 'url(#asph)');
+        o += line(115, 0, 115, H, C.white, 3) + line(235, 0, 235, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24');
+        o += rect(0, 66, W, 32, '#4A433B');
+        for (var tx2 = 8; tx2 < W; tx2 += 18) o += rect(tx2, 68, 6, 28, '#342D26');
+        o += line(0, 74, W, 74, C.rail, 3.5) + line(0, 90, W, 90, C.rail, 3.5);
+        /* Open gate post + crossbuck */
+        o += rect(248, 102, 6, 22, '#9AA1AA');
+        o += line(251, 108, 251, 56, '#F4F5F7', 5) + line(251, 108, 251, 56, '#FF3B30', 5, '8 8');
+        o += '<circle cx="244" cy="112" r="4" fill="#3B4048"/><circle cx="258" cy="112" r="4" fill="#3B4048"/>';
+        if (rev) {
+          o += g(205, 166, 0, V.sbus(''));
+          o += checkMark(205, 112);
+          o += pill(298, 166, 'School bus') + leader(260, 166, 224, 166);
+        } else {
+          o += line(178, 118, 232, 118, C.white, 4);
+          o += pill(298, 76, 'Gates up') + leader(268, 76, 254, 76);
+        }
+        break;
+      }
+
+      case "pass_speeds_up": {
+        hasMove = true;
+        /* Two-lane highway: YOU passing in left lane, silver car in right lane accelerates */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(95, 0, 10, H, C.gravel) + rect(245, 0, 10, H, C.gravel);
+        o += rect(105, 0, 140, H, 'url(#asph)');
+        o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+        if (rev) {
+          o += g(210, 80, 0, V.car());
+          o += trailPath('M 140 128 Q 146 176 210 184', true);
+          o += '<g class="sc-move" style="--dx:70px;--dy:56px">' + g(140, 128, 0, V.you('r')) + '</g>';
+          o += checkMark(210, 184);
+          o += pill(296, 184, 'Pull back in') + leader(258, 184, 226, 184);
+        } else {
+          o += '<g class="sc-drift-up">' + g(210, 126, 0, V.car()) + '</g>';
+          /* Speed lines behind accelerating silver car */
+          o += line(202, 158, 202, 176, '#A3ABB8', 1.5, '4 4') + line(218, 158, 218, 176, '#A3ABB8', 1.5, '4 4');
+          o += g(140, 128, 0, V.you());
+          o += pill(52, 128, 'YOU') + leader(70, 128, 124, 128);
+          o += pill(298, 126, 'Speeds up') + leader(264, 126, 226, 126);
+        }
+        break;
+      }
+
+      case "park_entrance": {
+        hasMove = false;
+        /* City street with building marquee entrance on right sidewalk + distance bracket to YOU */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(85, 0, 160, H, 'url(#asph)');
+        o += line(85, 0, 85, H, C.curb, 3) + line(245, 0, 245, H, C.curb, 3);
+        o += line(165, 0, 165, H, C.yel, 3, '16 24');
+        /* Building facade + public entrance awning on right sidewalk */
+        o += rect(274, 26, 70, 96, '#232832', ' rx="4" stroke="#4A515E" stroke-width="1.5"');
+        o += rect(256, 54, 18, 40, '#C84B31', ' rx="3" stroke="#F4F5F7" stroke-width="1.2"');
+        o += '<text x="309" y="70" font-size="8.5" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">PUBLIC</text>';
+        o += '<text x="309" y="82" font-size="8.5" font-weight="800" fill="#A3ABB8" text-anchor="middle" font-family="system-ui">ENTRANCE</text>';
+        o += g(218, 178, 0, V.you());
+        o += distMark(242, 94, 242, 154, rev ? '6 m' : '?');
+        if (rev) {
+          o += checkMark(218, 126);
+        } else {
+          o += pill(146, 178, 'YOU') + leader(164, 178, 202, 178);
+        }
+        break;
+      }
+
+      case "being_followed": {
+        hasMove = true;
+        /* Night/dusk street: dark car tailing closely behind YOU */
+        o += rect(0, 0, W, H, '#182028');
+        o += rect(95, 0, 160, H, '#252A32');
+        o += line(95, 0, 95, H, C.curb, 3) + line(255, 0, 255, H, C.curb, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+        if (rev) {
+          /* Police / busy lit pull-in on right */
+          o += rect(258, 26, 84, 72, '#1E2A3A', ' rx="8" stroke="#4C8DFF" stroke-width="2"');
+          o += '<text x="300" y="58" font-size="10" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">POLICE /</text>';
+          o += '<text x="300" y="72" font-size="10" font-weight="700" fill="#4C8DFF" text-anchor="middle" font-family="system-ui">BUSY PLACE</text>';
+          o += trailPath('M 215 110 Q 218 68 258 62', true);
+          o += g(215, 110, 0, V.you('r'));
+          o += g(215, 188, 0, V.car('2'));
+          o += checkMark(246, 66);
+        } else {
+          o += '<polygon class="sc-beam-pulse" points="205,164 225,164 235,126 195,126" fill="#FFF2C2" opacity=".32"/>';
+          o += g(215, 102, 0, V.you());
+          o += g(215, 184, 0, V.car('2'));
+          o += pill(298, 102, 'YOU') + leader(280, 102, 231, 102);
+          o += pill(298, 184, 'Following') + leader(264, 184, 231, 184);
+        }
+        break;
+      }
+
+      case "flashing_green": {
+        hasMove = true;
+        /* Two-lane road: volunteer firefighter's car behind YOU with flashing GREEN beacon */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(95, 0, 10, H, C.gravel) + rect(245, 0, 10, H, C.gravel);
+        o += rect(105, 0, 140, H, 'url(#asph)');
+        o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+        if (rev) {
+          o += trailPath('M 210 108 Q 238 86 242 62', true);
+          o += '<g class="sc-move" style="--dx:32px;--dy:-42px">' + g(210, 108, 0, V.you('r')) + '</g>';
+          o += g(204, 168, 0, V.car());
+          o += '<circle class="sc-blink" cx="204" cy="158" r="10" fill="#2FBF71" opacity=".35"/><circle class="sc-blink" cx="204" cy="158" r="4.5" fill="#2FBF71"/>';
+          o += checkMark(242, 62);
+          o += pill(298, 62, 'Pull right') + leader(266, 62, 254, 62);
+        } else {
+          o += g(210, 96, 0, V.you());
+          o += g(210, 184, 0, V.car());
+          /* Bright flashing green light on roof/dash of volunteer firefighter's car */
+          o += '<circle class="sc-blink" cx="210" cy="174" r="14" fill="#2FBF71" opacity=".32"/>' +
+               '<circle class="sc-blink" cx="210" cy="174" r="5" fill="#2FBF71" stroke="#F4F5F7" stroke-width="1.2"/>';
+          o += pill(298, 96, 'YOU') + leader(280, 96, 226, 96);
+          o += pill(58, 174, 'Green light') + leader(96, 174, 198, 174);
+        }
+        break;
+      }
+
+      case "fog_patches": {
+        hasMove = true;
+        /* Two-lane road: lighter fog near YOU, thick dense fog bank ahead */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(95, 0, 10, H, C.gravel) + rect(245, 0, 10, H, C.gravel);
+        o += rect(105, 0, 140, H, 'url(#asph)');
+        o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+        /* Thick fog bank looming across top half of road */
+        o += '<ellipse cx="175" cy="40" rx="185" ry="52" fill="#D5DFE9" opacity=".72"/>';
+        o += '<ellipse cx="130" cy="64" rx="110" ry="30" fill="#CBD6E2" opacity=".55"/>';
+        o += '<ellipse cx="230" cy="70" rx="110" ry="28" fill="#CBD6E2" opacity=".50"/>';
+        /* Low beams on YOU */
+        o += '<polygon points="200,152 220,152 234,116 186,116" fill="#FFF2C2" opacity=".24"/>';
+        o += g(210, 176, 0, V.you());
+        if (rev) {
+          o += checkMark(210, 128);
+          o += pill(298, 128, 'Stay slow') + leader(266, 128, 224, 128);
+        } else {
+          o += pill(62, 54, 'Thick fog') + leader(96, 54, 130, 54);
+          o += pill(298, 176, 'YOU') + leader(280, 176, 226, 176);
+        }
+        break;
+      }
+
+      case "black_ice": {
+        hasMove = true;
+        /* Cold winter two-lane road with glossy, dark reflective black ice patch right ahead of YOU */
+        o += rect(0, 0, W, H, '#28323D');
+        /* Snowbanks along verges */
+        o += rect(0, 0, 96, H, '#CBD5E1', ' opacity=".22"') + rect(254, 0, 96, H, '#CBD5E1', ' opacity=".22"');
+        o += rect(105, 0, 140, H, '#262B33');
+        o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+        /* Dark glossy black ice sheen + crisp specular reflection streaks */
+        o += '<ellipse cx="195" cy="92" rx="46" ry="38" fill="#0B111A" opacity=".82"/>';
+        o += '<line x1="168" y1="86" x2="196" y2="68" stroke="#E2EEFF" stroke-width="2.2" opacity=".6" stroke-linecap="round"/>';
+        o += '<line x1="176" y1="102" x2="214" y2="78" stroke="#E2EEFF" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>';
+        o += '<line x1="194" y1="112" x2="224" y2="92" stroke="#E2EEFF" stroke-width="1.4" opacity=".4" stroke-linecap="round"/>';
+        o += g(210, 180, 0, V.you());
+        if (rev) {
+          o += '<ellipse cx="195" cy="92" rx="48" ry="40" fill="none" stroke="#2FBF71" stroke-width="2.5" stroke-dasharray="6 4"/>';
+          o += checkMark(210, 134);
+          o += pill(62, 92, 'Black ice') + leader(96, 92, 148, 92);
+        } else {
+          o += pill(298, 180, 'YOU') + leader(280, 180, 226, 180);
+        }
+        break;
+      }
+
+      case "winter_stranded": {
+        hasMove = false;
+        /* Heavy winter storm: YOU stopped on right snow-covered shoulder with 4-way hazards blinking */
+        o += rect(0, 0, W, H, '#323D4A');
+        o += rect(0, 0, 96, H, '#E2E8F0', ' opacity=".35"') + rect(254, 0, 96, H, '#E2E8F0', ' opacity=".35"');
+        o += rect(105, 0, 140, H, '#3E4752');
+        o += line(105, 0, 105, H, '#CBD5E1', 2.5) + line(245, 0, 245, H, '#CBD5E1', 2.5);
+        o += line(175, 0, 175, H, C.yel, 2.5, '16 24');
+        /* YOU pulled onto right shoulder with all 4 hazard corners blinking */
+        o += g(250, 146, 0, V.you());
+        o += '<circle class="sc-blink" cx="237" cy="126" r="3.5" fill="#FFB020"/><circle class="sc-blink" cx="263" cy="126" r="3.5" fill="#FFB020"/>' +
+             '<circle class="sc-blink" cx="237" cy="166" r="3.5" fill="#FFB020"/><circle class="sc-blink" cx="263" cy="166" r="3.5" fill="#FFB020"/>';
+        /* Heavy blowing snow dots */
+        o += '<g fill="#F4F5F7" opacity=".7">';
+        for (var sx = 16; sx < W; sx += 26) for (var sy = 12; sy < H; sy += 28) o += '<circle cx="' + ((sx + sy * 3) % W) + '" cy="' + sy + '" r="2.1"/>';
+        o += '</g>';
+        if (rev) {
+          o += '<circle cx="250" cy="146" r="34" fill="none" stroke="#2FBF71" stroke-width="2.5"/>';
+          o += checkMark(250, 96);
+          o += pill(146, 146, 'Stay inside') + leader(182, 146, 216, 146);
+        } else {
+          o += pill(164, 146, 'YOU (hazards)') + leader(210, 146, 234, 146);
+        }
+        break;
+      }
+
     }
     return '<svg class="sc-svg' + (rev ? ' sc-post' : ' sc-pre') + '" viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Road diagram"' + (hasMove ? ' data-has-move="1"' : '') + '>' + o + '</svg>';
   }
@@ -1397,54 +1812,55 @@
   /* ---------- Verticalized Generic Backgrounds (350x240, driving UP) ---------- */
   function genericBg(name, night) {
     var vg = night ? C.vergeN : C.verge;
+    var asp = night ? '#1B2028' : asp;
     var o = defs();
     switch (name) {
       case "road2":
         return o + rect(0, 0, W, H, vg) + rect(105, 0, 10, H, C.gravel) + rect(235, 0, 10, H, C.gravel) +
-          rect(115, 0, 120, H, 'url(#asph)') +
+          rect(115, 0, 120, H, asp) +
           line(115, 0, 115, H, C.white, 3) + line(235, 0, 235, H, C.white, 3) +
           line(175, 0, 175, H, C.yel, 3, '16 24');
       case "road2s":
         return o + rect(0, 0, W, H, vg) + rect(105, 0, 10, H, C.gravel) + rect(235, 0, 10, H, C.gravel) +
-          rect(115, 0, 120, H, 'url(#asph)') +
+          rect(115, 0, 120, H, asp) +
           line(115, 0, 115, H, C.white, 3) + line(235, 0, 235, H, C.white, 3) +
           line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
       case "road4":
         return o + rect(0, 0, W, H, vg) + rect(45, 0, 10, H, C.gravel) + rect(295, 0, 10, H, C.gravel) +
-          rect(55, 0, 240, H, 'url(#asph)') +
+          rect(55, 0, 240, H, asp) +
           line(55, 0, 55, H, C.white, 3) + line(295, 0, 295, H, C.white, 3) +
           line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3) +
           line(115, 0, 115, H, C.white, 3, '16 24') + line(235, 0, 235, H, C.white, 3, '16 24');
       case "oneway":
-        return o + rect(0, 0, W, H, C.sidewalk) + rect(85, 0, 180, H, 'url(#asph)') +
+        return o + rect(0, 0, W, H, C.sidewalk) + rect(85, 0, 180, H, asp) +
           line(85, 0, 85, H, C.curb, 3) + line(265, 0, 265, H, C.curb, 3) +
           line(145, 0, 145, H, C.white, 3, '16 24') + line(205, 0, 205, H, C.white, 3, '16 24');
       case "tram":
-        return o + rect(0, 0, W, H, C.sidewalk) + rect(55, 0, 240, H, 'url(#asph)') +
+        return o + rect(0, 0, W, H, C.sidewalk) + rect(55, 0, 240, H, asp) +
           line(55, 0, 55, H, C.curb, 3) + line(295, 0, 295, H, C.curb, 3) +
           line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3) +
           line(115, 0, 115, H, C.white, 3, '16 24') + line(235, 0, 235, H, C.white, 3, '16 24') +
           line(141, 0, 141, H, C.rail, 2) + line(149, 0, 149, H, C.rail, 2) +
           line(201, 0, 201, H, C.rail, 2) + line(209, 0, 209, H, C.rail, 2);
       case "median":
-        return o + rect(0, 0, W, H, vg) + rect(55, 0, 108, H, 'url(#asph)') + rect(163, 0, 24, H, vg) + rect(187, 0, 108, H, 'url(#asph)') +
+        return o + rect(0, 0, W, H, vg) + rect(55, 0, 108, H, asp) + rect(163, 0, 24, H, vg) + rect(187, 0, 108, H, asp) +
           line(109, 0, 109, H, C.white, 3, '16 24') + line(241, 0, 241, H, C.white, 3, '16 24');
       case "freeway":
         return o + rect(0, 0, W, H, vg) + rect(75, 0, 10, H, C.gravel) + rect(265, 0, 10, H, C.gravel) +
-          rect(85, 0, 180, H, 'url(#asph)') +
+          rect(85, 0, 180, H, asp) +
           line(85, 0, 85, H, C.white, 3) + line(265, 0, 265, H, C.white, 3) +
           line(145, 0, 145, H, C.white, 3, '16 24') + line(205, 0, 205, H, C.white, 3, '16 24');
       case "curb":
-        return o + rect(0, 0, W, H, C.sidewalk) + rect(95, 0, 160, H, 'url(#asph)') +
+        return o + rect(0, 0, W, H, C.sidewalk) + rect(95, 0, 160, H, asp) +
           line(95, 0, 95, H, C.curb, 3) + line(255, 0, 255, H, C.curb, 3) +
           line(175, 0, 175, H, C.yel, 3, '16 24');
       case "bridge":
         return o + rect(0, 0, W, H, '#1D3E5E') + rect(0, 180, W, 60, vg) +
-          rect(115, 0, 120, H, 'url(#asph)') +
+          rect(115, 0, 120, H, asp) +
           line(113, 0, 113, 180, C.curb, 5) + line(237, 0, 237, 180, C.curb, 5) +
           line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
       case "rail":
-        return o + rect(0, 0, W, H, vg) + rect(115, 0, 120, H, 'url(#asph)') +
+        return o + rect(0, 0, W, H, vg) + rect(115, 0, 120, H, asp) +
           line(175, 0, 175, H, C.yel, 3, '16 24') +
           rect(0, 68, W, 28, '#4A433B') + line(0, 74, W, 74, C.rail, 3) + line(0, 90, W, 90, C.rail, 3);
       case "work":
@@ -1453,14 +1869,14 @@
           '<polygon points="196,74 204,74 200,64"/><polygon points="196,104 204,104 200,94"/><polygon points="196,134 204,134 200,124"/>' +
           '</g>';
       case "tunnel":
-        return o + rect(0, 0, W, H, '#253240') + rect(115, 0, 120, H, 'url(#asph)') +
+        return o + rect(0, 0, W, H, '#253240') + rect(115, 0, 120, H, asp) +
           '<path d="M105 90 Q175 18 245 90 L245 0 L105 0 Z" fill="#181C22"/>' +
           '<path d="M115 90 Q175 30 235 90 L235 0 L115 0 Z" fill="#0B0D10"/>' +
           line(175, 90, 175, H, C.yel, 3, '16 24');
       case "inter":
       case "interx": {
         var ix = o + rect(0, 0, W, H, C.sidewalk) +
-          rect(115, 0, 120, H, 'url(#asph)') + rect(0, 62, W, 116, 'url(#asph)') +
+          rect(115, 0, 120, H, asp) + rect(0, 62, W, 116, asp) +
           line(115, 0, 115, 62, C.curb, 3) + line(235, 0, 235, 62, C.curb, 3) +
           line(115, 178, 115, H, C.curb, 3) + line(235, 178, 235, H, C.curb, 3) +
           line(0, 62, 115, 62, C.curb, 3) + line(235, 62, W, 62, C.curb, 3) +
@@ -1478,11 +1894,11 @@
       }
       case "round":
         return o + rect(0, 0, W, H, C.sidewalk) +
-          rect(140, 0, 70, H, 'url(#asph)') + rect(0, 85, W, 70, 'url(#asph)') +
+          rect(140, 0, 70, H, asp) + rect(0, 85, W, 70, asp) +
           '<circle cx="175" cy="120" r="76" fill="url(#asph)" stroke="' + C.curb + '" stroke-width="3"/>' +
           '<circle cx="175" cy="120" r="32" fill="' + C.verge + '" stroke="' + C.curb + '" stroke-width="3"/>';
       case "lot":
-        return o + rect(0, 0, W, H, C.sidewalk) + rect(85, 0, 180, H, 'url(#asph)') +
+        return o + rect(0, 0, W, H, C.sidewalk) + rect(85, 0, 180, H, asp) +
           line(175, 0, 175, H, C.white, 3, '16 24');
       default:
         return o + rect(0, 0, W, H, '#15181D');
@@ -1520,7 +1936,7 @@
       case "belt": ic = '<circle cx="175" cy="96" r="44" fill="#1E222A" stroke="#2A2F38" stroke-width="2"/><line x1="145" y1="68" x2="205" y2="124" stroke="#4C8DFF" stroke-width="10" stroke-linecap="round"/><rect x="167" y="88" width="16" height="16" rx="3" fill="#F2F4F7"/>'; break;
       case "child": ic = '<circle cx="175" cy="76" r="18" fill="#4C8DFF"/><path d="M148 134 Q175 102 202 134" fill="#4C8DFF"/>'; break;
       case "phone": ic = rect(151, 52, 48, 86, '#1E222A', ' rx="10" stroke="#FF5A5F" stroke-width="3"') + line(140, 62, 210, 128, '#FF5A5F', 4); break;
-      case "bac": ic = '<circle cx="175" cy="96" r="44" fill="#1E222A" stroke="#FF5A5F" stroke-width="3"/><text x="175" y="104" font-size="24" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">0.00</text>'; break;
+      case "bac": ic = '<circle cx="175" cy="96" r="44" fill="#1E222A" stroke="#FF5A5F" stroke-width="3"/><text x="175" y="104" font-size="24" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">BAC</text>'; break;
       case "pts": ic = '<circle cx="175" cy="96" r="44" fill="#1E222A" stroke="#4C8DFF" stroke-width="3"/><text x="175" y="105" font-size="26" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">PTS</text>'; break;
       case "clock": ic = '<circle cx="175" cy="96" r="42" fill="#1E222A" stroke="#4C8DFF" stroke-width="3"/><line x1="175" y1="96" x2="175" y2="70" stroke="#F2F4F7" stroke-width="4" stroke-linecap="round"/><line x1="175" y1="96" x2="196" y2="104" stroke="#4C8DFF" stroke-width="4" stroke-linecap="round"/>'; break;
       default: ic = '<circle cx="175" cy="96" r="40" fill="#1E222A" stroke="#4C8DFF" stroke-width="3"/><text x="175" y="104" font-size="22" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">G1</text>'; break;
