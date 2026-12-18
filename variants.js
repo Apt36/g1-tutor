@@ -1,4 +1,4 @@
-/* G1 Tutor v36: Rephrased repeat-question variants for Pass 2, Pass 3 & Review rounds (NEVER used on Mock).
+/* G1 Tutor v39: Rephrased repeat-question variants for Pass 2, Pass 3 & Review rounds (NEVER used on Mock).
    All variants are bot-written practice wording based 100% on the Official MTO Driver's Handbook. */
 window.G1_VAR = {
  "R001": [
@@ -10,7 +10,7 @@ window.G1_VAR = {
   "Is it ever legal to let someone else use your driver's licence?"
  ],
  "R003": [
-  "You are pulling out of a parking lot or driveway onto a busy street. Who goes first?",
+  "You are pulling out of a parking lot or driveway onto a busy street. What must you do?",
   "Before entering a roadway from a private driveway, what must you do?"
  ],
  "R004": [
@@ -42,8 +42,8 @@ window.G1_VAR = {
   "At a pedestrian crossover or school crossing with people crossing, how long must you wait?"
  ],
  "R042": [
-  "You reach a quiet residential corner with sidewalks but no painted crosswalk lines. Does a crosswalk still exist?",
-  "Is there legally a crosswalk at an intersection even when no white lines are painted on the road?"
+  "Does every legal crosswalk in Ontario have white lines painted on the road?",
+  "Must an intersection have painted white lines for a crosswalk to exist there?"
  ],
  "R045": [
   "When overtaking a cyclist on a city street, how much side space must you leave where practical?",
@@ -74,7 +74,7 @@ window.G1_VAR = {
   "You are behind a long tractor-trailer that swings left to make a right turn, leaving space on the right. What should you do?"
  ],
  "R057": [
-  "You just overtook a big rig on the highway. When is it safe to pull back into its lane?",
+  "You just overtook a big rig on the highway. What should you do before pulling back into its lane?",
   "Before merging back in front of a large transport truck you just passed, what must you do?"
  ],
  "R058": [
@@ -86,16 +86,16 @@ window.G1_VAR = {
   "You spot flashing yellow lights on top of a school bus ahead. What should you do?"
  ],
  "R062": [
-  "You are driving behind a school bus when its red lights flash and its stop arm swings out. What must you do?",
+  "You are driving behind a school bus when its red lights flash and its stop arm swings out. How far back must you stop?",
   "When a school bus ahead stops with flashing red lights, how far back must you stop?"
  ],
  "R063": [
-  "On a two-way road with no median, an oncoming school bus stops with flashing red lights. Must you stop too?",
-  "An approaching school bus activates its red lights and stop arm on an undivided road. What is required of you?"
+  "On a two-way road with no median, a school bus stops with flashing red lights. Which drivers must stop?",
+  "When a school bus activates its red lights and stop arm on an undivided road, who must stop?"
  ],
  "R064": [
-  "A school bus stops with flashing red lights on the opposite side of a highway divided by a median. Must you stop?",
-  "You are on a divided road with a median and see a stopped school bus on the other side. What is the rule?"
+  "A school bus stops with flashing red lights on a road divided by a median strip. Which vehicles must stop?",
+  "On a divided highway with a median, a school bus stops with red lights flashing. Who must stop?"
  ],
  "R065": [
   "You stopped for a school bus with flashing red lights. When are you allowed to start driving again?",
@@ -107,7 +107,7 @@ window.G1_VAR = {
  ],
  "R068": [
   "Two cars arrive at an all-way stop at the exact same moment. Who must yield?",
-  "When you and another driver reach a four-way stop together, who goes first?"
+  "When you and another driver reach a four-way stop together, who must yield?"
  ],
  "R071": [
   "You want to make a left turn at a green light. Who must you yield to before turning?",
@@ -118,12 +118,12 @@ window.G1_VAR = {
   "When there is no stop line at a stop sign, where should your front bumper stop?"
  ],
  "R077": [
-  "Red lights start flashing at a railway crossing ahead. What must you do?",
-  "At a train crossing with flashing red warning lights, where and how long must you stop?"
+  "Red lights start flashing at a railway crossing ahead. How far from the nearest rail or gate must you stop?",
+  "When stopping for an approaching train, what is the minimum distance you must keep from the nearest rail or gate?"
  ],
  "R079": [
-  "The crossing gates at a railway track are coming down. What is the rule?",
-  "May you drive around a lowered railway crossing gate if you do not see a train?"
+  "A train has passed and the railway crossing gate is rising, but it is not all the way up yet. What should you do?",
+  "The railway barrier is lifting after a train clears, though it has not fully risen. What must you do?"
  ],
  "R083": [
   "A school crossing guard steps out holding a stop sign. When may you proceed?",
@@ -135,7 +135,7 @@ window.G1_VAR = {
  ],
  "R089": [
   "Someone is walking across a pedestrian crossover. When can you legally drive on?",
-  "At a pedestrian crossover, is it enough to wait until the person clears your lane?"
+  "At a pedestrian crossover, when is it legal to start moving again?"
  ],
  "R098": [
   "When you enter a roundabout in Ontario, which direction does traffic circulate?",
@@ -151,7 +151,7 @@ window.G1_VAR = {
  ],
  "R112": [
   "A snow plow with flashing blue lights is clearing the road ahead. When is it safe to pass?",
-  "You come up behind a working snow plow with blue lights flashing. What should you do?"
+  "You come up behind a working snow plow with blue lights flashing. When are you allowed to pass it?"
  ],
  "R116": [
   "A car ahead on a two-lane road stops to turn left. When are you allowed to pass it on the right shoulder?",
@@ -162,8 +162,8 @@ window.G1_VAR = {
   "Can you pull onto the left shoulder to pass a slower car?"
  ],
  "R118": [
-  "On which types of roads or situations is passing another vehicle on the right allowed?",
-  "When is it legal in Ontario to overtake a vehicle on its right side?"
+  "Besides multi-lane and one-way roads, which vehicles may you legally pass on the right?",
+  "Aside from multi-lane or one-way streets, what kind of vehicle is it legal to overtake on the right?"
  ],
  "R119": [
   "A cyclist ahead shifts to one side of the lane while you want to pass. How should you pass safely?",
@@ -184,6 +184,10 @@ window.G1_VAR = {
  "R141": [
   "You are on a freeway acceleration lane about to enter fast highway traffic. How should you merge?",
   "What is the proper way to merge from an on-ramp onto a freeway?"
+ ],
+ "R146": [
+  "On a multi-lane highway like the 417, what is the far left lane meant for?",
+  "When driving on a freeway with three lanes going your way, how should you use the leftmost lane?"
  ],
  "R148": [
   "Even with two or more people inside, which vehicles are banned from HOV carpool lanes?",
@@ -218,7 +222,7 @@ window.G1_VAR = {
   "What is the most common reason cars start to skid on slippery roads?"
  ],
  "R197": [
-  "You see a large maintenance truck ahead with flashing blue lights in winter. What vehicle is it?",
+  "In winter, what colour flashing lights do Ontario snow plows display so drivers can spot them?",
   "What colour flashing lights do Ontario snow plows use?"
  ],
  "R198": [
@@ -234,12 +238,12 @@ window.G1_VAR = {
   "What is the demerit-point penalty for a tailgating conviction in Ontario?"
  ],
  "R240": [
-  "On a multi-lane highway like the 417, what is the far left lane meant for?",
-  "When driving on a freeway with three lanes going your way, how should you use the leftmost lane?"
+  "How long is your Ontario driver's licence suspended after a first Criminal Code conviction like impaired driving?",
+  "If a driver receives their first Criminal Code impaired driving conviction, what is the licence suspension period?"
  ],
  "R289": [
-  "You see a police car stopped with flashing lights on the highway shoulder ahead. What must you do?",
-  "What is required when passing a stopped emergency vehicle with lights flashing on a multi-lane road?"
+  "You are driving a stick-shift car and slowing down for a stopped emergency vehicle ahead. How should you slow down?",
+  "When approaching a stopped emergency vehicle in a manual-transmission car, what should you use to slow down?"
  ],
  "D003": [
   "As you drive past a row of parked cars on a city street, what sudden hazard should you watch for?",
@@ -278,7 +282,7 @@ window.G1_VAR = {
   "You are beside a bus bay and the city bus signals left to merge back into traffic. What is the law?"
  ],
  "S391": [
-  "A traffic light ahead is flashing green. What does that signal allow you to do in Ontario?",
+  "A traffic light ahead is flashing green. What does that signal indicate in Ontario?",
   "What does a flashing green traffic light mean on an Ontario road?"
  ],
  "S397": [
