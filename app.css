@@ -885,3 +885,132 @@ details.more summary { min-height: 40px; display: flex; align-items: center; fon
 .sbar { position: relative; height: 8px; border-radius: 4px; background: var(--progress-track); overflow: hidden; }
 .sbar .se { position: absolute; left: 0; top: 0; bottom: 0; background: var(--stroke); border-radius: 4px; }
 .sbar .st { position: absolute; left: 0; top: 0; bottom: 0; background: var(--correct); border-radius: 4px; }
+
+/* ---------- v36 True Scenario-Acting Looped Animations ---------- */
+.sc-svg .sc-truck-swing-cb { animation: scTruckSwingCb 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sc-svg .sc-truck-swing-tr { animation: scTruckSwingTr 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes scTruckSwingCb {
+  0%, 14% { transform: translate(0, 0) rotate(0deg); }
+  50%, 74% { transform: translate(-24px, -16px) rotate(-26deg); }
+  92%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes scTruckSwingTr {
+  0%, 14% { transform: translate(0, 0) rotate(0deg); }
+  50%, 74% { transform: translate(-9px, -6px) rotate(-11deg); }
+  92%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+.sc-svg.sc-post .sc-truck-turn-cb { animation: scTruckTurnCb 950ms cubic-bezier(.4, 0, .2, 1) forwards; transform-box: fill-box; transform-origin: center; }
+.sc-svg.sc-post .sc-truck-turn-tr { animation: scTruckTurnTr 950ms cubic-bezier(.4, 0, .2, 1) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes scTruckTurnCb {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(62px, 14px) rotate(88deg); }
+}
+@keyframes scTruckTurnTr {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(28px, -12px) rotate(42deg); }
+}
+
+.sc-svg .sc-bike-ride { animation: scBikeRide 2.6s ease-in-out infinite; }
+@keyframes scBikeRide {
+  0% { transform: translateY(10px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(10px); }
+}
+.sc-svg .sc-bike-swing { animation: scBikeSwing 3.4s ease-in-out infinite; }
+@keyframes scBikeSwing {
+  0%, 12% { transform: translate(0, 0); }
+  48%, 72% { transform: translate(-36px, -46px); }
+  92%, 100% { transform: translate(0, 0); }
+}
+.sc-svg .sc-door-open { animation: scDoorOpen 2.8s ease-in-out infinite; }
+@keyframes scDoorOpen {
+  0%, 15% { transform: rotate(52deg); opacity: .25; }
+  45%, 72% { transform: rotate(0deg); opacity: 1; }
+  90%, 100% { transform: rotate(52deg); opacity: .25; }
+}
+.sc-svg .sc-ped-walk { animation: scPedWalk 3.8s linear infinite; }
+@keyframes scPedWalk {
+  0% { transform: translateX(-28px); opacity: .2; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(74px); opacity: .2; }
+}
+.sc-svg .sc-paddle-wave { animation: scPaddleWave 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes scPaddleWave {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+.sc-svg .sc-pass-exit { animation: scPassExit 3s ease-in-out infinite; }
+@keyframes scPassExit {
+  0% { transform: translateX(0); opacity: 0; }
+  18% { opacity: 1; }
+  75% { transform: translateX(52px); opacity: 1; }
+  100% { transform: translateX(58px); opacity: 0; }
+}
+.sc-svg .sc-skid-loop { animation: scSkidLoop 2.8s ease-in-out infinite; }
+@keyframes scSkidLoop {
+  0%, 15% { transform: rotate(0deg); }
+  45% { transform: rotate(24deg) translateX(6px); }
+  70% { transform: rotate(-16deg) translateX(-4px); }
+  100% { transform: rotate(0deg); }
+}
+.sc-svg .sc-pass-car { animation: scPassCar 3.6s ease-in-out infinite; }
+@keyframes scPassCar {
+  0% { transform: translate(0, 0); opacity: .3; }
+  15% { opacity: 1; }
+  45% { transform: translate(-70px, -42px); }
+  85% { transform: translate(-70px, -148px); opacity: 1; }
+  100% { transform: translate(-70px, -162px); opacity: 0; }
+}
+.sc-svg .sc-blind-pulse { animation: scBlindPulse 1.8s ease-in-out infinite; }
+@keyframes scBlindPulse {
+  0%, 100% { opacity: .16; }
+  50% { opacity: .42; }
+}
+.sc-svg .sc-tail-creep { animation: scTailCreep 2.4s ease-in-out infinite; }
+@keyframes scTailCreep {
+  0%, 100% { transform: translateY(14px); }
+  50% { transform: translateY(-10px); }
+}
+
+.sc-svg.sc-post .sc-truck-swing-cb,
+.sc-svg.sc-post .sc-truck-swing-tr,
+.sc-svg.sc-post .sc-bike-ride,
+.sc-svg.sc-post .sc-bike-swing,
+.sc-svg.sc-post .sc-door-open,
+.sc-svg.sc-post .sc-ped-walk,
+.sc-svg.sc-post .sc-paddle-wave,
+.sc-svg.sc-post .sc-pass-exit,
+.sc-svg.sc-post .sc-skid-loop,
+.sc-svg.sc-post .sc-pass-car,
+.sc-svg.sc-post .sc-blind-pulse,
+.sc-svg.sc-post .sc-tail-creep {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-svg .sc-truck-swing-cb,
+  .sc-svg .sc-truck-swing-tr,
+  .sc-svg.sc-post .sc-truck-turn-cb,
+  .sc-svg.sc-post .sc-truck-turn-tr,
+  .sc-svg .sc-bike-ride,
+  .sc-svg .sc-bike-swing,
+  .sc-svg .sc-door-open,
+  .sc-svg .sc-ped-walk,
+  .sc-svg .sc-paddle-wave,
+  .sc-svg .sc-pass-exit,
+  .sc-svg .sc-skid-loop,
+  .sc-svg .sc-pass-car,
+  .sc-svg .sc-blind-pulse,
+  .sc-svg .sc-tail-creep {
+    animation: none !important;
+  }
+}
+
+/* Subtle Practice wording note on Pass 2/3/Review variants (never shown on Mock) */
+.vnote {
+  margin: -10px 0 10px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--text-3);
+}

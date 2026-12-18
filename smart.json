@@ -180,7 +180,7 @@
    ],
    "hs": "Driving along",
    "x": {
-    "p": "road2;car@150,63,0;you@90,97,0",
+    "p": "v:door_zone",
     "ex": "Parked cars on Preston? Watch for doors opening and cars pulling out."
    }
   },
@@ -469,7 +469,7 @@
    ],
    "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles",
    "x": {
-    "p": "inter;truck@150,90,0;you@180,140,-90",
+    "p": "v:truck_wide",
     "ex": "Truck swinging wide to turn right? Stay back until it clears."
    }
   },
@@ -565,7 +565,7 @@
    ],
    "hs": "Changing positions > Changing lanes",
    "x": {
-    "p": "road4;you@120,123,0;car@60,95,0",
+    "p": "v:lane_change",
     "ex": "Lane change? Mirrors, shoulder, signal, check again, glide over."
    }
   },
@@ -629,7 +629,7 @@
    ],
    "hs": "Driving along",
    "x": {
-    "p": "road4;car@90,95,0;you@140,123,0",
+    "p": "v:lane_change",
     "ex": "Car hiding in your blind spot? Ease off or speed up a little."
    }
   },
@@ -693,7 +693,7 @@
    ],
    "hs": "Driving at night and in bad weather > Skids",
    "x": {
-    "p": "road2+ice;you@140,100,25",
+    "p": "v:snow_skid",
     "ex": "Skidding? Ease off. Look and steer where you want to go."
    }
   },
@@ -725,7 +725,7 @@
    ],
    "hs": "Driving at night and in bad weather > Skids",
    "x": {
-    "p": "road2+snow;you@130,100,15",
+    "p": "v:snow_skid",
     "ex": "Slippery roads? Slow down first. Speed causes most skids."
    }
   },
@@ -1205,7 +1205,7 @@
    ],
    "hs": "Sharing the road with other road users > Sharing the road with municipal buses",
    "x": {
-    "p": "curb;rect@120,104,170,26,#6b7178;ln@120,104,290,104,#ffffff,2,6 5;bus@205,116,0;you@70,86,0;arrow@180,104,140,86,#ffd400,150,100",
+    "p": "v:bus_bay",
     "ex": "city bus signalling to leave the bay? Let it in."
    }
   },

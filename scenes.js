@@ -85,25 +85,37 @@
     you: function (a) { return carShape(C.you, true, a); },
     car: function (a) { return carShape(a === '2' ? C.car2 : C.car1, false, a === 'l' || a === 'r' ? a : ''); },
     red: function () { return carShape('#D9534F', false); },
-    truck: function () {
-      return '<g filter="url(#vsh)">' +
-        /* cab 30x22 at top */
+    truck: function (sig) {
+      var s = '<g filter="url(#vsh)">' +
         rect(-15, -43, 30, 22, '#C84B31', ' rx="5"') +
         '<polygon points="-12,-38 12,-38 10,-30 -10,-30" fill="#0D1726" opacity=".9"/>' +
         rect(-12, -43, 5, 3, '#FFF2C2', ' rx="1"') + rect(7, -43, 5, 3, '#FFF2C2', ' rx="1"') +
-        /* box 30x60 below 2px gap */
         rect(-15, -19, 30, 60, '#DDE1E6', ' rx="3" stroke="#9AA1AA" stroke-width="1"') +
-        rect(-12, 38, 5, 3, '#FF4D4D', ' rx="1"') + rect(7, 38, 5, 3, '#FF4D4D', ' rx="1"') +
-      '</g>';
+        rect(-12, 38, 5, 3, '#FF4D4D', ' rx="1"') + rect(7, 38, 5, 3, '#FF4D4D', ' rx="1"');
+      if (sig === 'r') {
+        s += '<circle class="sc-blink" cx="16" cy="-40" r="6" fill="#FFB020" opacity=".45"/><circle class="sc-blink" cx="16" cy="-40" r="3.5" fill="#FFB020"/>' +
+             '<circle class="sc-blink" cx="16" cy="39" r="5" fill="#FFB020" opacity=".4"/><circle class="sc-blink" cx="16" cy="39" r="3.2" fill="#FFB020"/>';
+      } else if (sig === 'l') {
+        s += '<circle class="sc-blink" cx="-16" cy="-40" r="6" fill="#FFB020" opacity=".45"/><circle class="sc-blink" cx="-16" cy="-40" r="3.5" fill="#FFB020"/>' +
+             '<circle class="sc-blink" cx="-16" cy="39" r="5" fill="#FFB020" opacity=".4"/><circle class="sc-blink" cx="-16" cy="39" r="3.2" fill="#FFB020"/>';
+      }
+      return s + '</g>';
     },
-    bus: function () {
-      return '<g filter="url(#vsh)">' +
+    bus: function (sig) {
+      var s = '<g filter="url(#vsh)">' +
         rect(-15, -48, 30, 96, '#F2F4F7', ' rx="6" stroke="#9AA1AA" stroke-width="1"') +
         rect(-15, -36, 3, 72, '#1E242D') + rect(12, -36, 3, 72, '#1E242D') +
         rect(-11, -44, 22, 8, '#0D1726', ' rx="2"') +
         rect(-12, -48, 5, 3, '#FFF2C2', ' rx="1"') + rect(7, -48, 5, 3, '#FFF2C2', ' rx="1"') +
-        rect(-12, 45, 5, 3, '#FF4D4D', ' rx="1"') + rect(7, 45, 5, 3, '#FF4D4D', ' rx="1"') +
-      '</g>';
+        rect(-12, 45, 5, 3, '#FF4D4D', ' rx="1"') + rect(7, 45, 5, 3, '#FF4D4D', ' rx="1"');
+      if (sig === 'l') {
+        s += '<circle class="sc-blink" cx="-16" cy="-42" r="7" fill="#FFB020" opacity=".45"/><circle class="sc-blink" cx="-16" cy="-42" r="3.8" fill="#FFB020"/>' +
+             '<circle class="sc-blink" cx="-16" cy="42" r="6" fill="#FFB020" opacity=".4"/><circle class="sc-blink" cx="-16" cy="42" r="3.5" fill="#FFB020"/>';
+      } else if (sig === 'r') {
+        s += '<circle class="sc-blink" cx="16" cy="-42" r="7" fill="#FFB020" opacity=".45"/><circle class="sc-blink" cx="16" cy="-42" r="3.8" fill="#FFB020"/>' +
+             '<circle class="sc-blink" cx="16" cy="42" r="6" fill="#FFB020" opacity=".4"/><circle class="sc-blink" cx="16" cy="42" r="3.5" fill="#FFB020"/>';
+      }
+      return s + '</g>';
     },
     sbus: function (a) {
       var fl = a === 'r' ? '#FF3B30' : a === 'y' ? '#FFB020' : '#7A5A00';
@@ -476,6 +488,367 @@
         o += pill(175, 224, 'One-way');
         break;
       }
+
+      case "truck_wide": {
+        hasMove = true;
+        /* City 4-way intersection: sidewalks + curbs, ZERO grass! */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(105, 0, 140, H, 'url(#asph)');
+        o += rect(0, 48, W, 94, 'url(#asph)');
+        /* Curbs around all 4 corners */
+        o += line(105, 0, 105, 48, C.curb, 3) + line(245, 0, 245, 48, C.curb, 3);
+        o += line(105, 142, 105, H, C.curb, 3) + line(245, 142, 245, H, C.curb, 3);
+        o += line(0, 48, 105, 48, C.curb, 3) + line(245, 48, W, 48, C.curb, 3);
+        o += line(0, 142, 105, 142, C.curb, 3) + line(245, 142, W, 142, C.curb, 3);
+        /* Double yellow centre lines */
+        o += line(173, 0, 173, 44, C.yel, 3) + line(177, 0, 177, 44, C.yel, 3);
+        o += line(173, 148, 173, H, C.yel, 3) + line(177, 148, 177, H, C.yel, 3);
+        o += line(0, 93, 98, 93, C.yel, 3) + line(0, 97, 98, 97, C.yel, 3);
+        o += line(252, 93, W, 93, C.yel, 3) + line(252, 97, W, 97, C.yel, 3);
+        /* Crosswalk & stop line */
+        o += crosswalk(108, 140, 134, 12, true);
+        o += line(178, 156, 243, 156, C.white, 4);
+        /* Articulated big rig: separate trailer + cab with blinking RIGHT signal */
+        var trailer = '<g filter="url(#vsh)">' +
+          rect(-15, -34, 30, 62, '#DDE1E6', ' rx="3" stroke="#9AA1AA" stroke-width="1"') +
+          rect(-12, 25, 5, 3, '#FF4D4D', ' rx="1"') + rect(7, 25, 5, 3, '#FF4D4D', ' rx="1"') +
+          '<circle class="sc-blink" cx="16" cy="26" r="5" fill="#FFB020" opacity=".4"/><circle class="sc-blink" cx="16" cy="26" r="3" fill="#FFB020"/>' +
+        '</g>';
+        var cab = '<g filter="url(#vsh)">' +
+          rect(-15, -13, 30, 24, '#C84B31', ' rx="5"') +
+          '<polygon points="-12,-8 12,-8 10,0 -10,0" fill="#0D1726" opacity=".9"/>' +
+          rect(-12, -13, 5, 3, '#FFF2C2', ' rx="1"') + rect(7, -13, 5, 3, '#FFF2C2', ' rx="1"') +
+          '<circle class="sc-blink" cx="16" cy="-10" r="7" fill="#FFB020" opacity=".5"/><circle class="sc-blink" cx="16" cy="-10" r="3.8" fill="#FFB020"/>' +
+        '</g>';
+        if (rev) {
+          /* Post-answer: trailer swings right across the trap gap while YOU stay well back */
+          o += '<path d="M 212 132 Q 238 118 296 118" fill="none" stroke="#FF5A5F" stroke-width="3" stroke-dasharray="5 5" opacity=".85"/>';
+          o += xmark(236, 142);
+          o += '<g class="sc-truck-turn-tr">' + g(204, 120, -10, trailer) + '</g>';
+          o += '<g class="sc-truck-turn-cb">' + g(192, 78, -24, cab) + '</g>';
+          o += g(212, 206, 0, V.you());
+          o += checkMark(212, 174);
+        } else {
+          /* Pre-answer: cab visibly swings wide LEFT with RIGHT blinker on, opening the right-side trap gap */
+          o += '<g class="sc-truck-swing-tr">' + g(212, 124, 0, trailer) + '</g>';
+          o += '<g class="sc-truck-swing-cb">' + g(212, 82, 0, cab) + '</g>';
+          o += g(212, 206, 0, V.you());
+          o += pill(298, 74, 'Right signal') + leader(264, 74, 228, 74);
+          o += pill(296, 206, 'YOU') + leader(276, 206, 228, 206);
+        }
+        break;
+      }
+
+      case "bus_bay": {
+        hasMove = true;
+        /* City street with sidewalks + curbs BOTH sides (ZERO grass!) and indented bus-bay cutout on right */
+        o += rect(0, 0, W, H, C.sidewalk);
+        /* Main road asphalt x=75..225 (oncoming 75..150, your lane 150..225) */
+        o += rect(75, 0, 150, H, 'url(#asph)');
+        /* Indented bus bay cutout carved into right sidewalk: x=225..272, y=54..160 with smooth tapers */
+        o += '<polygon points="225,38 272,58 272,156 225,176" fill="url(#asph)"/>';
+        /* Curbs: left straight curb, right curb tracing around the indented bay */
+        o += line(75, 0, 75, H, C.curb, 3);
+        o += '<polyline points="225,0 225,38 272,58 272,156 225,176 225,240" fill="none" stroke="' + C.curb + '" stroke-width="3" stroke-linejoin="round"/>';
+        /* Static white dashed bay-edge line (NOT scrolling!) */
+        o += line(225, 42, 225, 172, C.white, 2.5, '10 10');
+        /* Double yellow centre line */
+        o += line(148, 0, 148, H, C.yel, 3) + line(152, 0, 152, H, C.yel, 3);
+        /* Direction arrows */
+        o += dirArrow(112, 26, false) + dirArrow(188, 26, true);
+        if (rev) {
+          /* Post-answer: YOU yields behind while bus pulls smoothly out of bay into right lane */
+          o += trailPath('M 248 108 Q 248 62 188 46', true);
+          o += '<g class="sc-move" style="--mx:-60px;--my:-56px">' + g(248, 108, 0, V.bus('l')) + '</g>';
+          o += g(188, 196, 0, V.you());
+          o += checkMark(188, 156);
+        } else {
+          /* Pre-answer: bus sits STOPPED inside indented bay with left blinker flashing; YOU approaches in right lane */
+          o += g(248, 108, 0, V.bus('l'));
+          o += g(188, 196, 0, V.you());
+          o += pill(311, 108, 'Bus bay') + leader(284, 108, 272, 108);
+          o += pill(112, 196, 'YOU') + leader(132, 196, 170, 196);
+        }
+        break;
+      }
+
+      case "cyclist_pass": {
+        hasMove = true;
+        /* City street with sidewalks + curbs, ZERO grass */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(85, 0, 180, H, 'url(#asph)');
+        o += line(85, 0, 85, H, C.curb, 3) + line(265, 0, 265, H, C.curb, 3);
+        o += line(173, 0, 173, H, C.yel, 3, '16 24', 'sc-dash');
+        /* Cyclist pedalling smoothly up right side of lane */
+        o += '<g class="sc-bike-ride">' + g(244, 106, 0, V.bike()) + '</g>';
+        if (rev) {
+          o += trailPath('M 218 194 Q 190 156 190 106 Q 190 60 218 32', true);
+          o += '<g class="sc-move" style="--mx:-28px;--my:-92px">' + g(218, 194, 0, V.you('l')) + '</g>';
+          o += distMark(204, 106, 238, 106, '1 m');
+        } else {
+          o += g(218, 194, 0, V.you());
+          o += pill(306, 106, 'Cyclist') + leader(280, 106, 252, 106);
+          o += pill(132, 194, 'YOU') + leader(152, 194, 200, 194);
+        }
+        break;
+      }
+
+      case "cyclist_hand": {
+        hasMove = true;
+        /* City street approaching right turn */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(95, 0, 150, H, 'url(#asph)');
+        o += rect(245, 42, 105, 86, 'url(#asph)');
+        o += line(95, 0, 95, H, C.curb, 3);
+        o += line(245, 0, 245, 42, C.curb, 3) + line(245, 128, 245, H, C.curb, 3);
+        o += line(245, 42, W, 42, C.curb, 3) + line(245, 128, W, 128, C.curb, 3);
+        o += line(168, 0, 168, H, C.yel, 3) + line(172, 0, 172, H, C.yel, 3);
+        o += '<g class="sc-bike-ride">' + g(222, 126, 0, V.bike()) + '<circle class="sc-blink" cx="222" cy="126" r="13" fill="none" stroke="#FFB020" stroke-width="2.5"/></g>';
+        o += g(208, 196, 0, V.you());
+        if (rev) {
+          o += trailPath('M 222 126 Q 222 86 296 86', true);
+        } else {
+          o += pill(296, 152, 'Turning right') + leader(264, 144, 234, 130);
+          o += pill(132, 196, 'YOU') + leader(152, 196, 190, 196);
+        }
+        break;
+      }
+
+      case "cyclist_swing": {
+        hasMove = true;
+        /* City street with storm grate hazard on right edge; cyclist swings out around it */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(85, 0, 180, H, 'url(#asph)');
+        o += line(85, 0, 85, H, C.curb, 3) + line(265, 0, 265, H, C.curb, 3);
+        o += line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
+        /* Storm grate / rough pavement hazard near right curb */
+        o += rect(244, 78, 18, 28, '#1E222A', ' rx="2" stroke="#9AA1AA" stroke-width="1.2"');
+        o += line(247, 82, 247, 102, '#6B7380', 1.5) + line(252, 82, 252, 102, '#6B7380', 1.5) + line(257, 82, 257, 102, '#6B7380', 1.5);
+        /* Cyclist swinging smoothly left toward middle of lane */
+        o += '<g class="sc-bike-swing">' + g(246, 142, 0, V.bike()) + '</g>';
+        o += g(218, 198, 0, V.you());
+        if (rev) {
+          o += checkMark(218, 162);
+          o += pill(306, 92, 'Hazard') + leader(282, 92, 264, 92);
+        } else {
+          o += pill(306, 92, 'Grate') + leader(284, 92, 264, 92);
+          o += pill(132, 198, 'YOU') + leader(152, 198, 200, 198);
+        }
+        break;
+      }
+
+      case "door_zone": {
+        hasMove = true;
+        /* City street with parked cars along right curb (STATIC road, ZERO grass!) */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(65, 0, 220, H, 'url(#asph)');
+        o += line(65, 0, 65, H, C.curb, 3) + line(285, 0, 285, H, C.curb, 3);
+        o += line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
+        /* Parked cars on right curb */
+        o += g(262, 54, 0, V.car('2')) + g(262, 188, 0, V.car('2'));
+        /* Middle parked car with driver-side door swinging open into the lane */
+        o += g(262, 120, 0, V.car());
+        o += '<g class="sc-door-open" style="transform-origin:249px 110px">' +
+          '<line x1="249" y1="110" x2="232" y2="122" stroke="#FF5A5F" stroke-width="4" stroke-linecap="round"/>' +
+        '</g>';
+        /* Approaching cyclist */
+        o += '<g class="sc-bike-ride">' + g(228, 178, 0, V.bike()) + '</g>';
+        o += g(204, 196, 0, V.you());
+        if (rev) {
+          o += xmark(236, 120);
+          o += checkMark(204, 152);
+        } else {
+          o += pill(316, 120, 'Parked') + leader(290, 120, 276, 120);
+          o += pill(120, 196, 'YOU') + leader(140, 196, 186, 196);
+        }
+        break;
+      }
+
+      case "ped_crosswalk": {
+        hasMove = true;
+        /* City 4-lane street with white crosswalk bars, stopped car in next lane, pedestrian walking across */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(55, 0, 240, H, 'url(#asph)');
+        o += line(55, 0, 55, H, C.curb, 3) + line(295, 0, 295, H, C.curb, 3);
+        o += line(173, 0, 173, 62, C.yel, 3) + line(177, 0, 177, 62, C.yel, 3);
+        o += line(173, 108, 173, H, C.yel, 3) + line(177, 108, 177, H, C.yel, 3);
+        o += line(115, 0, 115, 62, C.white, 3, '16 24') + line(115, 108, 115, H, C.white, 3, '16 24');
+        o += line(235, 0, 235, 62, C.white, 3, '16 24') + line(235, 108, 235, H, C.white, 3, '16 24');
+        /* Crosswalk bars + stop line */
+        o += crosswalk(60, 74, 230, 22, true);
+        o += line(178, 106, 293, 106, C.white, 5);
+        /* Car in adjacent lane STOPPED at crosswalk */
+        o += g(205, 140, 0, V.car());
+        /* Pedestrian walking across crosswalk */
+        o += '<g class="sc-ped-walk">' + g(150, 85, 0, V.ped()) + '</g>';
+        if (rev) {
+          o += xmark(265, 92);
+          o += '<g class="sc-move" style="--mx:0px;--my:-52px">' + g(265, 196, 0, V.you()) + '</g>';
+          o += checkMark(265, 118);
+        } else {
+          o += g(265, 196, 0, V.you());
+          o += pill(85, 140, 'Stopped') + leader(114, 140, 190, 140);
+          o += pill(318, 196, 'YOU') + leader(298, 196, 280, 196);
+        }
+        break;
+      }
+
+      case "crossing_guard": {
+        hasMove = true;
+        /* School zone city street with crossing guard holding red STOP paddle + kids crossing */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(75, 0, 200, H, 'url(#asph)');
+        o += line(75, 0, 75, H, C.curb, 3) + line(275, 0, 275, H, C.curb, 3);
+        o += line(173, 0, 173, 62, C.yel, 3) + line(177, 0, 177, 62, C.yel, 3);
+        o += line(173, 112, 173, H, C.yel, 3) + line(177, 112, 177, H, C.yel, 3);
+        o += crosswalk(80, 74, 190, 24, true);
+        o += line(178, 108, 273, 108, C.white, 5);
+        /* Crossing guard in hi-vis vest holding red octagon STOP sign */
+        o += g(175, 86, 0, '<circle cx="0" cy="0" r="8" fill="#2FBF71" stroke="#F4F5F7" stroke-width="1.5"/>' +
+          '<g class="sc-paddle-wave"><polygon points="10,-10 18,-10 22,-6 22,2 18,6 10,6 6,2 6,-6" fill="#DA291C" stroke="#F4F5F7" stroke-width="1.4"/>' +
+          '<text x="14" y="0" font-size="5" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui">STOP</text></g>');
+        /* Children crossing */
+        o += '<g class="sc-ped-walk">' + g(126, 86, 0, V.ped()) + g(142, 86, 0, V.ped()) + '</g>';
+        o += g(225, 194, 0, V.you());
+        if (rev) {
+          o += checkMark(225, 134);
+        } else {
+          o += pill(40, 86, 'Guard') + leader(62, 86, 162, 86);
+          o += pill(310, 194, 'YOU') + leader(290, 194, 240, 194);
+        }
+        break;
+      }
+
+      case "tram_stop": {
+        hasMove = true;
+        /* City street with TTC streetcar STOPPED, doors open, passengers stepping to right curb */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(55, 0, 240, H, 'url(#asph)');
+        o += line(55, 0, 55, H, C.curb, 3) + line(295, 0, 295, H, C.curb, 3);
+        o += line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
+        o += line(115, 0, 115, H, C.white, 3, '16 24') + line(235, 0, 235, H, C.white, 3, '16 24');
+        o += line(141, 0, 141, H, C.rail, 2) + line(149, 0, 149, H, C.rail, 2);
+        o += line(201, 0, 201, H, C.rail, 2) + line(209, 0, 209, H, C.rail, 2);
+        /* Stopped streetcar */
+        o += g(205, 86, 0, V.street());
+        /* Passengers exiting right doors toward curb */
+        o += '<g class="sc-pass-exit">' + g(228, 76, 0, V.ped()) + g(228, 108, 0, V.ped()) + '</g>';
+        o += g(265, 196, 0, V.you());
+        if (rev) {
+          o += distMark(245, 116, 245, 172, '2 m');
+          o += checkMark(265, 158);
+        } else {
+          o += pill(115, 86, 'Doors open') + leader(152, 86, 186, 86);
+          o += pill(320, 196, 'YOU') + leader(300, 196, 280, 196);
+        }
+        break;
+      }
+
+      case "snow_skid": {
+        hasMove = true;
+        /* Snowy/icy two-lane road: car rear end fishtailing right in a loop */
+        o += rect(0, 0, W, H, '#2A3540');
+        o += rect(95, 0, 10, H, C.gravel) + rect(245, 0, 10, H, C.gravel);
+        o += rect(105, 0, 140, H, '#3A424D');
+        o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+        /* Icy patch */
+        o += '<ellipse cx="210" cy="148" rx="34" ry="26" fill="#93C5FD" opacity=".24"/>';
+        o += weather(['snow']);
+        if (rev) {
+          o += trailPath('M 210 154 Q 214 114 210 58', true);
+          o += '<g class="sc-move" style="--mx:0px;--my:-78px">' + g(210, 154, 0, V.you()) + '</g>';
+        } else {
+          o += '<g class="sc-skid-loop" style="transform-origin:210px 140px">' + g(210, 154, 0, V.you()) + '</g>';
+          o += pill(138, 154, 'Rear sliding') + leader(174, 154, 194, 154);
+        }
+        break;
+      }
+
+      case "pass_yield": {
+        hasMove = true;
+        /* Two-lane rural road: silver car behind pulls left to pass you */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(95, 0, 10, H, C.gravel) + rect(245, 0, 10, H, C.gravel);
+        o += rect(105, 0, 140, H, 'url(#asph)');
+        o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
+        o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+        o += '<g class="sc-pass-car">' + g(210, 196, 0, V.car('l')) + '</g>';
+        if (rev) {
+          o += trailPath('M 210 118 Q 226 98 226 68', true);
+          o += '<g class="sc-move" style="--mx:16px;--my:-38px">' + g(210, 118, 0, V.you()) + '</g>';
+        } else {
+          o += g(210, 118, 0, V.you());
+          o += pill(296, 118, 'YOU') + leader(276, 118, 226, 118);
+          o += pill(54, 178, 'Passing') + leader(84, 178, 134, 166);
+        }
+        break;
+      }
+
+      case "lane_change": {
+        hasMove = true;
+        /* 3-lane highway with car riding in your left blind spot */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(75, 0, 10, H, C.gravel) + rect(265, 0, 10, H, C.gravel);
+        o += rect(85, 0, 180, H, 'url(#asph)');
+        o += line(85, 0, 85, H, C.white, 3) + line(265, 0, 265, H, C.white, 3);
+        o += line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+        /* Blind spot wedge on left rear of YOU */
+        o += '<polygon class="sc-blind-pulse" points="162,134 102,118 102,188 162,162" fill="#FF5A5F" opacity=".26"/>';
+        o += g(115, 156, 0, V.car());
+        if (rev) {
+          o += trailPath('M 175 134 Q 175 96 175 64', true);
+          o += '<g class="sc-move" style="--mx:0px;--my:-58px">' + g(175, 134, 0, V.you('l')) + '</g>';
+          o += checkMark(175, 42);
+        } else {
+          o += g(175, 134, 0, V.you('l'));
+          o += pill(44, 156, 'Blind spot') + leader(80, 156, 100, 156);
+          o += pill(306, 134, 'YOU') + leader(286, 134, 192, 134);
+        }
+        break;
+      }
+
+      case "tailgate": {
+        hasMove = true;
+        /* Road with close tailgater creeping up behind */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(85, 0, 10, H, C.gravel) + rect(255, 0, 10, H, C.gravel);
+        o += rect(95, 0, 160, H, 'url(#asph)');
+        o += line(95, 0, 95, H, C.white, 3) + line(255, 0, 255, H, C.white, 3);
+        o += line(175, 0, 175, H, C.white, 3, '16 24', 'sc-dash');
+        o += g(215, 76, 0, V.car());
+        if (rev) {
+          o += '<g class="sc-move" style="--mx:0px;--my:44px">' + g(215, 134, 0, V.you()) + '</g>';
+          o += distMark(192, 102, 192, 154, '2 sec');
+          o += checkMark(215, 128);
+        } else {
+          o += '<g class="sc-tail-creep">' + g(215, 136, 0, V.you()) + '</g>';
+          o += pill(302, 136, 'Too close') + leader(268, 136, 232, 136);
+        }
+        break;
+      }
+
+      case "truck_pass_back": {
+        hasMove = true;
+        /* 3-lane highway: YOU ahead of transport truck in left lane, need extra room before returning right */
+        o += rect(0, 0, W, H, C.verge);
+        o += rect(75, 0, 10, H, C.gravel) + rect(265, 0, 10, H, C.gravel);
+        o += rect(85, 0, 180, H, 'url(#asph)');
+        o += line(85, 0, 85, H, C.white, 3) + line(265, 0, 265, H, C.white, 3);
+        o += line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash');
+        o += line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+        o += g(235, 176, 0, V.truck());
+        if (rev) {
+          o += trailPath('M 175 118 L 175 64 Q 175 40 235 38', true);
+          o += '<g class="sc-move" style="--mx:60px;--my:-78px">' + g(175, 118, 0, V.you('r')) + '</g>';
+          o += distMark(210, 66, 210, 132, 'Extra room');
+        } else {
+          o += g(175, 118, 0, V.you('r'));
+          o += pill(115, 118, 'YOU') + leader(134, 118, 158, 118);
+        }
+        break;
+      }
     }
     return '<svg class="sc-svg' + (rev ? ' sc-post' : ' sc-pre') + '" viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Road diagram"' + (hasMove ? ' data-has-move="1"' : '') + '>' + o + '</svg>';
   }
@@ -489,7 +862,7 @@
         return o + rect(0, 0, W, H, vg) + rect(105, 0, 10, H, C.gravel) + rect(235, 0, 10, H, C.gravel) +
           rect(115, 0, 120, H, 'url(#asph)') +
           line(115, 0, 115, H, C.white, 3) + line(235, 0, 235, H, C.white, 3) +
-          line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+          line(175, 0, 175, H, C.yel, 3, '16 24');
       case "road2s":
         return o + rect(0, 0, W, H, vg) + rect(105, 0, 10, H, C.gravel) + rect(235, 0, 10, H, C.gravel) +
           rect(115, 0, 120, H, 'url(#asph)') +
@@ -500,30 +873,30 @@
           rect(55, 0, 240, H, 'url(#asph)') +
           line(55, 0, 55, H, C.white, 3) + line(295, 0, 295, H, C.white, 3) +
           line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3) +
-          line(115, 0, 115, H, C.white, 3, '16 24', 'sc-dash') + line(235, 0, 235, H, C.white, 3, '16 24', 'sc-dash');
+          line(115, 0, 115, H, C.white, 3, '16 24') + line(235, 0, 235, H, C.white, 3, '16 24');
       case "oneway":
         return o + rect(0, 0, W, H, C.sidewalk) + rect(85, 0, 180, H, 'url(#asph)') +
           line(85, 0, 85, H, C.curb, 3) + line(265, 0, 265, H, C.curb, 3) +
-          line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash') + line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+          line(145, 0, 145, H, C.white, 3, '16 24') + line(205, 0, 205, H, C.white, 3, '16 24');
       case "tram":
         return o + rect(0, 0, W, H, C.sidewalk) + rect(55, 0, 240, H, 'url(#asph)') +
           line(55, 0, 55, H, C.curb, 3) + line(295, 0, 295, H, C.curb, 3) +
           line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3) +
-          line(115, 0, 115, H, C.white, 3, '16 24', 'sc-dash') + line(235, 0, 235, H, C.white, 3, '16 24', 'sc-dash') +
+          line(115, 0, 115, H, C.white, 3, '16 24') + line(235, 0, 235, H, C.white, 3, '16 24') +
           line(141, 0, 141, H, C.rail, 2) + line(149, 0, 149, H, C.rail, 2) +
           line(201, 0, 201, H, C.rail, 2) + line(209, 0, 209, H, C.rail, 2);
       case "median":
         return o + rect(0, 0, W, H, vg) + rect(55, 0, 108, H, 'url(#asph)') + rect(163, 0, 24, H, vg) + rect(187, 0, 108, H, 'url(#asph)') +
-          line(109, 0, 109, H, C.white, 3, '16 24', 'sc-dash') + line(241, 0, 241, H, C.white, 3, '16 24', 'sc-dash');
+          line(109, 0, 109, H, C.white, 3, '16 24') + line(241, 0, 241, H, C.white, 3, '16 24');
       case "freeway":
         return o + rect(0, 0, W, H, vg) + rect(75, 0, 10, H, C.gravel) + rect(265, 0, 10, H, C.gravel) +
           rect(85, 0, 180, H, 'url(#asph)') +
           line(85, 0, 85, H, C.white, 3) + line(265, 0, 265, H, C.white, 3) +
-          line(145, 0, 145, H, C.white, 3, '16 24', 'sc-dash') + line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
+          line(145, 0, 145, H, C.white, 3, '16 24') + line(205, 0, 205, H, C.white, 3, '16 24');
       case "curb":
         return o + rect(0, 0, W, H, C.sidewalk) + rect(95, 0, 160, H, 'url(#asph)') +
           line(95, 0, 95, H, C.curb, 3) + line(255, 0, 255, H, C.curb, 3) +
-          line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
+          line(175, 0, 175, H, C.yel, 3, '16 24');
       case "bridge":
         return o + rect(0, 0, W, H, '#1D3E5E') + rect(0, 180, W, 60, vg) +
           rect(115, 0, 120, H, 'url(#asph)') +
@@ -531,7 +904,7 @@
           line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
       case "rail":
         return o + rect(0, 0, W, H, vg) + rect(115, 0, 120, H, 'url(#asph)') +
-          line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash') +
+          line(175, 0, 175, H, C.yel, 3, '16 24') +
           rect(0, 68, W, 28, '#4A433B') + line(0, 74, W, 74, C.rail, 3) + line(0, 90, W, 90, C.rail, 3);
       case "work":
         return genericBg("road2", night) +
@@ -542,7 +915,7 @@
         return o + rect(0, 0, W, H, '#253240') + rect(115, 0, 120, H, 'url(#asph)') +
           '<path d="M105 90 Q175 18 245 90 L245 0 L105 0 Z" fill="#181C22"/>' +
           '<path d="M115 90 Q175 30 235 90 L235 0 L115 0 Z" fill="#0B0D10"/>' +
-          line(175, 90, 175, H, C.yel, 3, '16 24', 'sc-dash');
+          line(175, 90, 175, H, C.yel, 3, '16 24');
       case "inter":
       case "interx": {
         var ix = o + rect(0, 0, W, H, C.sidewalk) +
@@ -712,5 +1085,67 @@
     return '<svg class="sc-svg" viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sign shape">' + out + '</svg>';
   }
 
-  window.G1_SCENE = { render: render, shape: shape };
+    /* Helper for anim.js: horizontal vehicle shapes (front = RIGHT / +X) using Saul dark-mode V shapes */
+  function obj(kind, x, y, rot, a) {
+    var fn = V[kind];
+    if (!fn) {
+      if (kind === 'stop') return stopSign(x || 0, y || 0);
+      return '';
+    }
+    var r = (rot || 0) + 90;
+    return '<g transform="translate(' + (x || 0) + ' ' + (y || 0) + ') rotate(' + r + ') scale(0.78)">' + fn(a) + '</g>';
+  }
+  /* Dark-mode Saul horizontal backgrounds (320x160 coords inside 350x240 canvas) for anim.js */
+  function animBg(name) {
+    var o = defs();
+    if (name === 'inter') {
+      return o + rect(-15, -40, W, H, C.sidewalk) +
+        rect(118, -40, 84, H, 'url(#asph)') + rect(-15, 38, W, 84, 'url(#asph)') +
+        line(118, -40, 118, 38, C.curb, 3) + line(202, -40, 202, 38, C.curb, 3) +
+        line(118, 122, 118, 200, C.curb, 3) + line(202, 122, 202, 200, C.curb, 3) +
+        line(-15, 38, 118, 38, C.curb, 3) + line(202, 38, 335, 38, C.curb, 3) +
+        line(-15, 122, 118, 122, C.curb, 3) + line(202, 122, 335, 122, C.curb, 3) +
+        line(160, -40, 160, 34, C.yel, 2.5) + line(160, 126, 160, 200, C.yel, 2.5) +
+        line(-15, 80, 114, 80, C.yel, 2.5) + line(206, 80, 335, 80, C.yel, 2.5);
+    }
+    if (name === 'round') {
+      return o + rect(-15, -40, W, H, C.sidewalk) +
+        rect(134, -40, 52, H, 'url(#asph)') + rect(-15, 54, W, 52, 'url(#asph)') +
+        '<circle cx="160" cy="80" r="62" fill="url(#asph)" stroke="' + C.curb + '" stroke-width="3"/>' +
+        '<circle cx="160" cy="80" r="24" fill="' + C.verge + '" stroke="' + C.curb + '" stroke-width="3"/>';
+    }
+    if (name === 'rail') {
+      return o + rect(-15, -40, W, H, C.verge) +
+        rect(-15, 42, W, 76, 'url(#asph)') +
+        line(-15, 42, 335, 42, C.white, 2.5) + line(-15, 118, 335, 118, C.white, 2.5) +
+        line(-15, 80, 335, 80, C.yel, 2.5, '12 12') +
+        rect(200, -40, 26, H, '#4A4F55') +
+        line(206, -40, 206, 200, C.rail, 3) + line(220, -40, 220, 200, C.rail, 3);
+    }
+    if (name === 'median') {
+      return o + rect(-15, -40, W, H, C.verge) +
+        rect(-15, 22, W, 46, 'url(#asph)') + rect(-15, 68, W, 24, C.verge) + rect(-15, 92, W, 46, 'url(#asph)') +
+        line(-15, 22, 335, 22, C.white, 2.5) + line(-15, 138, 335, 138, C.white, 2.5) +
+        line(-15, 45, 335, 45, C.white, 2, '12 14') + line(-15, 115, 335, 115, C.white, 2, '12 14');
+    }
+    if (name === 'freeway' || name === 'merge') {
+      return o + rect(-15, -40, W, H, C.verge) +
+        rect(-15, 26, W, 108, 'url(#asph)') +
+        line(-15, 26, 335, 26, C.white, 2.5) + line(-15, 134, 335, 134, C.white, 2.5) +
+        line(-15, 62, 335, 62, C.white, 2, '14 18') + line(-15, 98, 335, 98, C.white, 2, '14 18');
+    }
+    if (name === 'oneway') {
+      return o + rect(-15, -40, W, H, C.sidewalk) +
+        rect(-15, 26, W, 108, 'url(#asph)') +
+        line(-15, 26, 335, 26, C.curb, 3) + line(-15, 134, 335, 134, C.curb, 3) +
+        line(-15, 62, 335, 62, C.white, 2, '14 18') + line(-15, 98, 335, 98, C.white, 2, '14 18');
+    }
+    /* road2 / default */
+    return o + rect(-15, -40, W, H, C.verge) +
+      rect(-15, 42, W, 76, 'url(#asph)') +
+      line(-15, 42, 335, 42, C.white, 2.5) + line(-15, 118, 335, 118, C.white, 2.5) +
+      line(-15, 80, 335, 80, C.yel, 2.5, '12 12');
+  }
+
+  window.G1_SCENE = { render: render, shape: shape, obj: obj, animBg: animBg };
 })();

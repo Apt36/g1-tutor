@@ -21,7 +21,7 @@
   function line(x1, y1, x2, y2, s, w, d) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + s + '" stroke-width="' + (w || 2) + '"' + (d ? ' stroke-dasharray="' + d + '"' : "") + "/>"; }
   function grp(x, y, r, inner) { return '<g transform="translate(' + x + " " + y + ")" + (r ? " rotate(" + r + ")" : "") + '">' + inner + "</g>"; }
   function obj(k, a) { return S.obj(k, 0, 0, 0, a); }
-  function base(spec) { return S.render(spec, "", true).replace(/<\/svg>$/, ""); }
+  function base(spec) { var bg = (spec || "road2").split(";")[0].split("+")[0]; return S.animBg ? S.animBg(bg) : ""; }
   var DIM = { r: "#4a1512", y: "#4a3a0a", g: "#0f3a1c", b: "#10224a" }, BRI = { r: "#ff3b30", y: "#ffcc00", g: "#34c759", b: "#3b82f6", a: "#ffb000" };
   /* a lamp that blinks: ph = 0 starts lit, 1 starts dark. per = seconds for one on/off cycle */
   function lamp(x, y, r, c, ph, per, glow) {
@@ -100,11 +100,11 @@
     return arm(186, 118, -1) + post(186, 120) + arm(240, 42, 1) + post(240, 12);
   }
   function lightHead(i, col) {
-    var ys = [26, 50, 74], cs = ["r", "y", "g"], o = rect(0, 0, 100, 100, "#dbe4ee") + rect(32, 6, 36, 88, "#1a1a1a", ' rx="8" stroke="#000"');
+    var ys = [26, 50, 74], cs = ["r", "y", "g"], o = rect(-125, -70, 350, 240, "#15181D") + rect(32, 6, 36, 88, "#0B0D10", ' rx="8" stroke="#2A2F38" stroke-width="2"');
     for (var k = 0; k < 3; k++) o += k === i ? lamp(50, ys[k], 10, col, 0, 1, 1) : '<circle cx="50" cy="' + ys[k] + '" r="10" fill="' + DIM[cs[k]] + '" stroke="#fff" stroke-width="1"/>';
     return o;
   }
-  function beacon(col) { return rect(0, 0, 100, 100, "#dbe4ee") + line(50, 0, 50, 24, "#333", 3) + rect(28, 24, 44, 44, "#1a1a1a", ' rx="7" stroke="#000"') + lamp(50, 46, 14, col, 0, 1, 1); }
+  function beacon(col) { return rect(-125, -70, 350, 240, "#15181D") + line(50, -70, 50, 24, "#5A6069", 3) + rect(28, 24, 44, 44, "#0B0D10", ' rx="7" stroke="#2A2F38" stroke-width="2"') + lamp(50, 46, 14, col, 0, 1, 1); }
   function stops() { return S.obj("stop", 208, 126) + S.obj("stop", 112, 124) + S.obj("stop", 118, 36) + S.obj("stop", 208, 36); }
   function lines4() { return line(125, 43, 160, 43, "#fff", 4) + line(199, 45, 199, 80, "#fff", 4) + line(121, 80, 121, 115, "#fff", 4); }
   function ringPt(a) { var r = a * Math.PI / 180; return [160 + 33 * Math.cos(r), 66 - 33 * Math.sin(r)]; }
@@ -167,9 +167,9 @@
     PRE = o.phase === "pre";
     ON = !reduced(); var head, light = /^(fl|bc)_/.test(k);
     var s = SC[k]();
-    if (light) head = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flashing signal" class="alt"' + (o.phase ? ' data-phase="' + o.phase + '"' : "") + ">";
-    else head = '<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated scene"' + (o.phase ? ' data-phase="' + o.phase + '"' : "") + ">";
-    return head + (light ? s : s.replace(/^<svg[^>]*>/, "")) + "</svg>";
+    head = '<svg class="sc-svg" viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (light ? "Flashing signal" : "Animated scene") + '"' + (o.phase ? ' data-phase="' + o.phase + '"' : "") + ">";
+    var body = light ? '<g transform="translate(125 70)">' + s + '</g>' : '<g transform="translate(15 40)">' + s.replace(/^<svg[^>]*>/, "") + '</g>';
+    return head + body + "</svg>";
   }
   /* after each render: hold the first frame for the ones that would give the answer away */
   function mount(root) {
