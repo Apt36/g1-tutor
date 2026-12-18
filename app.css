@@ -1014,3 +1014,79 @@ details.more summary { min-height: 40px; display: flex; align-items: center; fon
   line-height: 15px;
   color: var(--text-3);
 }
+
+
+/* ---------- v37 POV & Scenario-Acting Animations ---------- */
+.sc-svg .sc-bike-approach { animation: scBikeApproach 3.2s linear infinite; }
+@keyframes scBikeApproach {
+  0% { transform: translateY(58px); opacity: .25; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(-64px); opacity: .2; }
+}
+.sc-svg.sc-post .sc-bike-pass { animation: scBikePass 950ms cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes scBikePass {
+  from { transform: translateY(36px); }
+  to { transform: translateY(-76px); }
+}
+.sc-svg.sc-post .sc-door-safe { animation: scDoorSafe 480ms cubic-bezier(.2, .8, .2, 1) 420ms both; }
+@keyframes scDoorSafe {
+  from { transform: rotate(52deg); opacity: .2; }
+  to { transform: rotate(0deg); opacity: 1; }
+}
+.sc-svg .sc-beam-pulse { animation: scBeamPulse 2.2s ease-in-out infinite; }
+@keyframes scBeamPulse {
+  0%, 100% { opacity: .28; }
+  50% { opacity: .52; }
+}
+.sc-svg .sc-cross-right { animation: scCrossRight 3.6s linear infinite; }
+@keyframes scCrossRight {
+  0% { transform: translateX(-110px); opacity: .2; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(130px); opacity: .2; }
+}
+.sc-svg .sc-horn-pulse { animation: scHornPulse 1.4s ease-out infinite; }
+@keyframes scHornPulse {
+  0% { opacity: .85; transform: scale(.85); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+.sc-svg .sc-post-pass { animation: scPostPass 2.2s linear infinite; }
+@keyframes scPostPass {
+  0% { transform: translateY(-60px); opacity: .3; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(150px); opacity: .3; }
+}
+.sc-svg .sc-center-turn { animation: scCenterTurn 3.4s ease-in-out infinite; }
+@keyframes scCenterTurn {
+  0%, 15% { transform: translate(0, 0); }
+  55%, 80% { transform: translate(52px, 38px); }
+  100% { transform: translate(0, 0); }
+}
+.sc-svg .sc-roll-arrow { animation: scRollArrow 1.8s ease-in-out infinite; }
+@keyframes scRollArrow {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+.sc-svg.sc-post .sc-bike-approach,
+.sc-svg.sc-post .sc-beam-pulse,
+.sc-svg.sc-post .sc-cross-right,
+.sc-svg.sc-post .sc-horn-pulse,
+.sc-svg.sc-post .sc-post-pass,
+.sc-svg.sc-post .sc-center-turn {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-svg .sc-bike-approach,
+  .sc-svg.sc-post .sc-bike-pass,
+  .sc-svg.sc-post .sc-door-safe,
+  .sc-svg .sc-beam-pulse,
+  .sc-svg .sc-cross-right,
+  .sc-svg .sc-horn-pulse,
+  .sc-svg .sc-post-pass,
+  .sc-svg .sc-center-turn,
+  .sc-svg .sc-roll-arrow {
+    animation: none !important;
+  }
+}
