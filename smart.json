@@ -108,7 +108,7 @@
       "sprite": null,
       "set": "D01",
       "why": [
-        "Keep your eyes moving and check mirrors every five seconds or so.",
+        "Checking your mirrors every five seconds keeps a live mental map of cars coming up behind or beside you, so you know your escape options before trouble hits.",
         "Mirrors are for all the time, not just lane changes.",
         "Once a minute is far too long. Traffic changes fast.",
         "Waiting for red lights leaves you blind while moving."
@@ -141,7 +141,7 @@
       "sprite": null,
       "set": "D01",
       "why": [
-        "Visibility, space and communication as the base of defensive driving.",
+        "Defensive driving works because seeing hazards early (visibility), keeping a buffer (space), and signalling clearly (communication) prevent surprises.",
         "No. Defensive driving is built on visibility, space and communication.",
         "Those are tools for communication, only one of the three.",
         "No. Defensive driving is built on visibility, space and communication."
@@ -173,7 +173,7 @@
       "sprite": null,
       "set": "D01",
       "why": [
-        "Watch for people in parked vehicles. They may pull out or open a door.",
+        "Someone inside a parked car can swing a door open or pull out without looking, so spotting them early lets you slow down or move over safely.",
         "Parked cars can pull out or open doors without warning.",
         "Signs matter, but people in cars are the hazard here.",
         "Behind you matters, but the door risk is beside you."
@@ -207,7 +207,7 @@
       "why": [
         "Be extra careful at dusk and dawn, when everyone has trouble adjusting to the changing light.",
         "Clear daylight is the easiest light to see in.",
-        "No. Be extra careful at dusk and dawn, when everyone has trouble adjusting to the changing light.",
+        "Mid-morning has bright, even daylight; dusk and dawn are much harder because eyes struggle with low contrast and glare.",
         "Early afternoon light is steady too."
       ],
       "hs": "Driving along",
@@ -237,10 +237,10 @@
       "sprite": null,
       "set": "D01",
       "why": [
-        "If you see shining eyes, slow down and be ready to stop.",
+        "Shining eyes at the roadside mean an animal like a deer is looking toward your headlights and could bolt onto the road in a split second.",
         "Speeding up gives you less time if the animal bolts.",
         "The handbook says do not try to drive around an animal.",
-        "No. If you see shining eyes, slow down and be ready to stop."
+        "Keeping full speed risks hitting an animal that suddenly darts into your lane; you need to slow down right away."
       ],
       "hs": "Dealing with particular situations > Animals on the road",
       "x": {
@@ -269,10 +269,10 @@
       "sprite": null,
       "set": "D01",
       "why": [
-        "The greatest risk of a collision is in front of you, so stay well back.",
-        "No. The greatest risk of a collision is in front of you, so stay well back.",
-        "No. The greatest risk of a collision is in front of you, so stay well back.",
-        "No. The greatest risk of a collision is in front of you, so stay well back."
+        "You are moving forward into the space ahead of you, so leaving a generous gap in front gives you time to see hazards and brake safely.",
+        "While rear-end hits happen, you control your forward path and stopping distance, making the space ahead your biggest risk.",
+        "Side collisions are less common than forward impacts, where your forward momentum gives you less time to stop.",
+        "Your main forward speed carries you straight ahead, so the greatest crash risk is directly in front of your vehicle."
       ],
       "hs": "Safe and Responsible Driving",
       "x": {
@@ -301,10 +301,10 @@
       "sprite": null,
       "set": "D02",
       "why": [
-        "At least two seconds behind the vehicle ahead in ideal conditions.",
+        "A two-second gap in good weather gives you enough time to spot a sudden brake light, react, and stop without rear-ending the car ahead.",
         "Car lengths change with speed. Use seconds.",
         "Half a second gives no time to react.",
-        "No. Stay at least two seconds behind the vehicle ahead in ideal conditions."
+        "Tailgating leaves zero reaction time if the car ahead slams its brakes, causing a rear-end crash."
       ],
       "hs": "Driving along > Maintaining space",
       "x": {
@@ -398,9 +398,9 @@
       "sprite": null,
       "set": "D02",
       "why": [
-        "You need extra space when following motorcycles or large trucks.",
+        "Motorcycles can stop much faster than cars and swerve around potholes suddenly, so extra space keeps you from hitting the rider.",
         "Small vehicles still need space, more in fact.",
-        "No. You need extra space when following motorcycles or large trucks.",
+        "A motorcycle has the right to a full lane; squeezing past in the same lane can force the rider off the road.",
         "Two seconds is the minimum. Motorcycles need extra."
       ],
       "hs": "Driving along > Maintaining space",
@@ -430,9 +430,9 @@
       "sprite": null,
       "set": "D02",
       "why": [
-        "If you cannot see the driver in the side mirror, the driver cannot see you.",
+        "Large trucks have huge blind spots right behind and beside the trailer, so if you can't see the driver's face in their mirror, you are invisible to them.",
         "Do not count on cameras. Assume you are not seen.",
-        "No. If you cannot see the driver in the side mirror, the driver cannot see you.",
+        "Being invisible to a huge transport truck puts you in danger if the driver brakes, slows, or changes lanes.",
         "Honking does not fix being in a blind spot. Move out of it."
       ],
       "hs": "Sharing the road with other road users > Sharing the road with large commercial vehicles",
@@ -462,7 +462,7 @@
       "sprite": null,
       "set": "D02",
       "why": [
-        "Do not move into the space that opens on the right. You could be squeezed against the curb.",
+        "Long trailers cut tightly across the inside of a right turn, so squeezing into the gap on the truck's right can trap and crush your car against the curb.",
         "Passing on the right puts you where the trailer will swing back.",
         "Beside it is the squeeze zone.",
         "No. Do not move into the space that opens on the right."
@@ -494,10 +494,10 @@
       "sprite": null,
       "set": "D03",
       "why": [
-        "Blind spots in most vehicles are to the back left and back right.",
+        "Your side and rearview mirrors cannot angle far enough to cover the zones just behind your rear doors, creating blind spots on both back corners.",
         "Straight ahead you can see.",
         "Your inside mirror shows directly behind.",
-        "No. Blind spots in most vehicles are to the back left and back right."
+        "Blind spots are the hidden zones beside your rear quarters that mirrors miss, not under the hood."
       ],
       "hs": "Getting ready to drive > Find your blind spots",
       "x": {
@@ -526,7 +526,7 @@
       "sprite": null,
       "set": "D03",
       "why": [
-        "Turn your head for a shoulder check. Turning your head to do shoulder checks is the only way to be sure.",
+        "Mirrors always leave hidden zones beside your back corners, so turning your head to look directly is the only way to be sure a car or cyclist isn't there.",
         "Side mirrors show only a narrow angle.",
         "No. Turn your head for a shoulder check.",
         "No. Turn your head for a shoulder check."
@@ -590,7 +590,7 @@
       "sprite": null,
       "set": "D03",
       "why": [
-        "Do not slow down. Keep the same speed or gently increase it.",
+        "Slowing down while changing lanes forces cars in the next lane to brake hard, so holding or gently increasing speed lets you blend smoothly into traffic.",
         "Slowing down in a lane change surprises drivers behind.",
         "Stopping in a live lane is dangerous.",
         "Hard speeding up is not needed. Gentle is the rule."
@@ -624,8 +624,8 @@
       "why": [
         "Keep other drivers out of your blind spot by changing your speed.",
         "Ignoring it means you might move into it.",
-        "No. Keep other drivers out of your blind spot by changing your speed.",
-        "No. Keep other drivers out of your blind spot by changing your speed."
+        "Honking doesn't reliably clear your blind spot and can startle drivers; simply easing off or gently speeding up fixes it yourself.",
+        "Never change lanes near a car sitting in your blind spot because you could sideswipe it."
       ],
       "hs": "Driving along",
       "x": {
@@ -656,7 +656,7 @@
       "why": [
         "Avoid weaving. Spending a few seconds behind another vehicle is often safer.",
         "Weaving makes a collision more likely.",
-        "No. Avoid weaving. Spending a few seconds behind another vehicle is often safer.",
+        "Even with signals, constant lane weaving creates sudden surprises for other drivers and raises crash risk for almost no time saved.",
         "Heavy traffic is where weaving is most dangerous."
       ],
       "hs": "Changing positions > Changing lanes",
@@ -686,7 +686,7 @@
       "sprite": null,
       "set": "D04",
       "why": [
-        "Ease off the accelerator or brake and steer in the direction you want to go. Do not oversteer.",
+        "Slamming the brakes locks the wheels and worsens the slide, while easing off the pedals and steering where you want to go lets the tires regain grip.",
         "Hard braking makes a skid worse.",
         "No. Ease off the accelerator or brake and steer in the direction you want to go.",
         "You need to keep steering where you want to go."
@@ -718,9 +718,9 @@
       "sprite": null,
       "set": "D04",
       "why": [
-        "Most skids come from driving too fast for road conditions.",
-        "No. Most skids come from driving too fast for road conditions.",
-        "No. Most skids come from driving too fast for road conditions.",
+        "Going faster than wet, icy, or snowy pavement can handle breaks tire traction, which is why driving too fast for conditions triggers most skids.",
+        "Worn wipers hurt visibility, not tire grip on the road.",
+        "Fuel weight does not cause skids; exceeding what your tires can grip on slippery pavement does.",
         "Radio has nothing to do with grip."
       ],
       "hs": "Driving at night and in bad weather > Skids",
@@ -814,8 +814,8 @@
       "sprite": null,
       "set": "D04",
       "why": [
-        "Shaded areas, bridges and overpasses freeze first.",
-        "No. Shaded areas, bridges and overpasses freeze first.",
+        "Cold air blows both over and under bridges and overpasses, and shaded spots get no sun, so they freeze into ice before the rest of the road.",
+        "Sunny open pavement holds warmth longer than shaded spots and exposed bridges that cool from underneath too.",
         "Traffic and salt often help busy spots.",
         "The handbook names bridges, overpasses and shade."
       ],
@@ -846,7 +846,7 @@
       "sprite": null,
       "set": "D04",
       "why": [
-        "Stay with your car, open a window a bit, run the motor sparingly. Stay with your vehicle, open a window slightly for air, run the motor sparingly and use flashers.",
+        "Walking away in a blizzard risks getting lost or freezing, while staying inside with a slightly cracked window and sparing engine use keeps you warm and avoids carbon monoxide.",
         "Leaving the car in a storm is dangerous.",
         "A running engine with no fresh air is a danger.",
         "Use emergency flashers so others can see you."
@@ -910,10 +910,10 @@
       "sprite": null,
       "set": "D05",
       "why": [
-        "Look up and beyond and slightly to the right of oncoming lights.",
+        "Looking slightly down and right toward the road edge keeps bright oncoming beams out of your direct vision so you aren't blinded while still tracking your lane.",
         "Staring at the lights blinds you.",
         "Never look at your phone while driving.",
-        "No. Look up and beyond and slightly to the right of oncoming lights."
+        "Staring at the centre line puts your eyes right beside the blinding oncoming headlights."
       ],
       "hs": "Driving at night and in bad weather > Glare",
       "x": {
@@ -945,7 +945,7 @@
         "Slow down so your eyes adjust, remove sunglasses and turn on headlights.",
         "No. Entering a tunnel, slow down, take off your sunglasses and turn on your headlights.",
         "Sunglasses make a dark tunnel darker.",
-        "No. Slow down so your eyes adjust, remove sunglasses and turn on headlights."
+        "High beams glare back off tunnel walls and blind other drivers; you need low beams, no sunglasses, and a slower speed."
       ],
       "hs": "Driving at night and in bad weather > Glare",
       "x": {
@@ -974,7 +974,7 @@
       "sprite": null,
       "set": "D05",
       "why": [
-        "Slow down at night, especially on unlit roads.",
+        "Unlit roads hide pedestrians, curves, and animals until they are close, so slowing down ensures you can stop within the distance your headlights light up.",
         "You cannot see as far at night as in the day.",
         "Speeding at night is more dangerous.",
         "Headlights must be on at night."
@@ -1070,10 +1070,10 @@
       "sprite": null,
       "set": "D06",
       "why": [
-        "Keep at least one metre between your car and a cyclist, where practical.",
-        "No. Keep at least one metre between your car and a cyclist, where practical.",
+        "Leaving at least one metre of room protects cyclists from wind gusts and gives them space to dodge potholes without getting clipped.",
+        "Half a metre is way too tight even at low speed; a tiny wobble or wind blast could cause a collision.",
         "There is a minimum: one metre.",
-        "No. Keep at least one metre between your car and a cyclist, where practical."
+        "Ten centimetres is practically brushing the cyclist's handlebars and leaves zero margin for error."
       ],
       "hs": "Sharing the road with other road users > Sharing the road with cyclists",
       "x": {
@@ -1102,7 +1102,7 @@
       "sprite": null,
       "set": "D06",
       "why": [
-        "Do not follow cyclists closely. They have no brake lights to warn you.",
+        "Because bicycles don't have brake lights and can stop or swerve fast for road hazards, tailgating a cyclist leaves you no warning before you hit them.",
         "No. Follow a cyclist with care because bikes have no brake lights to warn you.",
         "Following closely is unsafe for everyone.",
         "No. Follow a cyclist with care because bikes have no brake lights to warn you."
@@ -1166,7 +1166,7 @@
       "sprite": null,
       "set": "D06",
       "why": [
-        "Do not honk unnecessarily. If you must, tap it lightly from a distance.",
+        "A sudden loud horn right behind a cyclist can startle them into wobbling or swerving into your path, so give space instead of honking.",
         "A loud honk can make the cyclist lose control.",
         "Holding the horn is worse.",
         "No. Do not honk unnecessarily."
@@ -1198,9 +1198,9 @@
       "sprite": null,
       "set": "D06",
       "why": [
-        "When a bus in a bus bay flashes its left signal, you must let it re-enter traffic.",
+        "Buses carry dozens of riders and need help getting back into traffic from a curb bay, so Ontario law requires drivers in the adjacent lane to yield when the bus signals left.",
         "Racing the bus is unsafe and against the rule.",
-        "No. When a bus in a bus bay flashes its left signal, you must let it re-enter traffic.",
+        "Honking and cutting past a signalling bus breaks Ontario's yield-to-bus law and risks a sideswipe.",
         "The bay is for the bus."
       ],
       "hs": "Sharing the road with other road users > Sharing the road with municipal buses",

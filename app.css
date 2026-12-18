@@ -1090,3 +1090,28 @@ details.more summary { min-height: 40px; display: flex; align-items: center; fon
     animation: none !important;
   }
 }
+
+/* v38: headlights failing at night & railway gate rising */
+.sc-svg .sc-headlight-fail { animation: scHeadlightFail 3.2s steps(1, end) infinite; }
+@keyframes scHeadlightFail {
+  0%   { opacity: .48; }
+  12%  { opacity: .05; }
+  16%  { opacity: .42; }
+  22%  { opacity: .0; }
+  58%  { opacity: .0; }
+  62%  { opacity: .28; }
+  66%  { opacity: .0; }
+  100% { opacity: .0; }
+}
+.sc-svg .sc-gate-rise { animation: scGateRise 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 95% 50%; }
+@keyframes scGateRise {
+  0%   { transform: rotate(0deg); }
+  50%  { transform: rotate(22deg); }
+  100% { transform: rotate(0deg); }
+}
+.sc-svg.sc-post .sc-headlight-fail,
+.sc-svg.sc-post .sc-gate-rise { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-svg .sc-headlight-fail,
+  .sc-svg .sc-gate-rise { animation: none; opacity: .08; }
+}
