@@ -886,17 +886,20 @@ details.more summary { min-height: 40px; display: flex; align-items: center; fon
 .sbar .se { position: absolute; left: 0; top: 0; bottom: 0; background: var(--stroke); border-radius: 4px; }
 .sbar .st { position: absolute; left: 0; top: 0; bottom: 0; background: var(--correct); border-radius: 4px; }
 
-/* ---------- v41: Home readiness card, honest accuracy + bank coverage (stats only) ---------- */
+/* ---------- v42: Home readiness card, one bar = coverage (seen / total), fraction on the right (stats only) ---------- */
 .hstrs { gap: 12px; }
 .ssec { display: flex; flex-direction: column; gap: 4px; }
-.srow3 { display: grid; grid-template-columns: 44px 1fr 86px; align-items: center; gap: 10px; font-size: 14px; }
+.srow3 { display: grid; grid-template-columns: 44px 1fr 62px; align-items: center; gap: 10px; font-size: 14px; }
 .srow3 .sl { color: var(--text-1); font-weight: 600; white-space: nowrap; }
-.srow3 .acc { text-align: right; color: var(--text-1); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.1px; }
-.srow3 .acc.good { color: var(--correct); }
+.hstrs .sbar { height: 10px; border-radius: 5px; }
+.hstrs .sbar .cov { position: absolute; left: 0; top: 0; bottom: 0; background: #4C8DFF; border-radius: 5px; }
+.hstrs .sbar .cov.done { background: #2FBF71; }
+.srow3 .frac { text-align: right; color: var(--text-1); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.srow3 .frac.done { color: #2FBF71; }
 .smeta { padding-left: 54px; font-size: 12px; line-height: 16px; color: #9AA1AA; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.smeta.all { color: var(--correct); }
+.smeta .as { color: #2FBF71; font-weight: 600; }
 .sbank { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--stroke); font-size: 12px; line-height: 16px; color: #9AA1AA; font-variant-numeric: tabular-nums; }
-.sbank.all { color: var(--correct); }
+.sbank.all { color: #2FBF71; }
 
 /* ---------- v36 True Scenario-Acting Looped Animations ---------- */
 .sc-svg .sc-truck-swing-cb { animation: scTruckSwingCb 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
