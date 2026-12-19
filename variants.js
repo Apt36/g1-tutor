@@ -1,4 +1,4 @@
-/* G1 Tutor v39: Rephrased repeat-question variants for Pass 2, Pass 3 & Review rounds (NEVER used on Mock).
+/* G1 Tutor v40: Rephrased repeat-question variants for Pass 2, Pass 3 & Review rounds (NEVER used on Mock).
    All variants are bot-written practice wording based 100% on the Official MTO Driver's Handbook. */
 window.G1_VAR = {
  "R001": [
