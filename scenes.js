@@ -297,6 +297,23 @@
     return o;
   }
 
+  /* v43: SVG path-following actor helper. Every V.* vehicle faces UP (0,-1) at rot=0,
+     so tangent+90deg aligns the vehicle nose along any curved or straight SVG path. */
+  function pathStart(d) {
+    var m = /M\s*([-\d.]+)[,\s]+([-\d.]+)/.exec(d);
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
+  }
+  function pathMove(inner, d, opt) {
+    opt = opt || {};
+    var p0 = pathStart(d);
+    var dur = opt.dur || 1150;
+    var delay = opt.delay || 0;
+    var orient = opt.orient || 'auto';
+    var loop = opt.loop ? '1' : '0';
+    var initRot = opt.initRot != null ? opt.initRot : (orient.indexOf('fixed:') === 0 ? (parseFloat(orient.slice(6)) || 0) : 0);
+    return '<g class="sc-path-actor" data-path="' + d + '" data-dur="' + dur + '" data-delay="' + delay + '" data-orient="' + orient + '" data-loop="' + loop + '" transform="translate(' + p0[0] + ' ' + p0[1] + ') rotate(' + initRot + ')">' + inner + '</g>';
+  }
+
   /* ---------- Bespoke Flagship Vertical Scenes (v:name) ---------- */
   function bespoke(name, rev) {
     var o = defs();
@@ -310,18 +327,19 @@
         o += rect(56, 0, 234, H, 'url(#asph)');
         o += line(56, 0, 56, H, C.white, 3) + line(290, 0, 290, H, C.white, 3);
         o += line(222, 0, 222, H, C.white, 3, '16 24', 'sc-dash');
-        /* HOV Striped Buffer (x=124..140): solid below y=54, dashed transfer opening above y=54 */
-        o += rect(124, 54, 16, H - 54, 'url(#hovHatch)');
-        o += line(124, 54, 124, H, C.white, 3) + line(140, 54, 140, H, C.white, 3);
-        o += line(132, 0, 132, 50, C.white, 3, '10 10', 'sc-dash');
+        /* HOV Striped Buffer (x=124..140): solid below y=74, dashed transfer opening above y=74 */
+        o += rect(124, 74, 16, H - 74, 'url(#hovHatch)');
+        o += line(124, 74, 124, H, C.white, 3) + line(140, 74, 140, H, C.white, 3);
+        o += line(132, 0, 132, 70, C.white, 3, '10 10', 'sc-dash');
         /* White HOV diamonds in far-left lane (centre x=90) */
         o += hovDiamond(90, 52) + hovDiamond(90, 190);
         /* Other traffic placed cleanly below the top merge zone so YOU merges into an open gap */
         o += '<g class="sc-drift-down">' + g(181, 152, 0, V.car()) + g(256, 98, 0, V.car('2')) + '</g>';
         if (rev) {
-          o += trailPath('M 90 140 L 90 48 Q 90 24 132 22 L 181 22', true);
+          var hovD = 'M 90 166 L 90 92 C 90 50 181 60 181 22';
+          o += trailPath(hovD, true);
           o += xmark(132, 132);
-          o += '<g class="sc-move" style="--mx:0px;--my:-98px">' + g(90, 140, 0, V.you()) + '</g>';
+          o += pathMove(V.you('r'), hovD, { dur: 1250 });
         } else {
           o += g(90, 140, 0, V.you());
           o += pill(24, 140, 'YOU') + leader(40, 140, 72, 140);
@@ -342,8 +360,9 @@
         o += dirArrow(98, 26, true) + dirArrow(174, 26, true) + dirArrow(250, 26, true);
         o += '<g class="sc-drift-down">' + g(250, 92, 0, V.car()) + '</g>';
         if (rev) {
-          o += trailPath('M 174 154 Q 174 126 98 112 L 98 66 Q 98 44 174 34', true);
-          o += '<g class="sc-move" style="--mx:-76px;--my:-78px">' + g(174, 154, 0, V.you()) + '</g>';
+          var fwD = 'M 174 166 C 174 136 98 138 98 108 L 98 78 C 98 52 174 52 174 26';
+          o += trailPath(fwD, true);
+          o += pathMove(V.you('l'), fwD, { dur: 1450 });
         } else {
           o += g(174, 154, 0, V.you());
           o += pill(98, 154, 'YOU') + leader(116, 154, 158, 154);
@@ -375,8 +394,9 @@
         /* TTC red streetcar on your tracks */
         o += g(205, 96, 0, V.street());
         if (rev) {
-          o += trailPath('M 205 196 Q 265 186 265 142 L 265 44', true);
-          o += '<g class="sc-move" style="--mx:60px;--my:-138px">' + g(205, 196, 0, V.you()) + '</g>';
+          var tramD = 'M 205 196 C 205 166 265 168 265 136 L 265 44';
+          o += trailPath(tramD, true);
+          o += pathMove(V.you('r'), tramD, { dur: 1300 });
         } else {
           o += g(205, 196, 0, V.you());
           o += pill(265, 196, 'YOU') + leader(246, 196, 222, 196);
@@ -408,8 +428,9 @@
         o += line(178, 182, 233, 182, C.white, 4);
         /* Oncoming motorcycle facing DOWN on clean dark asphalt clear of crosswalk bars */
         if (rev) {
-          o += trailPath('M 145 84 L 145 206', true);
-          o += '<g class="sc-move" style="--mx:0px;--my:114px">' + g(145, 84, 180, V.moto('s')) + '</g>';
+          var mlD = 'M 145 84 L 145 206';
+          o += trailPath(mlD, true);
+          o += pathMove(V.moto('s'), mlD, { dur: 1150, initRot: 180 });
           o += g(205, 211, 0, V.you('l'));
           o += checkMark(205, 164);
         } else {
@@ -432,8 +453,9 @@
         o += line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
         o += g(175, 178, 0, V.truck());
         if (rev) {
-          o += trailPath('M 175 88 Q 235 80 235 48', true);
-          o += '<g class="sc-move" style="--mx:60px;--my:-40px">' + g(175, 88, 0, V.you('r')) + '</g>';
+          var fwtD = 'M 175 104 C 175 74 235 76 235 44';
+          o += trailPath(fwtD, true);
+          o += pathMove(V.you('r'), fwtD, { dur: 1150 });
         } else {
           o += g(175, 88, 0, V.you());
           o += pill(314, 88, 'YOU') + leader(296, 88, 192, 88);
@@ -503,8 +525,9 @@
         o += dirArrow(115, 24, true) + dirArrow(175, 24, true) + dirArrow(235, 24, true);
         o += '<g class="sc-drift-up">' + g(175, 192, 0, V.amb()) + '</g>';
         if (rev) {
-          o += trailPath('M 115 112 Q 102 80 102 58', true);
-          o += '<g class="sc-move" style="--mx:-14px;--my:-50px">' + g(115, 112, 0, V.you('l')) + '</g>';
+          var owaD = 'M 115 124 C 115 94 96 92 96 58';
+          o += trailPath(owaD, true);
+          o += pathMove(V.you('l'), owaD, { dur: 1100 });
         } else {
           o += g(115, 112, 0, V.you());
           o += pill(42, 112, 'YOU') + leader(60, 112, 98, 112);
@@ -582,8 +605,9 @@
         o += dirArrow(112, 26, false) + dirArrow(188, 26, true);
         if (rev) {
           /* Post-answer: YOU yields behind while bus pulls smoothly out of bay into right lane */
-          o += trailPath('M 248 108 Q 248 62 188 46', true);
-          o += '<g class="sc-move" style="--mx:-60px;--my:-56px">' + g(248, 108, 0, V.bus('l')) + '</g>';
+          var bbD = 'M 248 136 C 248 88 188 94 188 42';
+          o += trailPath(bbD, true);
+          o += pathMove(V.bus('l'), bbD, { dur: 1300 });
           o += g(188, 196, 0, V.you());
           o += checkMark(188, 156);
         } else {
@@ -606,8 +630,9 @@
         /* Cyclist pedalling smoothly up right side of lane */
         o += '<g class="sc-bike-ride">' + g(244, 106, 0, V.bike()) + '</g>';
         if (rev) {
-          o += trailPath('M 218 194 Q 190 156 190 106 Q 190 60 218 32', true);
-          o += '<g class="sc-move" style="--mx:-28px;--my:-92px">' + g(218, 194, 0, V.you('l')) + '</g>';
+          var cpD = 'M 218 194 C 218 164 186 164 186 112 C 186 68 218 68 218 34';
+          o += trailPath(cpD, true);
+          o += pathMove(V.you('l'), cpD, { dur: 1400 });
           o += distMark(204, 106, 238, 106, '1 m');
         } else {
           o += g(218, 194, 0, V.you());
@@ -627,11 +652,13 @@
         o += line(245, 0, 245, 42, C.curb, 3) + line(245, 128, 245, H, C.curb, 3);
         o += line(245, 42, W, 42, C.curb, 3) + line(245, 128, W, 128, C.curb, 3);
         o += line(168, 0, 168, H, C.yel, 3) + line(172, 0, 172, H, C.yel, 3);
-        o += '<g class="sc-bike-ride">' + g(222, 126, 0, V.bike()) + '<circle class="sc-blink" cx="222" cy="126" r="13" fill="none" stroke="#FFB020" stroke-width="2.5"/></g>';
         o += g(208, 196, 0, V.you());
         if (rev) {
-          o += trailPath('M 222 126 Q 222 86 296 86', true);
+          var chD = 'M 222 132 Q 222 86 296 86';
+          o += trailPath(chD, true);
+          o += pathMove(V.bike(), chD, { dur: 1200 });
         } else {
+          o += '<g class="sc-bike-ride">' + g(222, 126, 0, V.bike()) + '<circle class="sc-blink" cx="222" cy="126" r="13" fill="none" stroke="#FFB020" stroke-width="2.5"/></g>';
           o += pill(296, 152, 'Turning right') + leader(264, 144, 234, 130);
           o += pill(132, 196, 'YOU') + leader(152, 196, 190, 196);
         }
@@ -648,8 +675,14 @@
         /* Storm grate / rough pavement hazard near right curb */
         o += rect(244, 78, 18, 28, '#1E222A', ' rx="2" stroke="#9AA1AA" stroke-width="1.2"');
         o += line(247, 82, 247, 102, '#6B7380', 1.5) + line(252, 82, 252, 102, '#6B7380', 1.5) + line(257, 82, 257, 102, '#6B7380', 1.5);
-        /* Cyclist swinging smoothly left toward middle of lane */
-        o += '<g class="sc-bike-swing">' + g(246, 142, 0, V.bike()) + '</g>';
+        /* Cyclist swinging smoothly left around storm grate */
+        var csD = 'M 246 156 C 246 124 212 124 212 86';
+        if (rev) {
+          o += trailPath(csD, true);
+          o += pathMove(V.bike(), csD, { dur: 1200 });
+        } else {
+          o += pathMove(V.bike(), csD, { dur: 2100, loop: true });
+        }
         o += g(218, 198, 0, V.you());
         if (rev) {
           o += checkMark(218, 162);
@@ -708,8 +741,9 @@
         '</g>';
         if (rev) {
           o += xmark(236, 120);
-          o += trailPath('M 212 192 Q 198 156 198 118 L 198 56', true);
-          o += '<g class="sc-move" style="--mx:-14px;--my:-118px">' + g(212, 192, 0, V.you()) + '</g>';
+          var dpD = 'M 212 192 C 212 162 194 156 194 118 L 194 52';
+          o += trailPath(dpD, true);
+          o += pathMove(V.you('l'), dpD, { dur: 1250 });
           o += checkMark(198, 50);
         } else {
           o += g(212, 192, 0, V.you());
@@ -738,7 +772,7 @@
         o += '<g class="sc-ped-walk">' + g(150, 85, 0, V.ped()) + '</g>';
         if (rev) {
           o += xmark(265, 92);
-          o += '<g class="sc-move" style="--mx:0px;--my:-52px">' + g(265, 196, 0, V.you()) + '</g>';
+          o += pathMove(V.you(), 'M 265 196 L 265 144', { dur: 1000 });
           o += checkMark(265, 118);
         } else {
           o += g(265, 196, 0, V.you());
@@ -811,8 +845,9 @@
         o += '<ellipse cx="210" cy="148" rx="34" ry="26" fill="#93C5FD" opacity=".24"/>';
         o += weather(['snow']);
         if (rev) {
-          o += trailPath('M 210 154 Q 214 114 210 58', true);
-          o += '<g class="sc-move" style="--mx:0px;--my:-78px">' + g(210, 154, 0, V.you()) + '</g>';
+          var skD = 'M 210 158 Q 220 112 210 58';
+          o += trailPath(skD, true);
+          o += pathMove(V.you(), skD, { dur: 1150 });
         } else {
           o += '<g class="sc-skid-loop" style="transform-origin:210px 140px">' + g(210, 154, 0, V.you()) + '</g>';
           o += pill(138, 154, 'Rear sliding') + leader(174, 154, 194, 154);
@@ -828,11 +863,14 @@
         o += rect(105, 0, 140, H, 'url(#asph)');
         o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
         o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
-        o += '<g class="sc-pass-car">' + g(210, 196, 0, V.car('l')) + '</g>';
         if (rev) {
-          o += trailPath('M 210 118 Q 226 98 226 68', true);
-          o += '<g class="sc-move" style="--mx:16px;--my:-38px">' + g(210, 118, 0, V.you()) + '</g>';
+          var pyPassD = 'M 210 202 C 210 166 140 166 140 116 L 140 42';
+          var pyYouD = 'M 210 124 C 210 98 228 96 228 66';
+          o += trailPath(pyYouD, true);
+          o += pathMove(V.car('l'), pyPassD, { dur: 1350 });
+          o += pathMove(V.you('r'), pyYouD, { dur: 1100 });
         } else {
+          o += pathMove(V.car('l'), 'M 210 202 C 210 166 140 166 140 116 L 140 36', { dur: 2400, loop: true });
           o += g(210, 118, 0, V.you());
           o += pill(296, 118, 'YOU') + leader(276, 118, 226, 118);
           o += pill(54, 178, 'Passing') + leader(84, 178, 134, 166);
@@ -853,8 +891,9 @@
         o += '<polygon class="sc-blind-pulse" points="162,134 102,118 102,188 162,162" fill="#FF5A5F" opacity=".26"/>';
         o += g(115, 156, 0, V.car());
         if (rev) {
-          o += trailPath('M 175 134 Q 175 96 175 64', true);
-          o += '<g class="sc-move" style="--mx:0px;--my:-58px">' + g(175, 134, 0, V.you('l')) + '</g>';
+          var lcD = 'M 175 134 L 175 64';
+          o += trailPath(lcD, true);
+          o += pathMove(V.you('l'), lcD, { dur: 1050 });
           o += checkMark(175, 42);
         } else {
           o += g(175, 134, 0, V.you('l'));
@@ -874,7 +913,7 @@
         o += line(175, 0, 175, H, C.white, 3, '16 24', 'sc-dash');
         o += g(215, 76, 0, V.car());
         if (rev) {
-          o += '<g class="sc-move" style="--mx:0px;--my:44px">' + g(215, 134, 0, V.you()) + '</g>';
+          o += pathMove(V.you(), 'M 215 134 L 215 178', { dur: 1050, orient: 'fixed:0' });
           o += distMark(192, 102, 192, 154, '2 sec');
           o += checkMark(215, 128);
         } else {
@@ -895,8 +934,9 @@
         o += line(205, 0, 205, H, C.white, 3, '16 24', 'sc-dash');
         o += g(235, 176, 0, V.truck());
         if (rev) {
-          o += trailPath('M 175 118 L 175 64 Q 175 40 235 38', true);
-          o += '<g class="sc-move" style="--mx:60px;--my:-78px">' + g(175, 118, 0, V.you('r')) + '</g>';
+          var tpbD = 'M 175 128 L 175 74 C 175 46 235 50 235 28';
+          o += trailPath(tpbD, true);
+          o += pathMove(V.you('r'), tpbD, { dur: 1300 });
           o += distMark(210, 66, 210, 132, 'Extra room');
         } else {
           o += g(175, 118, 0, V.you('r'));
@@ -914,7 +954,7 @@
         o += line(173, 0, 173, H, C.yel, 3) + line(177, 0, 177, H, C.yel, 3);
         o += '<g class="sc-bike-ride">' + g(222, 86, 0, V.bike()) + '</g>';
         if (rev) {
-          o += '<g class="sc-move" style="--mx:0px;--my:44px">' + g(222, 146, 0, V.you()) + '</g>';
+          o += pathMove(V.you(), 'M 222 146 L 222 190', { dur: 1050, orient: 'fixed:0' });
           o += distMark(194, 102, 194, 166, 'Extra room');
           o += checkMark(222, 144);
         } else {
@@ -937,8 +977,9 @@
           '<path class="sc-horn-pulse" d="M 193 136 Q 205 126 217 136" fill="none" stroke="#FF5A5F" stroke-width="2.2" stroke-linecap="round"/>' +
         '</g>';
         if (rev) {
-          o += trailPath('M 205 104 Q 265 92 265 56', true);
-          o += '<g class="sc-move" style="--mx:60px;--my:-46px">' + g(205, 104, 0, V.you('r')) + '</g>';
+          var btD = 'M 205 114 C 205 84 265 84 265 50';
+          o += trailPath(btD, true);
+          o += pathMove(V.you('r'), btD, { dur: 1150 });
           o += checkMark(265, 36);
         } else {
           o += g(205, 104, 0, V.you());
@@ -1065,14 +1106,46 @@
         o += line(242, 118, W, 118, C.yel, 3) + line(242, 122, W, 122, C.yel, 3);
         o += crosswalk(118, 164, 114, 12, true) + crosswalk(118, 48, 114, 12, true);
         if (rev) {
-          o += trailPath('M 205 142 Q 198 92 142 90 L 42 90', true);
-          o += '<g class="sc-move" style="--mx:-136px;--my:-52px">' + g(205, 142, 0, V.you('l')) + '</g>';
+          var ltyD = 'M 205 142 Q 202 90 142 90 L 42 90';
+          o += trailPath(ltyD, true);
+          o += pathMove(V.you('l'), ltyD, { dur: 1250 });
           o += checkMark(140, 90);
         } else {
           o += '<g class="sc-drift-down-slow">' + g(145, 52, 180, V.car()) + '</g>';
           o += g(205, 142, 0, V.you('l'));
           o += pill(56, 36, 'Oncoming') + leader(90, 36, 130, 48);
           o += pill(296, 142, 'YOU') + leader(276, 142, 222, 142);
+        }
+        break;
+      }
+
+      case "moto_left_behind": {
+        hasMove = true;
+        /* v43 dedicated R097 scene: motorcycle ahead turning left, YOU stay behind in the lane and turn after it clears */
+        o += rect(0, 0, W, H, C.sidewalk);
+        o += rect(115, 0, 120, H, 'url(#asph)');
+        o += rect(0, 62, W, 116, 'url(#asph)');
+        o += line(115, 0, 115, 62, C.curb, 3) + line(235, 0, 235, 62, C.curb, 3);
+        o += line(115, 178, 115, H, C.curb, 3) + line(235, 178, 235, H, C.curb, 3);
+        o += line(0, 62, 115, 62, C.curb, 3) + line(235, 62, W, 62, C.curb, 3);
+        o += line(0, 178, 115, 178, C.curb, 3) + line(235, 178, W, 178, C.curb, 3);
+        o += line(173, 0, 173, 56, C.yel, 3) + line(177, 0, 177, 56, C.yel, 3);
+        o += line(173, 184, 173, H, C.yel, 3) + line(177, 184, 177, H, C.yel, 3);
+        o += line(0, 118, 108, 118, C.yel, 3) + line(0, 122, 108, 122, C.yel, 3);
+        o += line(242, 118, W, 118, C.yel, 3) + line(242, 122, W, 122, C.yel, 3);
+        o += crosswalk(118, 164, 114, 12, true) + crosswalk(118, 48, 114, 12, true);
+        if (rev) {
+          var mD = 'M 205 134 Q 202 90 142 90 L 26 90';
+          var yD = 'M 205 198 L 205 134 Q 202 90 142 90 L 84 90';
+          o += trailPath(yD, true);
+          o += pathMove(V.moto('s'), mD, { dur: 1100, delay: 0 });
+          o += pathMove(V.you('l'), yD, { dur: 1350, delay: 500 });
+          o += checkMark(148, 90);
+        } else {
+          o += g(205, 134, 0, V.moto('s'));
+          o += g(205, 198, 0, V.you('l'));
+          o += pill(296, 134, 'Motorcycle') + leader(260, 134, 218, 134);
+          o += pill(296, 198, 'YOU') + leader(276, 198, 222, 198);
         }
         break;
       }
@@ -1095,8 +1168,9 @@
         o += line(178, 176, 233, 176, C.white, 5);
         o += light(262, 34, 'r');
         if (rev) {
-          o += trailPath('M 205 204 L 205 176 Q 205 142 252 142 L 318 142', true);
-          o += '<g class="sc-move" style="--mx:98px;--my:-62px">' + g(205, 204, 0, V.you('r')) + '</g>';
+          var rorD = 'M 205 204 L 205 176 Q 205 142 252 142 L 316 142';
+          o += trailPath(rorD, true);
+          o += pathMove(V.you('r'), rorD, { dur: 1350 });
           o += checkMark(205, 176);
         } else {
           o += '<g class="sc-cross-right">' + g(142, 142, 90, V.car()) + '</g>';
@@ -1146,8 +1220,9 @@
         o += g(262, 92, 0, V.tow());
         o += g(262, 34, 0, V.car('2'));
         if (rev) {
-          o += trailPath('M 195 190 Q 195 154 115 138 L 115 56', true);
-          o += '<g class="sc-move" style="--mx:-80px;--my:-118px">' + g(195, 190, 0, V.you('l')) + '</g>';
+          var moD = 'M 195 190 C 195 152 115 154 115 118 L 115 56';
+          o += trailPath(moD, true);
+          o += pathMove(V.you('l'), moD, { dur: 1300 });
           o += checkMark(115, 34);
         } else {
           o += g(195, 190, 0, V.you());
@@ -1255,9 +1330,11 @@
         o += line(228, 128, 228, 176, C.white, 2.5, '8 8') + line(228, 176, 228, H, C.white, 3);
         o += rect(229, 130, 35, 110, 'rgba(47,191,113,.12)');
         if (rev) {
-          o += '<g class="sc-bike-pass">' + g(246, 136, 0, V.bike()) + '</g>';
-          o += trailPath('M 192 186 Q 246 154 246 106 Q 246 84 310 84', true);
-          o += '<g class="sc-move" style="--mx:92px;--my:-102px">' + g(192, 186, 0, V.you('r')) + '</g>';
+          var brBikeD = 'M 246 172 L 246 48';
+          var brYouD = 'M 192 186 C 192 152 246 154 246 118 Q 246 84 310 84';
+          o += trailPath(brYouD, true);
+          o += pathMove(V.bike(), brBikeD, { dur: 850, delay: 0 });
+          o += pathMove(V.you('r'), brYouD, { dur: 1350, delay: 420 });
           o += checkMark(246, 144);
         } else {
           o += '<g class="sc-bike-approach">' + g(246, 152, 0, V.bike()) + '</g>';
@@ -1308,8 +1385,9 @@
         o += '<g class="sc-drift-up">' + g(105, 140, 0, V.car()) + '</g>';
         if (rev) {
           o += xmark(250, 108);
-          o += trailPath('M 185 112 L 185 34', true);
-          o += '<g class="sc-move" style="--mx:0px;--my:-72px">' + g(185, 112, 0, V.you()) + '</g>';
+          var ormD = 'M 185 118 L 185 36';
+          o += trailPath(ormD, true);
+          o += pathMove(V.you(), ormD, { dur: 1050 });
           o += checkMark(185, 32);
         } else {
           o += g(185, 112, 0, V.you());
@@ -1353,7 +1431,7 @@
         o += '<polygon class="sc-blind-pulse" points="190,62 254,84 254,154 190,132" fill="#FF5A5F" opacity=".24"/>';
         o += g(175, 86, 0, V.truck());
         if (rev) {
-          o += '<g class="sc-move" style="--mx:0px;--my:34px">' + g(175, 168, 0, V.you()) + '</g>';
+          o += pathMove(V.you(), 'M 175 168 L 175 202', { dur: 1000, orient: 'fixed:0' });
           o += checkMark(175, 152);
           o += pill(306, 168, 'See mirrors') + leader(266, 168, 198, 186);
         } else {
@@ -1379,8 +1457,9 @@
              '<circle cx="234" cy="54" r="5" fill="#FF6A00" stroke="#F4F5F7" stroke-width="1.2"/>';
         o += '<circle cx="262" cy="68" r="7" fill="#2FBF71" stroke="#F4F5F7" stroke-width="1.5"/>';
         if (rev) {
-          o += trailPath('M 256 196 Q 256 154 202 138 L 202 52', true);
-          o += '<g class="sc-move" style="--mx:-54px;--my:-132px">' + g(256, 196, 0, V.you('l')) + '</g>';
+          var wzD = 'M 256 196 C 256 160 202 160 202 124 L 202 52';
+          o += trailPath(wzD, true);
+          o += pathMove(V.you('l'), wzD, { dur: 1300 });
           o += checkMark(202, 46);
         } else {
           o += g(256, 196, 0, V.you('l'));
@@ -1446,8 +1525,9 @@
           '<polygon points="18,-17 13,-9 22,-10" fill="#F4F5F7" class="sc-blink"/>' +
         '</g>';
         if (rev) {
-          o += trailPath('M 206 206 L 206 34', true);
-          o += '<g class="sc-move" style="--dx:0px;--dy:-150px">' + g(206, 206, 0, V.you()) + '</g>';
+          var pdD = 'M 206 206 L 206 44';
+          o += trailPath(pdD, true);
+          o += pathMove(V.you(), pdD, { dur: 1200 });
           o += checkMark(206, 120);
         } else {
           o += g(206, 206, 0, V.you());
@@ -1497,9 +1577,11 @@
         o += line(175, 0, 175, H, C.yel, 3, '16 24');
         if (rev) {
           /* Bus lights off, moving forward -> safe to proceed */
-          o += g(210, 46, 0, V.sbus(''));
-          o += trailPath('M 210 184 L 210 116', true);
-          o += g(210, 184, 0, V.you());
+          var sbBusD = 'M 210 68 L 210 24';
+          var sbYouD = 'M 210 186 L 210 116';
+          o += trailPath(sbYouD, true);
+          o += pathMove(V.sbus(''), sbBusD, { dur: 900, delay: 0 });
+          o += pathMove(V.you(), sbYouD, { dur: 1000, delay: 450 });
           o += checkMark(210, 130);
           o += pill(298, 46, 'Lights off') + leader(264, 46, 228, 46);
         } else {
@@ -1585,8 +1667,9 @@
         if (rev) {
           /* Gate fully vertical (open), lights off, safe to cross */
           o += line(251, 108, 251, 56, '#F4F5F7', 5) + line(251, 108, 251, 56, '#FF3B30', 5, '8 8');
-          o += trailPath('M 205 186 L 205 34', true);
-          o += g(205, 186, 0, V.you());
+          var rgD = 'M 205 186 L 205 44';
+          o += trailPath(rgD, true);
+          o += pathMove(V.you(), rgD, { dur: 1150, delay: 150 });
           o += checkMark(205, 126);
           o += pill(298, 76, 'Fully up') + leader(270, 76, 254, 76);
         } else {
@@ -1639,8 +1722,9 @@
         o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
         if (rev) {
           o += g(210, 80, 0, V.car());
-          o += trailPath('M 140 128 Q 146 176 210 184', true);
-          o += '<g class="sc-move" style="--dx:70px;--dy:56px">' + g(140, 128, 0, V.you('r')) + '</g>';
+          var psuD = 'M 140 128 C 140 162 210 160 210 188';
+          o += trailPath(psuD, true);
+          o += pathMove(V.you('r'), psuD, { dur: 1200, orient: 'back-right' });
           o += checkMark(210, 184);
           o += pill(296, 184, 'Pull back in') + leader(258, 184, 226, 184);
         } else {
@@ -1688,8 +1772,9 @@
           o += rect(258, 26, 84, 72, '#1E2A3A', ' rx="8" stroke="#4C8DFF" stroke-width="2"');
           o += '<text x="300" y="58" font-size="10" font-weight="800" fill="#F2F4F7" text-anchor="middle" font-family="system-ui">POLICE /</text>';
           o += '<text x="300" y="72" font-size="10" font-weight="700" fill="#4C8DFF" text-anchor="middle" font-family="system-ui">BUSY PLACE</text>';
-          o += trailPath('M 215 110 Q 218 68 258 62', true);
-          o += g(215, 110, 0, V.you('r'));
+          var bfD = 'M 215 120 Q 215 64 268 62';
+          o += trailPath(bfD, true);
+          o += pathMove(V.you('r'), bfD, { dur: 1150 });
           o += g(215, 188, 0, V.car('2'));
           o += checkMark(246, 66);
         } else {
@@ -1711,8 +1796,9 @@
         o += line(105, 0, 105, H, C.white, 3) + line(245, 0, 245, H, C.white, 3);
         o += line(175, 0, 175, H, C.yel, 3, '16 24', 'sc-dash');
         if (rev) {
-          o += trailPath('M 210 108 Q 238 86 242 62', true);
-          o += '<g class="sc-move" style="--dx:32px;--dy:-42px">' + g(210, 108, 0, V.you('r')) + '</g>';
+          var fgD = 'M 210 116 C 210 88 242 88 242 58';
+          o += trailPath(fgD, true);
+          o += pathMove(V.you('r'), fgD, { dur: 1150 });
           o += g(204, 168, 0, V.car());
           o += '<circle class="sc-blink" cx="204" cy="158" r="10" fill="#2FBF71" opacity=".35"/><circle class="sc-blink" cx="204" cy="158" r="4.5" fill="#2FBF71"/>';
           o += checkMark(242, 62);
@@ -2104,5 +2190,164 @@
       line(-15, 80, 335, 80, C.yel, 2.5, '12 12');
   }
 
-  window.G1_SCENE = { render: render, shape: shape, obj: obj, animBg: animBg };
+
+  /* ---------- v43: iOS Safari + Chromium rAF SVG Path-Follower Engine ---------- */
+  var _loops = [];
+  function _reduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function _ease(u) {
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+  function _ensurePaths(svg) {
+    if (svg._scActors) return svg._scActors;
+    var nodes = svg.querySelectorAll('.sc-path-actor');
+    if (!nodes.length) return null;
+    var ns = 'http://www.w3.org/2000/svg';
+    var holder = svg.querySelector('.sc-mpaths');
+    if (!holder) {
+      holder = document.createElementNS(ns, 'g');
+      holder.setAttribute('class', 'sc-mpaths');
+      holder.setAttribute('opacity', '0');
+      holder.setAttribute('pointer-events', 'none');
+      svg.appendChild(holder);
+    }
+    var actors = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var d = el.getAttribute('data-path') || '';
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', 'none');
+      holder.appendChild(p);
+      var total = 0;
+      try { total = p.getTotalLength(); } catch (e) { total = 0; }
+      actors.push({
+        el: el,
+        path: p,
+        total: total,
+        dur: Math.max(100, parseFloat(el.getAttribute('data-dur')) || 1150),
+        delay: Math.max(0, parseFloat(el.getAttribute('data-delay')) || 0),
+        orient: el.getAttribute('data-orient') || 'auto',
+        loop: el.getAttribute('data-loop') === '1'
+      });
+    }
+    svg._scActors = actors;
+    return actors;
+  }
+  function _applyActor(a, u, op) {
+    if (!a.total || !isFinite(a.total)) return;
+    var uu = Math.max(0, Math.min(1, u));
+    var len = uu * a.total;
+    var pt = a.path.getPointAtLength(len);
+    var deg = 0;
+    if (a.orient === 'auto') {
+      var eps = Math.min(2.5, Math.max(0.5, a.total * 0.015));
+      var l1 = Math.max(0, len - eps);
+      var l2 = Math.min(a.total, len + eps);
+      if (l2 - l1 > 0.01) {
+        var p1 = a.path.getPointAtLength(l1);
+        var p2 = a.path.getPointAtLength(l2);
+        deg = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI + 90;
+      }
+    } else if (a.orient.indexOf('fixed:') === 0) {
+      deg = parseFloat(a.orient.slice(6)) || 0;
+    } else if (a.orient === 'back-right') {
+      deg = 18 * Math.sin(uu * Math.PI);
+    }
+    if (!isFinite(pt.x) || !isFinite(pt.y) || !isFinite(deg)) return;
+    a.el.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') rotate(' + deg.toFixed(1) + ')');
+    if (op != null) a.el.setAttribute('opacity', op.toFixed(2));
+  }
+  function _stopSvg(svg) {
+    if (svg && svg._scRaf) {
+      cancelAnimationFrame(svg._scRaf);
+      svg._scRaf = 0;
+    }
+  }
+  function _startSvg(svg) {
+    _stopSvg(svg);
+    var actors = _ensurePaths(svg);
+    if (!actors || !actors.length) return;
+    if (_reduced()) {
+      for (var r = 0; r < actors.length; r++) _applyActor(actors[r], actors[r].loop ? 0 : 1, 1);
+      return;
+    }
+    var t0 = performance.now();
+    var pauseMs = 650;
+    function tick(now) {
+      if (!svg.isConnected) { svg._scRaf = 0; return; }
+      var elapsed = now - t0;
+      var keepGoing = false;
+      for (var i = 0; i < actors.length; i++) {
+        var a = actors[i];
+        if (a.loop) {
+          keepGoing = true;
+          var cycle = a.dur + pauseMs;
+          var loc = ((elapsed - a.delay) % cycle + cycle) % cycle;
+          if (loc <= a.dur) {
+            var rawL = loc / a.dur;
+            var op = rawL < 0.08 ? rawL / 0.08 : (rawL > 0.92 ? (1 - rawL) / 0.08 : 1);
+            _applyActor(a, _ease(rawL), Math.max(0.15, op));
+          } else {
+            _applyActor(a, 1, 0.15);
+          }
+        } else {
+          var raw = (elapsed - a.delay) / a.dur;
+          if (raw < 0) {
+            _applyActor(a, 0, 1);
+            keepGoing = true;
+          } else if (raw < 1) {
+            _applyActor(a, _ease(raw), 1);
+            keepGoing = true;
+          } else {
+            _applyActor(a, 1, 1);
+          }
+        }
+      }
+      if (keepGoing) svg._scRaf = requestAnimationFrame(tick);
+      else svg._scRaf = 0;
+    }
+    svg._scRaf = requestAnimationFrame(tick);
+    _loops.push(svg);
+  }
+  function mountScenes(root) {
+    _loops = _loops.filter(function (s) {
+      if (!s.isConnected) { _stopSvg(s); return false; }
+      return true;
+    });
+    var svgs = (root || document).querySelectorAll('svg.sc-svg');
+    for (var i = 0; i < svgs.length; i++) {
+      if (svgs[i].querySelector('.sc-path-actor')) _startSvg(svgs[i]);
+    }
+  }
+  function replayScene(svg) {
+    if (!svg) return;
+    if (svg.querySelector('.sc-path-actor')) _startSvg(svg);
+    var cssActors = svg.querySelectorAll('.sc-move, .sc-truck-turn-cb, .sc-truck-turn-tr, .sc-bike-pass, .sc-door-safe');
+    for (var i = 0; i < cssActors.length; i++) {
+      cssActors[i].style.animation = 'none';
+      void cssActors[i].getBoundingClientRect();
+      cssActors[i].style.animation = '';
+    }
+  }
+  function atScene(svg, frac) {
+    _stopSvg(svg);
+    var actors = _ensurePaths(svg);
+    if (!actors || !actors.length) return;
+    var maxEnd = 0;
+    for (var i = 0; i < actors.length; i++) {
+      var e = actors[i].delay + actors[i].dur;
+      if (e > maxEnd) maxEnd = e;
+    }
+    var t = Math.max(0, Math.min(1, frac)) * maxEnd;
+    for (var j = 0; j < actors.length; j++) {
+      var a = actors[j];
+      var raw = Math.max(0, Math.min(1, (t - a.delay) / a.dur));
+      _applyActor(a, _ease(raw), 1);
+    }
+  }
+
+  window.G1_SCENE = { render: render, shape: shape, obj: obj, animBg: animBg, mount: mountScenes, replay: replayScene, at: atScene };
 })();

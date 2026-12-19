@@ -459,7 +459,7 @@ window.G1_X = {
     "sq": "Traffic's slow and the centre lane is a two-way left-turn lane. Use it to pass?"
   },
   "R097": {
-    "p": "v:left_turn_yield",
+    "p": "v:moto_left_behind",
     "ex": "Motorcycle turning left ahead? Stay behind it and wait your turn.",
     "sq": "A motorcycle ahead of you is also turning left. You should:"
   },

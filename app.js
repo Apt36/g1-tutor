@@ -1105,6 +1105,7 @@
     else if (view === "intro" || (view === "home" && S.g.intro !== 1)) { view = "intro"; app.innerHTML = introView(); wireIntro(); }
     else { view = "home"; app.innerHTML = homeView(); document.documentElement.style.setProperty("--hb", ((document.querySelector(".top") || { offsetHeight: 52 }).offsetHeight) + "px"); centerCurrent(); }
     if (window.G1_ANIM && view === "sit") G1_ANIM.mount(app);
+    if (window.G1_SCENE) G1_SCENE.mount(app);
     /* v34: measure the action button so the glossary sheet sits just above it */
     var gf = document.querySelector(".gcard") ? (document.querySelector(".sticky-foot") || document.querySelector(".nextbar")) : null;
     if (gf) document.documentElement.style.setProperty("--gfoot", Math.ceil(gf.getBoundingClientRect().height) + "px");
@@ -1126,8 +1127,7 @@
       var box = el.closest(".anim"); var sv = box && box.querySelector("svg");
       if (sv) {
         try { sv.unpauseAnimations(); sv.setCurrentTime(0); } catch (x) {}
-        var mv = sv.querySelector(".sc-move");
-        if (mv) { mv.style.animation = "none"; void mv.getBoundingClientRect(); mv.style.animation = ""; }
+        if (window.G1_SCENE && G1_SCENE.replay) G1_SCENE.replay(sv);
       }
       return;
     }
