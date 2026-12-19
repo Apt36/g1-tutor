@@ -11352,7 +11352,7 @@
     "topic": "Traffic lights",
     "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
     "q": "You see this signal. What does it mean?",
-    "a": "Advance green",
+    "a": "Advance green: you may turn left, go straight or turn right. Oncoming traffic has a red",
     "d": [
       "Left turns only",
       "Yield to oncoming traffic before any move",
@@ -11384,7 +11384,7 @@
     "topic": "Traffic lights",
     "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
     "q": "You face a flashing green light. What does it mean?",
-    "a": "Advance green",
+    "a": "Advance green: you may turn left, go straight or turn right from the proper lane",
     "d": [
       "Signal is broken, treat as a stop",
       "Pedestrians may cross now",
@@ -11480,7 +11480,7 @@
     "topic": "Traffic lights",
     "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
     "q": "What is the white vertical bar signal for?",
-    "a": "Transit priority signal",
+    "a": "Transit priority signal: buses and streetcars go first, other traffic yields",
     "d": [
       "You may go straight on the white bar",
       "Pedestrians may cross",
@@ -11512,7 +11512,7 @@
     "topic": "Traffic lights",
     "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
     "q": "At this intersection, the left-turn signal shows a green arrow. What does it mean?",
-    "a": "Fully protected left turn",
+    "a": "Fully protected left turn: turn left from the left-turn lane, straight traffic has red",
     "d": [
       "Everyone may go straight",
       "Left turn only after oncoming traffic clears",
@@ -11736,7 +11736,7 @@
     "topic": "Pedestrian signals",
     "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pedestrian-signals",
     "q": "What do these pedestrian signals mean?",
-    "a": "Walking person",
+    "a": "Walking person: pedestrians may cross. Orange hand: pedestrians must not start to cross",
     "d": [
       "Walking person: cars may turn freely",
       "Orange hand: pedestrians must run",
@@ -11768,7 +11768,7 @@
     "topic": "Pavement markings",
     "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
     "q": "What do the yellow and white lines mean?",
-    "a": "Yellow lines separate opposite directions",
+    "a": "Yellow lines separate opposite directions. White lines separate the same direction",
     "d": [
       "White lines separate opposite directions",
       "Yellow lines mark bike lanes",
@@ -11864,7 +11864,7 @@
     "topic": "Pavement markings",
     "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
     "q": "What do wider, closer-together broken lines (continuity lines) on your left mean?",
-    "a": "Continuity lines",
+    "a": "Your lane is ending or exiting",
     "d": [
       "They mark a bike lane",
       "They mean you must stop",
@@ -11992,7 +11992,7 @@
     "topic": "Pavement markings",
     "src": "https://www.ontario.ca/document/official-mto-drivers-handbook/pavement-markings",
     "q": "What is this crossing, and what must you do?",
-    "a": "Pedestrian crossover",
+    "a": "Pedestrian crossover: stop before the line and wait until people have fully crossed",
     "d": [
       "Railway crossing ahead",
       "Two-way stop",
