@@ -585,28 +585,30 @@
     if (n) return '<button type="button" class="wchip" data-act="weak" aria-label="Weak spots: ' + n + ' questions to fix">🎯 Weak spots <b>' + n + "</b></button>";
     return answeredCount() >= 10 ? '<span class="wchip off">✓ No weak spots</span>' : "";
   }
-  /* v41: honest Home stats. seen = answered at least once; current accuracy = share of seen questions whose latest recorded answer was right. Pure counts, no question text. */
+  /* v42: cohesive Home stats. Each bar = coverage only (seen / total). Right of bar = seen/total. Accuracy = share of seen questions NOT in Weak spots (same rule as weakList). Pure counts, no question text. */
   function secIds(sec) { return BANK.filter(function (q) { return q.sec === sec; }).map(function (q) { return q.id; }); }
-  function latestRight(r) { var h = r.hist; if (h && h.length) return h[h.length - 1][2] === 1; return r.ok > 0; }
+  function isWeakRec(r) { return !!r && r.bad > 0 && (r.wr || 0) < 2; }
   function sectionStats(ids) {
-    var x = strength(ids), ok = 0;
-    ids.forEach(function (id) { var r = S.q[id]; if (r && r.n > 0 && latestRight(r)) ok++; });
-    x.unseen = x.n - x.seen; x.latestOk = ok;
-    x.accPct = x.seen ? Math.round(ok / x.seen * 100) : null;
-    x.est20 = x.seen ? Math.round(x.accPct / 100 * 20) : null;
+    var x = strength(ids), weak = 0;
+    ids.forEach(function (id) { var r = S.q[id]; if (r && r.n > 0 && isWeakRec(r)) weak++; });
+    x.unseen = x.n - x.seen; x.weak = weak; x.solid = x.seen - weak;
+    x.accPct = x.seen ? Math.round(x.solid / x.seen * 100) : null;
     return x;
   }
   function homeStrRows() {
     function row(n, x) {
-      var score = x.seen ? x.accPct + "% · " + x.est20 + "/20" : "—";
-      var good = x.seen >= 10 && x.est20 >= 16;
-      var meta = (x.unseen === 0 && x.n ? "All " + x.n + " seen" : x.seen + "/" + x.n + " seen · " + x.unseen + " unseen") + " · " + x.pct + "% mastered";
-      var lab = n + ": " + (x.seen ? "current accuracy " + x.accPct + "%, about " + x.est20 + " out of 20" : "not started") + ". " + meta;
-      return '<div class="ssec" role="img" aria-label="' + esc(lab) + '"><div class="srow3"><span class="sl">' + n + '</span><div class="sbar"><i class="se" style="width:' + x.seenPct + '%"></i><i class="st" style="width:' + x.pct + '%"></i></div><b class="acc' + (good ? " good" : "") + '">' + score + '</b></div><div class="smeta' + (x.unseen === 0 && x.n ? " all" : "") + '">' + meta + "</div></div>";
+      var done = x.unseen === 0 && x.n > 0;
+      var frac = x.seen + "/" + x.n;
+      var meta;
+      if (x.seen === 0) meta = "0 seen · " + x.n + " unseen";
+      else if (!done) meta = x.unseen + " unseen · " + x.accPct + "% accuracy";
+      else meta = '<span class="as">All seen</span> · ' + x.accPct + "% accuracy";
+      var lab = n + ": " + x.seen + " of " + x.n + " seen" + (x.seen ? ", " + x.unseen + " unseen, " + x.accPct + "% accuracy" : ", " + x.n + " unseen") + ".";
+      return '<div class="ssec" role="img" aria-label="' + esc(lab) + '"><div class="srow3"><span class="sl">' + n + '</span><div class="sbar"><i class="cov' + (done ? " done" : "") + '" style="width:' + x.seenPct + '%"></i></div><b class="frac' + (done ? " done" : "") + '">' + frac + '</b></div><div class="smeta">' + meta + "</div></div>";
     }
     var sg = sectionStats(secIds("signs")), ru = sectionStats(secIds("rules"));
-    var seen = sg.seen + ru.seen, n = sg.n + ru.n, un = n - seen;
-    var bank = seen === 0 ? "Bank: 0 / " + n + " questions seen · " + n + " unseen left" : un === 0 ? "Bank: All " + n + " questions seen!" : "Bank: " + seen + " / " + n + " questions seen · " + un + " unseen left";
+    var seen = sg.seen + ru.seen, n = sg.n + ru.n, un = n - seen, bankPct = n ? Math.round(seen / n * 100) : 0;
+    var bank = seen === 0 ? "0 / " + n + " seen · " + n + " unseen · 0% of bank studied" : un === 0 ? "All " + n + " questions seen · 100% of bank studied" : seen + " / " + n + " seen · " + un + " unseen · " + bankPct + "% of bank studied";
     return '<div class="strs hstrs">' + row("Signs", sg) + row("Rules", ru) + '</div><div class="sbank' + (un === 0 && n ? " all" : "") + '">' + bank + "</div>";
   }
   function homeStrip() { return '<div class="hstrip"><div class="hrow">' + meterHtml() + weakChip() + "</div>" + homeStrRows() + "</div>"; }
