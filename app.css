@@ -886,6 +886,18 @@ details.more summary { min-height: 40px; display: flex; align-items: center; fon
 .sbar .se { position: absolute; left: 0; top: 0; bottom: 0; background: var(--stroke); border-radius: 4px; }
 .sbar .st { position: absolute; left: 0; top: 0; bottom: 0; background: var(--correct); border-radius: 4px; }
 
+/* ---------- v41: Home readiness card, honest accuracy + bank coverage (stats only) ---------- */
+.hstrs { gap: 12px; }
+.ssec { display: flex; flex-direction: column; gap: 4px; }
+.srow3 { display: grid; grid-template-columns: 44px 1fr 86px; align-items: center; gap: 10px; font-size: 14px; }
+.srow3 .sl { color: var(--text-1); font-weight: 600; white-space: nowrap; }
+.srow3 .acc { text-align: right; color: var(--text-1); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.1px; }
+.srow3 .acc.good { color: var(--correct); }
+.smeta { padding-left: 54px; font-size: 12px; line-height: 16px; color: #9AA1AA; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.smeta.all { color: var(--correct); }
+.sbank { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--stroke); font-size: 12px; line-height: 16px; color: #9AA1AA; font-variant-numeric: tabular-nums; }
+.sbank.all { color: var(--correct); }
+
 /* ---------- v36 True Scenario-Acting Looped Animations ---------- */
 .sc-svg .sc-truck-swing-cb { animation: scTruckSwingCb 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .sc-svg .sc-truck-swing-tr { animation: scTruckSwingTr 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
